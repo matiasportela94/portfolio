@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Contact from './Contact.astro';
+import { getCopy, homePath, casePath, otherLang, type Lang } from '../i18n';
+import { shot } from '../lib/shots';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = getCopy(lang);
+const items = t.work.items;
+const i = items.findIndex((p) => p.slug === slug);
+const p = items[i];
+const next = items[(i + 1) % items.length];
+---
+<Base lang={lang} altHref={casePath(otherLang(lang), slug)} title={p.name} description={p.pitch} current="work">
+  <article class="case">
+    <header class="case__head wrap">
+      <a class="case__back" href={`${homePath(lang)}#work`}>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 3 5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        {t.case.back}
+      </a>
+      <span class="chip live">{t.work.live}</span>
+      <h1 class="case__title">{p.name}</h1>
+      <p class="case__summary">{p.summary}</p>
+      <dl class="case__meta">
+        <div><dt>{t.work.yearLabel}</dt><dd>{p.year}</dd></div>
+        <div><dt>{t.work.roleLabel}</dt><dd>{p.role}</dd></div>
+        <div><dt>{t.work.categoryLabel}</dt><dd>{p.category}</dd></div>
+      </dl>
+      <ul class="case__stack" aria-label={t.work.stackLabel}>
+        {p.stack.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+      <a class="btn" href={p.liveUrl} target="_blank" rel="noopener">
+        {t.case.visit}
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+      </a>
+    </header>
+
+    <figure class="case__cover wrap">
+      <div class="browser">
+        <span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{new URL(p.liveUrl).host}</span></span>
+        <Image src={shot(p.cover)} alt={`${p.name}: ${p.pitch}`} widths={[640, 1100, 1600, 2000]} sizes="(min-width: 1320px) 1240px, 92vw" loading="eager" fetchpriority="high" />
+      </div>
+    </figure>
+
+    <section class="wrap case__section" aria-labelledby="screens-title">
+      <h2 class="case__sub" id="screens-title">{t.case.screensTitle}</h2>
+      <ul class="case__screens">
+        {p.screens.map((s) => (
+          <li data-reveal>
+            <figure>
+              <div class="browser"><Image src={shot(s.image)} alt={`${p.name}: ${s.caption}`} widths={[640, 1100]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap case__section" aria-labelledby="phones-title">
+      <h2 class="case__sub" id="phones-title">{t.case.phonesTitle}</h2>
+      <ul class="case__phones">
+        {p.phones.map((s) => (
+          <li data-reveal>
+            <figure>
+              <div class="phone"><Image src={shot(s.image)} alt={`${p.name}: ${s.caption}`} widths={[400]} sizes="(min-width: 900px) 260px, 44vw" /></div>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <nav class="case__next wrap" aria-label={t.case.next}>
+      <a href={casePath(lang, next.slug)}>
+        <span>{t.case.next}</span>
+        <strong>{next.name}</strong>
+      </a>
+    </nav>
+  </article>
+
+  <Contact lang={lang} slot="footer" />
+</Base>
+
+<style>
+  .case__head { display: grid; justify-items: start; gap: 1.1rem; padding-top: clamp(6.5rem, 16svh, 10rem); }
+  .case__back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: var(--t-small); font-weight: 500; text-decoration: none; color: var(--muted); }
+  .case__back:hover { color: var(--accent); }
+  .case__title { font-size: var(--t-display); font-weight: 600; line-height: 0.88; letter-spacing: -0.055em; margin-left: -0.04em; }
+  .case__summary { font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.45; max-width: 52ch; text-wrap: pretty; }
+  .case__meta { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; font-size: var(--t-small); }
+  .case__meta dt { color: var(--muted); }
+  .case__meta dd { font-weight: 500; }
+  .case__stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .case__cover { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+
+  .browser { background: #e6eae7; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 80px -50px rgb(20 33 28 / 0.45); }
+  .browser__bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 0.9rem; font-size: 0.75rem; color: var(--muted); }
+  .browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9cfcb; }
+  .browser__bar span { margin-left: 0.6rem; }
+  .browser img { width: 100%; }
+
+  .case__section { margin-top: clamp(4rem, 10vw, 7rem); }
+  .case__sub { font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+  .case__screens { display: grid; gap: 2rem; }
+  figcaption { margin-top: 0.7rem; font-size: var(--t-small); color: var(--muted); }
+  .case__phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .phone { border: 6px solid var(--ink); border-radius: 28px; overflow: hidden; background: var(--ink); }
+  .phone img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+  @media (min-width: 900px) {
+    .case__screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
+    .case__screens li:nth-child(even) { margin-top: 5rem; }
+    .case__phones { grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); gap: 2rem; }
+  }
+
+  .case__next { margin-block: clamp(5rem, 12vw, 9rem); }
+  .case__next a {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ink);
+    text-decoration: none;
+  }
+  .case__next span { font-size: var(--t-small); color: var(--muted); }
+  .case__next strong { font-size: var(--t-display); font-weight: 600; letter-spacing: -0.055em; line-height: 0.9; transition: color 0.3s var(--ease), translate 0.5s var(--ease); }
+  .case__next a:hover strong { color: var(--accent); translate: 0.15em 0; }
+</style>

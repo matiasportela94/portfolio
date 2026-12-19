@@ -1,0 +1,210 @@
+{
+  "lang": "es",
+  "meta": {
+    "title": "Matías Portela | Ingeniero de software full stack",
+    "description": "Portfolio de Matías Portela, ingeniero de software full stack en Río Negro, Patagonia argentina. Productos web en línea, liderazgo técnico y sistemas backend."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "now": "Hoy",
+    "work": "Proyectos",
+    "path": "Trayectoria",
+    "contact": "Contacto",
+    "switchLabel": "Read in English",
+    "switchShort": "EN"
+  },
+  "hero": {
+    "title": "Matías Portela",
+    "lead": "Ingeniero de software full stack. Construyo y lidero productos web desde Río Negro, con la cordillera de fondo.",
+    "ctaWork": "Ver proyectos",
+    "ctaCv": "Descargar CV",
+    "note": "mi oficina",
+    "scroll": "Bajá para entrar",
+    "screen": {
+      "prompt": "matias@rionegro ~",
+      "lines": ["hola, soy Matías", "full stack y tech lead", "disponible para proyectos remotos"]
+    }
+  },
+  "now": {
+    "heading": "Lo que estoy haciendo hoy.",
+    "greeting": { "morning": "Buen día", "afternoon": "Buenas tardes", "night": "Buenas noches" },
+    "clockSuffix": "en Río Negro",
+    "clockFallback": "Río Negro, Argentina (UTC−3)",
+    "available": "Disponible para trabajo remoto",
+    "stats": [
+      { "value": "2020", "label": "construyendo software para clientes desde" },
+      { "value": "2", "label": "productos en línea que diseñé y desarrollé" },
+      { "value": "2023", "label": "liderando equipo técnico en Interaxa desde" },
+      { "value": "ES + EN", "label": "idiomas de trabajo" }
+    ],
+    "feedTitle": "Experiencia",
+    "feed": [
+      {
+        "company": "Interaxa",
+        "role": "Team Tech Leader y Software Engineer",
+        "period": "2023 a hoy",
+        "description": "Lidero entregas en iniciativas web, diseño aplicaciones de punta a punta y alineo la ejecución técnica con la planificación y la coordinación del equipo."
+      },
+      {
+        "company": "Freelance",
+        "role": "Full Stack Web Developer y Technical Lead",
+        "period": "2020 a hoy",
+        "description": "Construyo sitios y aplicaciones web, mantengo microservicios y bases de datos, y trabajo directo con clientes en alcance, estimación y entrega."
+      },
+      {
+        "company": "Accenture",
+        "role": "Semi Senior Web Developer",
+        "period": "2022 a 2023",
+        "description": "Implementé funcionalidades de frontend y backend con foco en usabilidad, planificación de entregas y trabajo entre equipos."
+      },
+      {
+        "company": "Globant",
+        "role": "Web Developer",
+        "period": "2021 a 2022",
+        "description": "Trabajé en backend, mantenimiento de sistemas legacy e ingeniería cloud con microservicios y pipelines de CI/CD."
+      }
+    ],
+    "tasksTitle": "Cómo trabajo",
+    "tasks": [
+      { "title": "Entrega full stack", "copy": "Aplicaciones orientadas a producto, con ownership sobre frontend, backend, datos y despliegue.", "tag": "Producto" },
+      { "title": "Liderazgo técnico", "copy": "Estimación, planificación de entregas y guía de equipos, con seguimiento hasta que sale a producción.", "tag": "Equipo" },
+      { "title": "Sistemas backend", "copy": "Microservicios, bases de datos, workflows cloud y servicios que se pueden mantener en el tiempo.", "tag": "Backend" }
+    ]
+  },
+  "work": {
+    "heading": "Productos que hoy están funcionando.",
+    "intro": "Dos plataformas que diseñé y desarrollé de punta a punta. Están en línea: podés abrirlas y usarlas.",
+    "live": "En línea",
+    "caseLink": "Ver el caso",
+    "siteLink": "Abrir sitio",
+    "yearLabel": "Año",
+    "roleLabel": "Rol",
+    "categoryLabel": "Categoría",
+    "stackLabel": "Stack",
+    "items": [
+      {
+        "slug": "bristol-platform",
+        "name": "Bristol Platform",
+        "year": "2025",
+        "role": "Desarrollo full stack de producto",
+        "category": "E-commerce y plataforma operativa",
+        "pitch": "Catálogo público, compra para distribuidores y backoffice en un mismo circuito comercial.",
+        "summary": "Bristol ordena todo el circuito comercial de la marca: el catálogo público, la compra para distribuidores y la gestión interna desde el backoffice. Cada pantalla acompaña una operación concreta, desde explorar productos hasta armar un pedido y administrarlo.",
+        "liveUrl": "https://bristol-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+        "cover": "bristol/bristol-home-desktop.png",
+        "screens": [
+          { "image": "bristol/bristol-public-catalog.png", "caption": "Catálogo público" },
+          { "image": "bristol/bristol-customer-dashboard.png", "caption": "Panel del distribuidor" },
+          { "image": "bristol/bristol-customer-catalog.png", "caption": "Catálogo autenticado" },
+          { "image": "bristol/bristol-customer-cart.png", "caption": "Armado del pedido" },
+          { "image": "bristol/bristol-admin-dashboard.png", "caption": "Backoffice" },
+          { "image": "bristol/bristol-admin-products.png", "caption": "Gestión de productos" }
+        ],
+        "phones": [
+          { "image": "bristol/bristol-home-mobile.png", "caption": "Landing en el teléfono" },
+          { "image": "bristol/bristol-public-catalog-mobile.png", "caption": "Catálogo en el teléfono" }
+        ]
+      },
+      {
+        "slug": "chef-control",
+        "name": "Chef Control",
+        "year": "2025",
+        "role": "Desarrollo full stack de producto",
+        "category": "Gestión para restaurantes",
+        "pitch": "Ingeniería de menú, costos de alimentos y carga de inventario asistida por IA para cocinas.",
+        "summary": "Chef Control ayuda a dueños y chefs a gestionar la operación de la cocina: ingeniería de menú, seguimiento de costos de alimentos, carga rápida de inventario asistida por IA y un tablero en tiempo real para el control operativo.",
+        "liveUrl": "https://chef-control-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Firebase", "Firestore", "Gemini AI"],
+        "cover": "chef-control/chef-home-desktop.png",
+        "screens": [
+          { "image": "chef-control/chef-dashboard-desktop.png", "caption": "Tablero" },
+          { "image": "chef-control/chef-menu-desktop.png", "caption": "Ingeniería de menú" },
+          { "image": "chef-control/chef-food-costs-desktop.png", "caption": "Costos de alimentos" },
+          { "image": "chef-control/chef-quick-entry-ai-desktop.png", "caption": "Carga rápida con IA" },
+          { "image": "chef-control/chef-login-select-restaurant-desktop.png", "caption": "Selección de restaurante" }
+        ],
+        "phones": [
+          { "image": "chef-control/chef-home-mobile.png", "caption": "Landing en el teléfono" },
+          { "image": "chef-control/chef-quick-entry-ai-mobile.png", "caption": "Carga con IA en el teléfono" },
+          { "image": "chef-control/chef-quick-stock-mobile.png", "caption": "Stock rápido" },
+          { "image": "chef-control/chef-alertas-mobile.png", "caption": "Alertas" }
+        ]
+      }
+    ]
+  },
+  "path": {
+    "heading": "Del mar a la cordillera.",
+    "items": [
+      {
+        "scene": "sea",
+        "place": "Mar del Plata",
+        "period": "2013 a 2016",
+        "title": "Primero, arquitectura",
+        "copy": "Antes del código estudié arquitectura en la Universidad Nacional de Mar del Plata. De ahí me quedó la costumbre de pensar el espacio, la jerarquía y el recorrido antes de construir."
+      },
+      {
+        "scene": "city",
+        "place": "UTN, Globant, Accenture",
+        "period": "2017 a 2023",
+        "title": "Después, el código",
+        "copy": "Me recibí de Técnico Universitario en Programación en la UTN y crecí en equipos grandes: backend, sistemas legacy, microservicios y CI/CD."
+      },
+      {
+        "scene": "mountain",
+        "place": "Río Negro",
+        "period": "Hoy",
+        "title": "Ahora, la Patagonia",
+        "copy": "Desde acá lidero entregas en Interaxa y desarrollo productos con clientes de forma freelance, en remoto y en dos idiomas."
+      }
+    ]
+  },
+  "education": {
+    "heading": "Formación",
+    "studiesTitle": "Estudios",
+    "studies": [
+      { "title": "Técnico Universitario en Programación", "place": "Universidad Tecnológica Nacional", "period": "2017 a 2020", "status": "Recibido" },
+      { "title": "Arquitectura", "place": "Universidad Nacional de Mar del Plata", "period": "2013 a 2016", "status": "Incompleto" },
+      { "title": "Bachillerato Internacional", "place": "Holy Trinity College", "period": "2006 a 2012", "status": "Diploma obtenido" }
+    ],
+    "certsTitle": "Certificaciones",
+    "certs": [
+      { "title": "Principios de Inteligencia Artificial", "issuer": "Digital House", "date": "Septiembre 2025" },
+      { "title": "SQL: creación de bases de datos", "issuer": "Udemy", "date": "Octubre 2020" },
+      { "title": "Máster completo Java de cero a experto", "issuer": "Udemy", "date": "" },
+      { "title": "Spring Boot desde cero", "issuer": "Udemy", "date": "" },
+      { "title": "Master en Docker y networking", "issuer": "Udemy", "date": "" },
+      { "title": "Complete Web Developer", "issuer": "Udemy", "date": "" }
+    ],
+    "languagesTitle": "Idiomas",
+    "languages": [
+      { "name": "Español", "level": "Nativo" },
+      { "name": "Inglés", "level": "Fluido" }
+    ]
+  },
+  "contact": {
+    "heading": "Hablemos.",
+    "copy": "Trabajo en remoto, en español y en inglés. Contame qué estás construyendo.",
+    "email": "matiasportela94@gmail.com",
+    "emailLabel": "Escribime",
+    "cv": "Descargar CV",
+    "cvHref": "/cv/matias-portela-cv-es.pdf",
+    "note": "te respondo desde acá",
+    "top": "Volver arriba",
+    "rights": "Matías Portela. Hecho en Río Negro, Patagonia argentina."
+  },
+  "case": {
+    "back": "Todos los proyectos",
+    "visit": "Abrir el sitio en línea",
+    "screensTitle": "Pantallas",
+    "phonesTitle": "En el teléfono",
+    "next": "Siguiente proyecto"
+  },
+  "notFound": {
+    "title": "Este sendero no existe.",
+    "copy": "La página que buscás no está acá. Volvé al inicio y seguí desde el lago.",
+    "cta": "Volver al inicio"
+  }
+}

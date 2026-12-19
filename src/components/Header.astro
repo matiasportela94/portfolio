@@ -1,0 +1,130 @@
+---
+import { getCopy, homePath, type Lang } from '../i18n';
+
+interface Props { lang: Lang; altHref: string; current: 'home' | 'work' }
+const { lang, altHref, current } = Astro.props;
+const t = getCopy(lang);
+const home = homePath(lang);
+const links = [
+  { href: `${home}#now`, label: t.nav.now },
+  { href: `${home}#work`, label: t.nav.work, current: current === 'work' },
+  { href: `${home}#path`, label: t.nav.path },
+  { href: `${home}#contact`, label: t.nav.contact },
+];
+---
+<header class="frame">
+  <a class="frame__brand" href={home} aria-label={`Matías Portela, ${t.nav.home}`}>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 12 9l5 8 4-5 9 14Z" /><path class="peak" d="m12 9 2.4 4-2.4 1.6L9.8 13Z" /></svg>
+    <span>Matías Portela</span>
+  </a>
+  <!-- En el teléfono los links viven en un popover nativo (sin JS); desde 760px se muestran en línea. -->
+  <button class="frame__toggle" popovertarget="site-menu" aria-label={t.nav.label}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+  </button>
+  <nav id="site-menu" class="frame__nav" popover aria-label={t.nav.label}>
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+    <a class="frame__lang" href={altHref} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'} aria-label={`${t.nav.switchShort}, ${t.nav.switchLabel}`}>{t.nav.switchShort}</a>
+  </nav>
+</header>
+
+<script>
+  // Cerrar el popover al elegir una sección (el ancla navega, el menú no tiene por qué quedar abierto).
+  const menu = document.getElementById('site-menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+  });
+</script>
+
+<style>
+  .frame {
+    position: fixed;
+    inset: 0.75rem 0.75rem auto;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    pointer-events: none;
+    transition: translate 0.6s var(--ease);
+  }
+  :global(html.frame-away) .frame { translate: 0 -160%; }
+  .frame > * { pointer-events: auto; }
+  .frame__brand, .frame__toggle, .frame__nav {
+    background: rgb(243 245 242 / 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  .frame__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.35rem 1rem 0.35rem 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .frame__brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame__brand svg { width: 30px; flex: none; fill: var(--ink); }
+  .frame__brand .peak { fill: var(--ground); }
+  .frame__toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .frame__toggle svg { width: 20px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+  /* Teléfono: popover anclado arriba a la derecha. */
+  .frame__nav {
+    inset: 4.25rem 0.75rem auto auto;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    width: min(16rem, calc(100vw - 1.5rem));
+    color: var(--ink);
+    background: rgb(243 245 242 / 0.96);
+  }
+  .frame__nav ul { display: grid; }
+  .frame__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .frame__nav a:hover { background: rgb(20 33 28 / 0.06); }
+  .frame__nav a[aria-current='page'] { color: var(--accent); }
+  .frame__lang { border-top: 1px solid var(--line); margin-top: 0.25rem; }
+
+  @media (min-width: 760px) {
+    .frame { inset: 1rem 1.25rem auto; }
+    .frame__toggle { display: none; }
+    .frame__nav {
+      /* el autor le gana al estilo del UA que esconde los [popover] cerrados */
+      display: flex;
+      position: static;
+      inset: auto;
+      width: auto;
+      overflow: visible;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: rgb(243 245 242 / 0.82);
+    }
+    .frame__nav ul { display: flex; gap: 0.15rem; }
+    .frame__nav a { min-height: 38px; border-radius: 999px; font-size: 0.95rem; }
+    .frame__lang { border-top: 0; margin: 0; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0 !important; }
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+// Laptop + mate sobre la mesa. La pantalla (.laptop__screen) es HTML real: motion.ts escala todo el
+// conjunto (.rig) hasta que la pantalla cubre el viewport y "se entra" al sitio.
+---
+<div class="rig" data-rig>
+  <div class="laptop">
+    <div class="laptop__lid">
+      <div class="laptop__screen" data-screen>
+        <slot />
+      </div>
+    </div>
+    <div class="laptop__base"></div>
+  </div>
+  <svg class="mate" viewBox="0 0 60 110" aria-hidden="true">
+    <path class="mate__steam" d="M27 30c-6-8 6-12 0-20M35 32c-6-8 6-12 0-20" />
+    <path class="mate__straw" d="M33 54 46 18" />
+    <path class="mate__cup" d="M14 50h32c3 10 6 22 4 34-2 14-12 22-20 22S12 98 10 84c-2-12 1-24 4-34Z" />
+    <path class="mate__rim" d="M12 50h36v5H12z" />
+  </svg>
+  <slot name="note" />
+</div>
+
+<style>
+  .rig {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--table-h) - 0.9rem);
+    margin-inline: auto;
+    width: min(84vw, 620px, 78svh);
+    will-change: transform;
+  }
+  /* Escritorio: la laptop se corre a la derecha y deja la columna izquierda para el texto. */
+  @media (min-width: 1000px) {
+    .rig { margin-right: 7vw; width: min(46vw, 640px, 66svh); }
+  }
+  .laptop { position: relative; }
+  .laptop__lid {
+    background: #121a17;
+    border-radius: 14px 14px 4px 4px;
+    padding: 2.6% 2.6% 3.4%;
+    box-shadow: 0 0 0 1px #2c3733 inset, 0 30px 60px -20px rgb(0 0 0 / 0.55);
+  }
+  .laptop__screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--ground);
+    border-radius: 3px;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .laptop__base {
+    position: relative;
+    width: 114%;
+    margin-left: -7%;
+    aspect-ratio: 100 / 3.2;
+    background: linear-gradient(#e1e5e6, #a4adb0 70%, #7f888b);
+    clip-path: polygon(0 0, 100% 0, 97.5% 100%, 2.5% 100%);
+    border-radius: 0 0 40% 40% / 0 0 100% 100%;
+  }
+  .laptop__base::after {
+    content: '';
+    position: absolute;
+    left: 42%;
+    width: 16%;
+    top: 0;
+    height: 38%;
+    background: #9aa3a6;
+    border-radius: 0 0 6px 6px;
+  }
+  .mate {
+    position: absolute;
+    right: -14%;
+    bottom: 0;
+    width: 9%;
+    overflow: visible;
+  }
+  .mate__cup { fill: #5b3a26; }
+  .mate__rim { fill: #c9ced0; }
+  .mate__straw { stroke: #c9ced0; stroke-width: 3; stroke-linecap: round; }
+  .mate__steam { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0.5; }
+  :global(html.motion) .mate__steam { animation: steam 3.2s ease-in-out infinite; }
+  @keyframes steam {
+    0% { opacity: 0; translate: 0 6px; }
+    40% { opacity: 0.55; }
+    100% { opacity: 0; translate: 0 -10px; }
+  }
+  @media (max-width: 600px) {
+    .mate { display: none; } /* a 84vw la laptop ocupa todo el ancho: el mate quedaría fuera de pantalla */
+  }
+</style>

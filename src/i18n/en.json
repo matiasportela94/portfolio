@@ -1,0 +1,210 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "Matías Portela | Full stack software engineer",
+    "description": "Portfolio of Matías Portela, a full stack software engineer based in Río Negro, Argentine Patagonia. Live web products, technical leadership and backend systems."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Main navigation",
+    "home": "Home",
+    "now": "Now",
+    "work": "Work",
+    "path": "Path",
+    "contact": "Contact",
+    "switchLabel": "Leer en español",
+    "switchShort": "ES"
+  },
+  "hero": {
+    "title": "Matías Portela",
+    "lead": "Full stack software engineer. I build and lead web products from Río Negro, with the Andes out the window.",
+    "ctaWork": "See the work",
+    "ctaCv": "Download CV",
+    "note": "my office",
+    "scroll": "Scroll to step inside",
+    "screen": {
+      "prompt": "matias@rionegro ~",
+      "lines": ["hi, I'm Matías", "full stack and tech lead", "open to remote projects"]
+    }
+  },
+  "now": {
+    "heading": "What I'm working on now.",
+    "greeting": { "morning": "Good morning", "afternoon": "Good afternoon", "night": "Good evening" },
+    "clockSuffix": "in Río Negro",
+    "clockFallback": "Río Negro, Argentina (UTC−3)",
+    "available": "Available for remote work",
+    "stats": [
+      { "value": "2020", "label": "building software for clients since" },
+      { "value": "2", "label": "live products I designed and built" },
+      { "value": "2023", "label": "leading a technical team at Interaxa since" },
+      { "value": "ES + EN", "label": "working languages" }
+    ],
+    "feedTitle": "Experience",
+    "feed": [
+      {
+        "company": "Interaxa",
+        "role": "Team Tech Leader and Software Engineer",
+        "period": "2023 to now",
+        "description": "I lead delivery on web initiatives, design applications end to end and keep technical execution aligned with planning and team coordination."
+      },
+      {
+        "company": "Freelance",
+        "role": "Full Stack Web Developer and Technical Lead",
+        "period": "2020 to now",
+        "description": "I build websites and web applications, maintain microservices and databases, and work directly with clients on scope, estimates and delivery."
+      },
+      {
+        "company": "Accenture",
+        "role": "Semi Senior Web Developer",
+        "period": "2022 to 2023",
+        "description": "Shipped frontend and backend features with a focus on usability, release planning and work across teams."
+      },
+      {
+        "company": "Globant",
+        "role": "Web Developer",
+        "period": "2021 to 2022",
+        "description": "Worked on backend features, legacy system maintenance and cloud engineering with microservices and CI/CD pipelines."
+      }
+    ],
+    "tasksTitle": "How I work",
+    "tasks": [
+      { "title": "Full stack delivery", "copy": "Product-minded applications, with ownership across frontend, backend, data and deployment.", "tag": "Product" },
+      { "title": "Technical leadership", "copy": "Estimates, release planning and team guidance, followed through until it reaches production.", "tag": "Team" },
+      { "title": "Backend systems", "copy": "Microservices, databases, cloud workflows and services that stay maintainable over time.", "tag": "Backend" }
+    ]
+  },
+  "work": {
+    "heading": "Products that are running today.",
+    "intro": "Two platforms I designed and built end to end. They are live: you can open them and use them.",
+    "live": "Live",
+    "caseLink": "Read the case",
+    "siteLink": "Open site",
+    "yearLabel": "Year",
+    "roleLabel": "Role",
+    "categoryLabel": "Category",
+    "stackLabel": "Stack",
+    "items": [
+      {
+        "slug": "bristol-platform",
+        "name": "Bristol Platform",
+        "year": "2025",
+        "role": "Full stack product development",
+        "category": "E-commerce and operations platform",
+        "pitch": "Public catalog, distributor ordering and back office in one commercial flow.",
+        "summary": "Bristol brings the brand's whole commercial flow together: the public catalog, ordering for distributors and internal management from the back office. Every screen supports a concrete task, from browsing products to building an order and managing it.",
+        "liveUrl": "https://bristol-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+        "cover": "bristol/bristol-home-desktop.png",
+        "screens": [
+          { "image": "bristol/bristol-public-catalog.png", "caption": "Public catalog" },
+          { "image": "bristol/bristol-customer-dashboard.png", "caption": "Distributor dashboard" },
+          { "image": "bristol/bristol-customer-catalog.png", "caption": "Signed-in catalog" },
+          { "image": "bristol/bristol-customer-cart.png", "caption": "Building an order" },
+          { "image": "bristol/bristol-admin-dashboard.png", "caption": "Back office" },
+          { "image": "bristol/bristol-admin-products.png", "caption": "Product management" }
+        ],
+        "phones": [
+          { "image": "bristol/bristol-home-mobile.png", "caption": "Landing on a phone" },
+          { "image": "bristol/bristol-public-catalog-mobile.png", "caption": "Catalog on a phone" }
+        ]
+      },
+      {
+        "slug": "chef-control",
+        "name": "Chef Control",
+        "year": "2025",
+        "role": "Full stack product development",
+        "category": "Restaurant management",
+        "pitch": "Menu engineering, food cost tracking and AI-assisted inventory entry for kitchens.",
+        "summary": "Chef Control helps owners and chefs run the kitchen: menu engineering, food cost tracking, fast AI-assisted inventory entry and a real-time dashboard for day-to-day control.",
+        "liveUrl": "https://chef-control-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Firebase", "Firestore", "Gemini AI"],
+        "cover": "chef-control/chef-home-desktop.png",
+        "screens": [
+          { "image": "chef-control/chef-dashboard-desktop.png", "caption": "Dashboard" },
+          { "image": "chef-control/chef-menu-desktop.png", "caption": "Menu engineering" },
+          { "image": "chef-control/chef-food-costs-desktop.png", "caption": "Food costs" },
+          { "image": "chef-control/chef-quick-entry-ai-desktop.png", "caption": "Quick entry with AI" },
+          { "image": "chef-control/chef-login-select-restaurant-desktop.png", "caption": "Restaurant picker" }
+        ],
+        "phones": [
+          { "image": "chef-control/chef-home-mobile.png", "caption": "Landing on a phone" },
+          { "image": "chef-control/chef-quick-entry-ai-mobile.png", "caption": "AI entry on a phone" },
+          { "image": "chef-control/chef-quick-stock-mobile.png", "caption": "Quick stock" },
+          { "image": "chef-control/chef-alertas-mobile.png", "caption": "Alerts" }
+        ]
+      }
+    ]
+  },
+  "path": {
+    "heading": "From the sea to the Andes.",
+    "items": [
+      {
+        "scene": "sea",
+        "place": "Mar del Plata",
+        "period": "2013 to 2016",
+        "title": "First, architecture",
+        "copy": "Before code I studied architecture at the Universidad Nacional de Mar del Plata. It left me with the habit of thinking about space, hierarchy and flow before building anything."
+      },
+      {
+        "scene": "city",
+        "place": "UTN, Globant, Accenture",
+        "period": "2017 to 2023",
+        "title": "Then, code",
+        "copy": "I graduated as a University Programming Technician from UTN and grew inside large teams: backend, legacy systems, microservices and CI/CD."
+      },
+      {
+        "scene": "mountain",
+        "place": "Río Negro",
+        "period": "Now",
+        "title": "Now, Patagonia",
+        "copy": "From here I lead delivery at Interaxa and build products with freelance clients, remotely and in two languages."
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education",
+    "studiesTitle": "Studies",
+    "studies": [
+      { "title": "University Programming Technician", "place": "Universidad Tecnológica Nacional", "period": "2017 to 2020", "status": "Graduated" },
+      { "title": "Architecture", "place": "Universidad Nacional de Mar del Plata", "period": "2013 to 2016", "status": "Not completed" },
+      { "title": "International Baccalaureate", "place": "Holy Trinity College", "period": "2006 to 2012", "status": "Diploma awarded" }
+    ],
+    "certsTitle": "Certifications",
+    "certs": [
+      { "title": "Principles of Artificial Intelligence", "issuer": "Digital House", "date": "September 2025" },
+      { "title": "SQL: building databases", "issuer": "Udemy", "date": "October 2020" },
+      { "title": "Complete Java master, zero to expert", "issuer": "Udemy", "date": "" },
+      { "title": "Spring Boot from scratch", "issuer": "Udemy", "date": "" },
+      { "title": "Docker and networking master", "issuer": "Udemy", "date": "" },
+      { "title": "Complete Web Developer", "issuer": "Udemy", "date": "" }
+    ],
+    "languagesTitle": "Languages",
+    "languages": [
+      { "name": "Spanish", "level": "Native" },
+      { "name": "English", "level": "Fluent" }
+    ]
+  },
+  "contact": {
+    "heading": "Let's talk.",
+    "copy": "I work remotely, in English and Spanish. Tell me what you're building.",
+    "email": "matiasportela94@gmail.com",
+    "emailLabel": "Write to me",
+    "cv": "Download CV",
+    "cvHref": "/cv/matias-portela-cv-en.pdf",
+    "note": "I'll answer from here",
+    "top": "Back to top",
+    "rights": "Matías Portela. Made in Río Negro, Argentine Patagonia."
+  },
+  "case": {
+    "back": "All projects",
+    "visit": "Open the live site",
+    "screensTitle": "Screens",
+    "phonesTitle": "On a phone",
+    "next": "Next project"
+  },
+  "notFound": {
+    "title": "This trail doesn't exist.",
+    "copy": "The page you're looking for isn't here. Head back home and start again from the lake.",
+    "cta": "Back to home"
+  }
+}

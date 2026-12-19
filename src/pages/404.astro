@@ -1,0 +1,33 @@
+---
+// 404 bilingüe (el hosting estático sirve el mismo archivo para cualquier idioma): el lago de noche.
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import { getCopy } from '../i18n';
+
+const es = getCopy('es').notFound;
+const en = getCopy('en').notFound;
+---
+<Base lang="es" altHref="/en/" title="404" description={es.copy}>
+  <section class="lost night">
+    <Scene id="lost" sky="night" label="Ilustración: el lago y la cordillera de noche." />
+    <div class="lost__copy wrap">
+      <p class="lost__code" aria-hidden="true">404</p>
+      <h1 class="lost__title">{es.title}</h1>
+      <p class="lost__lead">{es.copy}</p>
+      <p class="lost__lead" lang="en">{en.title} {en.copy}</p>
+      <div class="lost__ctas">
+        <a class="btn" href="/">{es.cta}</a>
+        <a class="btn btn--ghost" href="/en/" lang="en">{en.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; background: var(--night); color: var(--night-ink); }
+  .lost__copy { position: relative; padding-top: clamp(7rem, 20svh, 12rem); display: grid; justify-items: start; gap: 1rem; }
+  .lost__code { font-family: var(--hand); font-size: 1.5rem; color: #ffb4a3; }
+  .lost__title { font-size: var(--t-h2); font-weight: 600; line-height: 0.95; letter-spacing: -0.04em; max-width: 14ch; }
+  .lost__lead { max-width: 40ch; color: var(--night-muted); font-size: 1.125rem; }
+  .lost__ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+</style>

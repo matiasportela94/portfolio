@@ -1,0 +1,327 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Contact from './Contact.astro';
+import { getCopy, homePath, casePath, otherLang, type Lang } from '../i18n';
+import { shot } from '../lib/shots';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getCopy(lang);
+
+// Mini paisajes de la trayectoria, en la misma técnica que la escena principal.
+const rows = (n: number, fn: (i: number) => string) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+const city = rows(14, (i) => {
+  const x = i * 30 - 4, h = 60 + ((i * 37) % 70), w = 26;
+  const lit = rows(Math.floor(h / 16), (j) => (((i + 1) * (j + 3)) % 3 === 0 ? `<rect x="${x + 6 + ((i + j) % 2) * 10}" y="${232 - h + 8 + j * 16}" width="5" height="6" fill="#f2d48f"/>` : ''));
+  return `<rect x="${x}" y="${232 - h}" width="${w}" height="${h}" fill="#28344a"/>${lit}`;
+});
+---
+<Base lang={lang} altHref={homePath(otherLang(lang))}>
+  <Hero lang={lang} />
+
+  <!-- Adentro de la laptop: el fondo continúa el de la pantalla. -->
+  <section class="now wrap" id="now" aria-labelledby="now-title">
+    <div class="window" data-reveal>
+      <div class="window__rail" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z" /></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3" /></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 18 9 9l4 6 3-4 5 7Z" /></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg>
+      </div>
+      <div class="window__body">
+        <div class="window__head">
+          <p class="window__greet">
+            <span data-greeting data-morning={t.now.greeting.morning} data-afternoon={t.now.greeting.afternoon} data-night={t.now.greeting.night}>{t.now.greeting.morning}</span>,
+            <span class="window__clock" data-clock data-suffix={t.now.clockSuffix} data-lang={lang}>{t.now.clockFallback}</span>
+          </p>
+          <span class="chip live">{t.now.available}</span>
+        </div>
+        <h2 class="title" id="now-title">{t.now.heading}</h2>
+
+        <ul class="stats">
+          {t.now.stats.map((s) => (
+            <li><span class="stats__label">{s.label}</span><strong class="stats__value">{s.value}</strong></li>
+          ))}
+        </ul>
+
+        <div class="window__cols">
+          <section aria-labelledby="feed-title">
+            <h3 class="window__sub" id="feed-title">{t.now.feedTitle}</h3>
+            <ol class="feed">
+              {t.now.feed.map((item) => (
+                <li class="feed__item">
+                  <div class="feed__top">
+                    <strong>{item.company}</strong>
+                    <span class="feed__period">{item.period}</span>
+                  </div>
+                  <p class="feed__role">{item.role}</p>
+                  <p class="feed__copy">{item.description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section aria-labelledby="tasks-title">
+            <h3 class="window__sub" id="tasks-title">{t.now.tasksTitle}</h3>
+            <ul class="tasks">
+              {t.now.tasks.map((task) => (
+                <li class="tasks__item">
+                  <svg class="tasks__check" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" /><path d="m5.5 10.5 3 3 6-7" /></svg>
+                  <div>
+                    <p class="tasks__title">{task.title} <span class="chip">{task.tag}</span></p>
+                    <p class="tasks__copy">{task.copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work wrap" id="work" aria-labelledby="work-title">
+    <div class="work__intro">
+      <h2 class="title" id="work-title" data-reveal>{t.work.heading}</h2>
+      <p class="lead" data-reveal>{t.work.intro}</p>
+    </div>
+    {t.work.items.map((p, i) => (
+      <article class:list={['project', { 'project--flip': i % 2 === 1 }]} aria-labelledby={`p-${p.slug}`}>
+        <a class="project__media browser" href={casePath(lang, p.slug)} tabindex="-1" aria-hidden="true" data-reveal>
+          <span class="browser__bar"><i></i><i></i><i></i><span>{new URL(p.liveUrl).host}</span></span>
+          <Image src={shot(p.cover)} alt={`${p.name}: ${p.pitch}`} widths={[640, 1100, 1600]} sizes="(min-width: 1000px) 60vw, 92vw" loading="lazy" />
+        </a>
+        <div class="project__text" data-reveal>
+          <span class="chip live">{t.work.live}</span>
+          <h3 class="project__name" id={`p-${p.slug}`}><a href={casePath(lang, p.slug)}>{p.name}</a></h3>
+          <p class="project__pitch">{p.pitch}</p>
+          <dl class="project__meta">
+            <div><dt>{t.work.categoryLabel}</dt><dd>{p.category}</dd></div>
+            <div><dt>{t.work.yearLabel}</dt><dd>{p.year}</dd></div>
+          </dl>
+          <ul class="project__stack" aria-label={t.work.stackLabel}>
+            {p.stack.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+          <div class="project__links">
+            <a class="btn" href={casePath(lang, p.slug)}>{t.work.caseLink}<span class="visually-hidden">: {p.name}</span></a>
+            <a class="btn btn--ghost" href={p.liveUrl} target="_blank" rel="noopener">
+              {t.work.siteLink}<span class="visually-hidden">: {p.name}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="path wrap" id="path" aria-labelledby="path-title">
+    <h2 class="title" id="path-title" data-reveal>{t.path.heading}</h2>
+    <ol class="trail">
+      {t.path.items.map((step, i) => (
+        <li class="trail__step" style={`--i:${i}`} data-reveal>
+          <div class="trail__scene" aria-hidden="true">
+            {step.scene === 'sea' && (
+              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d3bd" /><stop offset="1" stop-color="#b9cfd6" /></linearGradient></defs>
+                <rect width="400" height="260" fill="url(#g-sea)" />
+                <circle cx="290" cy="128" r="24" fill="#fff3e2" />
+                <rect y="140" width="400" height="120" fill="#3d6f85" />
+                <path d="M0 150c40-6 80 6 120 0s80 6 120 0 80 6 160 0M0 172c50-6 90 6 140 0s90 6 140 0 70 6 120 0M0 198c40-6 80 6 130 0s90 6 130 0 80 6 140 0" stroke="#9cc0cc" stroke-width="2" fill="none" />
+                <path d="M0 210c60-8 120-4 170 10s110 30 230 24v26H0Z" fill="#e7d3ac" />
+                <path d="M118 84c6-6 12-6 16 0 4-6 10-6 16 0" stroke="#33454c" stroke-width="2" fill="none" />
+              </svg>
+            )}
+            {step.scene === 'city' && (
+              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+                <rect width="400" height="260" fill="#141c2b" />
+                <circle cx="320" cy="60" r="14" fill="#e9e4d4" />
+                <g set:html={city} />
+                <rect y="232" width="400" height="28" fill="#0d131e" />
+                <path d="M30 248h80M150 248h40M240 248h90" stroke="#3b4a63" stroke-width="2" />
+              </svg>
+            )}
+            {step.scene === 'mountain' && (
+              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="g-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86aeca" /><stop offset="1" stop-color="#e4ebe8" /></linearGradient></defs>
+                <rect width="400" height="260" fill="url(#g-mtn)" />
+                <path d="M0 160 60 110l40 26 70-82 50 50 40-30 70 60 70-30v116H0Z" fill="#7d94a6" />
+                <path d="m170 54 22 26-12-4-10 12-8-10-12 6Z" fill="#f5f8f9" />
+                <path d="M0 178c60-20 120 6 200-6s140-22 200-4v42H0Z" fill="#3e5d58" />
+                <rect y="200" width="400" height="60" fill="#3f7086" />
+                <path d="M40 214h60M210 228h90M120 242h50" stroke="#a9cbd6" stroke-width="2" />
+              </svg>
+            )}
+          </div>
+          <p class="trail__meta"><span>{step.period}</span><span>{step.place}</span></p>
+          <h3 class="trail__title">{step.title}</h3>
+          <p class="trail__copy">{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="edu wrap" id="education" aria-labelledby="edu-title">
+    <h2 class="title" id="edu-title" data-reveal>{t.education.heading}</h2>
+    <div class="edu__cols">
+      <section aria-labelledby="studies-title">
+        <h3 class="edu__sub" id="studies-title">{t.education.studiesTitle}</h3>
+        <ul class="edu__list">
+          {t.education.studies.map((s) => (
+            <li><p class="edu__item">{s.title}</p><p class="edu__meta">{s.place}. {s.period}. {s.status}.</p></li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="certs-title">
+        <h3 class="edu__sub" id="certs-title">{t.education.certsTitle}</h3>
+        <ul class="edu__list">
+          {t.education.certs.map((c) => (
+            <li><p class="edu__item">{c.title}</p><p class="edu__meta">{c.issuer}{c.date && `. ${c.date}`}.</p></li>
+          ))}
+        </ul>
+        <h3 class="edu__sub edu__sub--gap">{t.education.languagesTitle}</h3>
+        <ul class="edu__langs">
+          {t.education.languages.map((l) => <li><strong>{l.name}</strong> {l.level}</li>)}
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <Contact lang={lang} slot="footer" />
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 5rem; }
+
+  /* Hoy: ventana de app, como lo que se ve en la pantalla de la laptop. */
+  .now { padding-block: clamp(3rem, 10vw, 7rem) clamp(4rem, 12vw, 9rem); }
+  .window {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 40px 80px -50px rgb(20 33 28 / 0.35);
+    overflow: hidden;
+  }
+  .window__rail { display: none; }
+  .window__body { padding: clamp(1.25rem, 4vw, 3.25rem); min-width: 0; }
+  .window__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .window__greet { color: var(--muted); font-size: var(--t-small); }
+  .window__clock { font-variant-numeric: tabular-nums; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .stats li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1rem; background: var(--surface); min-width: 0; }
+  .stats__label { font-size: var(--t-small); color: var(--muted); line-height: 1.35; }
+  .stats__value { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .window__cols { display: grid; gap: 2.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .window__sub { font-size: var(--t-small); font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; }
+  .feed { border-left: 1px solid var(--line); margin-left: 4px; }
+  .feed__item { position: relative; padding: 0 0 1.5rem 1.4rem; }
+  .feed__item::before { content: ''; position: absolute; left: -5px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
+  .feed__item:first-child::before { background: var(--accent); border-color: var(--accent); }
+  .feed__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+  .feed__top strong { font-size: 1.125rem; letter-spacing: -0.01em; }
+  .feed__period, .feed__role { font-size: var(--t-small); color: var(--muted); }
+  .feed__copy { margin-top: 0.4rem; max-width: 56ch; }
+  .tasks { display: grid; gap: 0.75rem; }
+  .tasks__item { display: flex; gap: 0.9rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+  .tasks__check { width: 20px; flex: none; margin-top: 0.15rem; }
+  .tasks__check rect { fill: var(--ink); }
+  .tasks__check path { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tasks__title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 600; }
+  .tasks__title .chip { font-weight: 400; padding-block: 0.15rem; }
+  .tasks__copy { margin-top: 0.3rem; color: var(--muted); }
+
+  @media (min-width: 760px) {
+    .window { grid-template-columns: 64px 1fr; }
+    .window__rail { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; padding-top: 1.6rem; border-right: 1px solid var(--line); background: var(--ground); }
+    .window__rail svg { width: 22px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
+    .window__rail svg:first-child { stroke: var(--ink); }
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stats li { padding: 1.25rem; min-height: 9.5rem; }
+  }
+  @media (min-width: 1000px) {
+    .window__cols { grid-template-columns: 1.3fr 1fr; gap: 3.5rem; }
+  }
+
+  /* Proyectos: filas alternadas, captura grande + texto. */
+  .work { padding-bottom: clamp(4rem, 12vw, 9rem); }
+  .work__intro { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 7vw, 5.5rem); }
+  .project { display: grid; gap: 1.75rem; align-items: center; }
+  .project + .project { margin-top: clamp(4rem, 10vw, 8rem); }
+  .browser {
+    display: block;
+    background: #e6eae7;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 40px 80px -50px rgb(20 33 28 / 0.45);
+  }
+  .browser__bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 0.9rem; font-size: 0.75rem; color: var(--muted); }
+  .browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9cfcb; }
+  .browser__bar span { margin-left: 0.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: scale 0.9s var(--ease); }
+  .project__media:hover img { scale: 1.03; }
+  .project__text { display: grid; justify-items: start; gap: 1rem; min-width: 0; }
+  .project__name { font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .project__name a { text-decoration: none; }
+  .project__name a:hover { color: var(--accent); }
+  .project__pitch { font-size: 1.125rem; max-width: 40ch; }
+  .project__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: var(--t-small); }
+  .project__meta dt { color: var(--muted); }
+  .project__stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+  @media (min-width: 1000px) {
+    .project { grid-template-columns: 1.55fr 1fr; gap: 4rem; }
+    .project--flip { grid-template-columns: 1fr 1.55fr; }
+    .project--flip .project__media { order: 2; }
+  }
+
+  /* Trayectoria: un sendero que sube del mar a la montaña. */
+  .path { padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 12vw, 10rem); }
+  .trail { display: grid; gap: 3rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); position: relative; }
+  .trail__scene { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 1.1rem; }
+  .trail__scene svg { width: 100%; height: 100%; }
+  .trail__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--t-small); color: var(--muted); }
+  .trail__meta span:first-child { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .trail__title { font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.02em; margin-top: 0.3rem; }
+  .trail__copy { margin-top: 0.5rem; max-width: 42ch; }
+  @media (min-width: 900px) {
+    .trail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; align-items: start; }
+    /* El sendero sube: cada paso un escalón más arriba. */
+    .trail__step { margin-top: calc((2 - var(--i)) * 5rem); }
+    .trail::before {
+      content: '';
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 4rem;
+      height: 10rem;
+      border-top: 2px dashed var(--line);
+      transform-origin: left;
+      rotate: -5deg;
+      z-index: -1;
+    }
+  }
+
+  /* Formación: listas tipográficas. */
+  .edu { padding-bottom: clamp(5rem, 12vw, 9rem); }
+  .edu__cols { display: grid; gap: 2.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .edu__sub { font-size: var(--t-small); font-weight: 600; color: var(--muted); padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .edu__sub--gap { margin-top: 2.5rem; }
+  .edu__list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .edu__item { font-weight: 500; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .edu__meta { color: var(--muted); font-size: var(--t-small); margin-top: 0.15rem; }
+  .edu__langs { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-top: 1rem; }
+  .edu__langs strong { font-weight: 600; margin-right: 0.35rem; }
+  @media (min-width: 900px) { .edu__cols { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+</style>

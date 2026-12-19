@@ -1,0 +1,101 @@
+---
+// Cierre: el mismo lago, de noche. La laptop sigue abierta con un mail a medio escribir.
+import Scene from './Scene.astro';
+import Laptop from './Laptop.astro';
+import { getCopy, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const year = new Date().getFullYear();
+const sceneLabel = lang === 'es'
+  ? 'Ilustración: el mismo lago de noche, con luna y estrellas; la laptop sigue abierta sobre la mesa.'
+  : 'Illustration: the same lake at night, with the moon and stars; the laptop is still open on the table.';
+---
+<footer class="contact night" id="contact">
+  <div class="contact__stage">
+    <Scene id="night" sky="night" label={sceneLabel} />
+    <div class="table" aria-hidden="true"></div>
+    <Laptop>
+      <div class="mail" aria-hidden="true">
+        <p><span>{lang === 'es' ? 'Para' : 'To'}</span> {t.contact.email}</p>
+        <p><span>{lang === 'es' ? 'Asunto' : 'Subject'}</span> {lang === 'es' ? 'Hola Matías' : 'Hi Matías'}</p>
+        <p class="mail__body"><i></i></p>
+      </div>
+      <p class="note contact__note" slot="note" aria-hidden="true">
+        {t.contact.note}
+        <svg viewBox="0 0 60 60"><path d="M8 6c20 4 30 20 28 46m0 0 7-10m-7 10-8-9" /></svg>
+      </p>
+    </Laptop>
+
+    <div class="contact__copy wrap">
+      <h2 class="title contact__title" data-reveal>{t.contact.heading}</h2>
+      <p class="contact__lead">{t.contact.copy}</p>
+      <a class="contact__email" href={`mailto:${t.contact.email}`}>
+        <span class="visually-hidden">{t.contact.emailLabel}: </span>{t.contact.email}
+      </a>
+      <div class="contact__ctas">
+        <a class="btn" href={`mailto:${t.contact.email}`}>{t.contact.emailLabel}</a>
+        <a class="btn btn--ghost" href={t.contact.cvHref} download>{t.contact.cv}</a>
+      </div>
+    </div>
+  </div>
+  <div class="contact__base">
+    <p>© {year} {t.contact.rights}</p>
+    <a href="#top">{t.contact.top}</a>
+  </div>
+</footer>
+
+<style>
+  .contact { background: var(--night); color: var(--night-ink); }
+  .contact__stage {
+    position: relative;
+    min-height: max(100svh, 720px);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .contact__copy { position: relative; padding-top: clamp(6rem, 16svh, 10rem); }
+  .contact__title { font-size: var(--t-display); line-height: 0.88; letter-spacing: -0.055em; }
+  .contact__lead { margin-top: 1.2rem; max-width: 34ch; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.4; color: var(--night-muted); }
+  .contact__email {
+    display: inline-block;
+    margin-top: 1.4rem;
+    font-size: clamp(1.15rem, 3.2vw, 2.1rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .contact__email:hover { color: #ffb4a3; }
+  .contact__ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .contact__note { position: absolute; left: 4%; bottom: 100%; white-space: nowrap; color: var(--night-ink); }
+  .contact__note svg { width: 3em; margin: 0.2em 0 0 6em; }
+
+  .contact__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    padding: 1.25rem max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+    font-size: var(--t-small);
+    color: var(--night-muted);
+    background: #2a1a10;
+  }
+  .contact__base a { color: var(--night-ink); display: inline-flex; align-items: center; min-height: 44px; }
+
+  .mail { position: absolute; inset: 0; padding: 4cqi 5cqi; display: grid; align-content: start; gap: 2cqi; font-size: 3.4cqi; color: var(--ink); }
+  .mail p { padding-bottom: 2cqi; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mail span { color: var(--muted); margin-right: 1.5cqi; }
+  .mail__body { border: 0 !important; }
+  .mail__body i { display: inline-block; width: 0.5cqi; height: 4cqi; background: var(--ink); }
+  :global(html.motion) .mail__body i { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Teléfono: el texto arriba ocupa más; la laptop baja y se achica para no taparlo. */
+  @media (max-width: 760px) {
+    .contact__stage { min-height: max(100svh, 760px); }
+    .contact__note { display: none; }
+  }
+</style>
