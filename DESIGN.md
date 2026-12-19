@@ -63,21 +63,23 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Proyectos, Cómo trabajo,
 Trayectoria, Contacto.
 
-### Del hero a "Hoy": borde pixelado que sube
+### Del hero a "Hoy": hero fijo y secciones que suben
 
-Pedido de Matías sobre una referencia de cofounder.co (la ilustración se deshace en cuadrados del color del
-fondo). Al cargar se ve solo la ilustración. El primer giro de la rueda no muestra el corte: la ilustración
-queda fija (`position: sticky`) durante `--lag` (22svh) y en ese tramo el contenido del hero (textos, botones,
-notificaciones, píldora; no la imagen) se vuelve transparente y se desenfoca. Recién después la sección Hoy
-sube con su techo pixelado pegado y el corte pasa por encima del hero: arranca bajada `--band + --overlap` y
-llega a su lugar justo cuando el hero termina de salir (`view-timeline: --hero`, rango `exit`). El borde
-tiene 8 patrones de cuadrados que se turnan a lo largo de ese recorrido (uno por octavo), así con cada giro
-de la rueda los cuadrados cambian y parecen moverse. Por eso el corte va un poco más rápido que el
-scroll, pero la distancia entre el corte y la ventana no cambia (la primera versión movía solo la cortina y
-esa distancia crecía mientras se bajaba). La sección se monta sobre el pie del hero (`margin-top:
--var(--overlap)`). Sin movimiento o sin soporte de scroll-driven animations, el borde queda fijo al pie del
-hero, se ve un solo patrón, el contenido del hero no se difumina y la píldora sube para no quedar tapada
-(`--edge-offset`). Los patrones salen de semillas fijas en el frontmatter de `Home.astro`.
+Pedidos de Matías sobre una referencia de cofounder.co. Todo lo que se ve al entrar (ilustración, textos,
+botones, notificaciones, píldora y barra de arriba) queda fijo: el hero es `position: sticky` y la barra
+`position: fixed` (solo en la home). Las secciones de abajo, envueltas en `.rise`, suben por encima con el
+scroll normal, con un techo pixelado de cuadrados del color del fondo. Nada del hero se mueve.
+
+- Con cada giro de la rueda, el contenido del hero y la barra (no la imagen) quedan un poco más
+  transparentes y borrosos. Es leve a propósito: llega a 55 % de opacidad y 2px de desenfoque a lo largo de
+  una pantalla de scroll (`scroll(root)`).
+- El primer giro solo difumina; el corte entra en el segundo. `.rise` arranca `--lag + --band` debajo del
+  pie del hero.
+- El borde tiene 8 patrones de cuadrados que se turnan cada 12svh de scroll, así los cuadrados parecen
+  moverse. Salen de semillas fijas en el frontmatter de `Home.astro`.
+- Sin movimiento o sin scroll-driven animations (Firefox), el hero igual queda fijo, pero sin difuminado,
+  con un solo patrón, el borde montado sobre el pie del hero (`--overlap`) y la píldora subida para no
+  quedar tapada (`--edge-offset`).
 
 ### Cómo trabajo (`#process`)
 

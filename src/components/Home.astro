@@ -16,9 +16,10 @@ const { lang } = Astro.props;
 const t = getCopy(lang);
 
 // Borde pixelado (como cofounder.co): el techo de la sección Hoy es una grilla de cuadrados del color del
-// fondo que se densifica hacia abajo. La sección se monta sobre el pie del hero (--overlap) y, con
-// movimiento, arranca escondida debajo y sube pegada a su borde mientras el hero sale de la pantalla: el
-// corte pasa por encima de la ilustración y la distancia al contenido no cambia. Hay FRAMES patrones
+// fondo que se densifica hacia abajo. El hero queda fijo y todas las secciones (envueltas en .rise) suben
+// por encima con el scroll normal: el corte pasa por encima de la ilustración pegado al contenido. Con
+// movimiento, .rise arranca más abajo (--lag) para que el primer giro de la rueda solo difumine el
+// contenido del hero; sin movimiento, se monta sobre su pie (--overlap). Hay FRAMES patrones
 // distintos que se turnan a medida que se baja, así los cuadrados parecen moverse. Semillas fijas: los
 // patrones son los mismos en cada build. Los semitransparentes van en otro path.
 const COLS = 64, ROWS = 6, FRAMES = 8;
@@ -77,7 +78,6 @@ const frames = Array.from({ length: FRAMES }, (_, f) => {
       </div>
     </div>
   </section>
-  </div>
 
   <section class="work wrap" id="work" aria-labelledby="work-title">
     <div class="work__intro">
@@ -173,6 +173,7 @@ const frames = Array.from({ length: FRAMES }, (_, f) => {
       ))}
     </ol>
   </section>
+  </div>
 
   <Contact lang={lang} slot="footer" />
 </Base>
@@ -199,26 +200,26 @@ const frames = Array.from({ length: FRAMES }, (_, f) => {
 <style>
   section[id] { scroll-margin-top: 5rem; }
 
-  /* Borde pixelado + sección Hoy: se monta sobre el pie del hero y sube con él (ver comentario arriba). */
-  :global(body) { timeline-scope: --hero; }
-  .rise { position: relative; z-index: 1; margin-top: calc(-1 * var(--overlap)); background: var(--ground); }
+  /* Borde pixelado + secciones que suben sobre el hero fijo (ver comentario arriba). */
+  .rise { position: relative; z-index: 2; margin-top: calc(-1 * var(--overlap)); background: var(--ground); }
+  /* La barra de arriba también queda fija con el hero y la tapan las secciones al subir (z 1: entre el hero
+     y .rise). Solo en la home: este CSS no se carga en otras páginas. */
+  :global(body .frame.frame--overlay) { position: fixed; z-index: 1; }
   .rise__edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--band); }
   .rise__frame + .rise__frame { display: none; } /* sin movimiento: un solo patrón, fijo */
   @supports (animation-timeline: view()) {
     /* La línea de tiempo va en otra regla (más específica) a propósito: si quedan juntas, el minificador las
        funde en un solo shorthand `animation` con el timeline adentro, que Chrome descarta entero. */
-    /* Con movimiento se monta además --band sobre el hero: el borde arranca bajado y así nunca pasa del pie
-       del hero, y sus huecos siempre muestran la ilustración (si no, los de abajo mostraban fondo liso). */
-    :global(html.motion) .rise { margin-top: calc(-1 * (var(--overlap) + var(--band))); animation: edge-rise linear both; }
-    :global(html.motion) :global(body) .rise { animation-timeline: --hero; animation-range: exit 0% exit 100%; }
-    /* Cada patrón se ve en su octavo del recorrido (fuera de su rango la animación no aplica y queda en 0);
-       el último se queda (forwards) cuando la sección llega a su lugar. */
+    /* Con movimiento, .rise arranca --lag + --band debajo del pie del hero: el borde entra recién después
+       de ~--lag de scroll (segundo giro de la rueda). */
+    :global(html.motion) .rise { margin-top: calc(var(--lag) + var(--band)); }
+    /* Cada patrón se ve en su tramo de 12svh de scroll desde que entra el borde (fuera de su rango la
+       animación no aplica y queda en 0); el último se queda (forwards). */
     :global(html.motion) .rise__frame { opacity: 0; animation: frame-on linear; }
     :global(html.motion) .rise__frame + .rise__frame { display: inline; } /* misma forma que la regla que los oculta, para ganarle */
     :global(html.motion) .rise__frame:last-child { animation-fill-mode: forwards; }
-    :global(html.motion) :global(body) .rise__frame { animation-timeline: --hero; animation-range: exit calc(var(--f) * 12.5%) exit calc((var(--f) + 1) * 12.5%); }
+    :global(html.motion) :global(body) .rise__frame { animation-timeline: scroll(root); animation-range: calc(var(--lag) + var(--f) * 12svh) calc(var(--lag) + (var(--f) + 1) * 12svh); }
   }
-  @keyframes edge-rise { from { translate: 0 calc(var(--band) + var(--overlap)); } }
   @keyframes frame-on { from, to { opacity: 1; } }
 
   /* Hoy: ventana de app, como lo que se ve en la pantalla de la laptop. */

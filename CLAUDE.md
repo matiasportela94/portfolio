@@ -22,11 +22,11 @@ cofounder.co con ilustraciones pintadas (Figma AI), base de la versión final. `
 src/i18n/es.json, en.json   TODO el texto visible. en.json espeja es.json (index.ts lo fuerza por tipo)
 src/i18n/index.ts           getCopy(lang) y las rutas: es en "/", en en "/en/"
 src/components/Header.astro barra absoluta; prop overlay = blanca con botones de vidrio sobre ilustración
-src/components/Hero.astro   ilustración a sangre (fija con sticky un tramo --lag) + texto + notificaciones +
-                            píldora; el contenido se difumina al bajar, la imagen no
-src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj; el borde
-                            pixelado que sube sobre el hero vive acá (.rise, 8 patrones que se turnan), con
-                            tokens --cell/--band/--overlap/--lag
+src/components/Hero.astro   hero fijo (sticky): ilustración + texto + notificaciones + píldora; el contenido
+                            y la barra se difuminan apenas al bajar, la imagen no
+src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj; todas las
+                            secciones van en .rise, que sube sobre el hero con un borde pixelado (8 patrones
+                            que se turnan); tokens --cell/--band/--overlap/--lag. Fija la barra en la home
 src/components/CvMenu.astro botón "Descargar CV" con popover de dos PDF; se usa en el hero y en contacto
 src/components/Contact.astro cierre al atardecer; se usa como footer en todas las páginas
 src/components/ProjectCase.astro página de caso
@@ -59,12 +59,14 @@ Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
   checklist del proceso. El timeline va en una regla aparte, más específica
   (`:global(html.motion) :global(body) .x { animation-timeline: … }`). Para verificar: en el navegador,
   `getComputedStyle(el).animationName` no tiene que ser `none`.
-- **Un `view-timeline` con nombre solo lo ven los descendientes.** `--hero` lo define `.hero` y lo usa `.rise`
-  (hermano): por eso `body` lleva `timeline-scope: --hero`.
+- **Con el hero sticky, su `view()` no avanza** (queda quieto en pantalla). Las animaciones del hero y del
+  borde usan `scroll(root)` con rangos en `svh`.
+- **Todo lo que va debajo del hero tiene que estar dentro de `.rise`** (fondo opaco, z-index 2): una sección
+  afuera dejaría ver el hero fijo a través. La barra fija (z 1) queda entre el hero (z 0) y `.rise`.
 
-- **Lo que solo hace falta con movimiento va en la regla de `html.motion`.** El solapamiento extra del borde
-  (`--band`) fuera de esa regla empujaba la notificación del hero encima de los botones en el celular con
-  movimiento reducido.
+- **Lo que solo hace falta con movimiento va en la regla de `html.motion`.** Un desplazamiento del borde
+  pensado para la versión animada, puesto fuera de esa regla, empujó la notificación del hero encima de los
+  botones en el celular con movimiento reducido.
 
 - **Popover del menú en desktop.** El `<nav popover>` se muestra en línea desde 860px pisando el estilo del UA
   (`display: flex; position: static`). Si se cambia el selector, el menú desaparece en desktop.

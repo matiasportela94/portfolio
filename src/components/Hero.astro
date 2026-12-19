@@ -55,18 +55,19 @@ const t = getCopy(lang);
     /* Lo que tapa de abajo la sección siguiente cuando el borde pixelado queda fijo (sin movimiento);
        con movimiento arranca escondida y es 0. Ver .rise en Home.astro. */
     --edge-offset: calc(var(--band) + var(--overlap));
-    /* Con movimiento el hero mide una pantalla + --hero-lag: la ilustración queda fija (sticky) ese tramo
-       mientras el contenido se difumina, y recién después entra el borde pixelado de la sección Hoy. */
+    /* El hero entero (imagen, texto, notificaciones, píldora) queda fijo (sticky) y las secciones de abajo
+       suben por encima (.rise en Home.astro). Si la pantalla es más baja que el hero, se fija cuando su pie
+       llega abajo, así nunca se corta la píldora. */
     --screen: max(100svh, 640px);
-    --hero-lag: 0px;
-    position: relative;
-    view-timeline: --hero;
-    height: calc(var(--screen) + var(--hero-lag));
+    position: sticky;
+    top: calc(100svh - var(--screen));
+    z-index: 0;
+    height: var(--screen);
     overflow: clip;
     isolation: isolate;
     color: #fff;
   }
-  .hero__stage { position: sticky; top: 0; height: var(--screen); z-index: -1; }
+  .hero__stage { position: absolute; inset: 0; z-index: -1; }
   .hero__bg {
     position: absolute;
     inset: 0;
@@ -86,15 +87,18 @@ const t = getCopy(lang);
   }
 
   @supports (animation-timeline: view()) {
-    :global(html.motion) .hero { --edge-offset: 0px; --hero-lag: var(--lag); }
-    /* Al bajar, el contenido del hero (no la ilustración) se vuelve transparente y se desenfoca un poco.
+    :global(html.motion) .hero { --edge-offset: 0px; }
+    /* Al bajar, el contenido del hero y la barra de arriba (no la ilustración) se vuelven apenas
+       transparentes y borrosos, un poco más con cada giro de la rueda, sin moverse. Pedido de Matías: leve.
        Timeline en regla aparte: ver la trampa del minificador en CLAUDE.md. */
-    :global(html.motion) .hero__inner, :global(html.motion) .hero__pill { animation: hero-fade linear both; }
+    :global(html.motion) .hero__inner, :global(html.motion) .hero__pill,
+    :global(html.motion) :global(.frame.frame--overlay) { animation: hero-fade linear both; }
     :global(html.motion) :global(body) .hero__inner,
-    :global(html.motion) :global(body) .hero__pill { animation-timeline: --hero; animation-range: contain 0% exit 40%; }
+    :global(html.motion) :global(body) .hero__pill,
+    :global(html.motion) :global(body .frame.frame--overlay) { animation-timeline: scroll(root); animation-range: 0 100svh; }
   }
-  @keyframes hero-fade { to { opacity: 0; filter: blur(6px); } }
-  .hero__inner { position: absolute; inset: 0 0 auto; height: var(--screen); }
+  @keyframes hero-fade { to { opacity: 0.55; filter: blur(2px); } }
+  .hero__inner { position: relative; height: 100%; }
   .hero__copy { padding-top: clamp(6.5rem, 16svh, 9.5rem); max-width: 38rem; }
   .hero__title {
     font-size: clamp(2.4rem, 4.3vw, 3.9rem);
@@ -143,7 +147,7 @@ const t = getCopy(lang);
   .hero__pill {
     position: absolute;
     left: 50%;
-    bottom: calc(var(--hero-lag) + var(--edge-offset) + clamp(1rem, 3.5svh, 2rem));
+    bottom: calc(var(--edge-offset) + clamp(1rem, 3.5svh, 2rem));
     translate: -50% 0;
     display: inline-flex;
     align-items: center;
