@@ -10,7 +10,7 @@ cofounder.co con ilustraciones pintadas (Figma AI), base de la versión final. `
 ## Stack y por qué
 
 - **Astro 7, salida estática.** El sitio es contenido; no hay datos dinámicos. ~1 KB de JS gzip
-  (el reloj de la sección Hoy, el cierre del menú y el tipeo del código en la laptop). Los popovers (menú, CV) son nativos.
+  (el reloj de la sección Hoy, el cierre del menú y la carga del video del hero). Los popovers (menú, CV) son nativos.
 - **Sin framework de UI ni Tailwind.** Componentes `.astro` con CSS scoped y tokens en `src/styles/global.css`.
 - **Todo el movimiento es CSS** (en esta rama no hay GSAP ni Lenis).
 - **Navegación = carga completa** con `@view-transition { navigation: auto; }`. No se usa `ClientRouter`:
@@ -22,11 +22,13 @@ cofounder.co con ilustraciones pintadas (Figma AI), base de la versión final. `
 src/i18n/es.json, en.json   TODO el texto visible. en.json espeja es.json (index.ts lo fuerza por tipo)
 src/i18n/index.ts           getCopy(lang) y las rutas: es en "/", en en "/en/"
 src/components/Header.astro barra absoluta; prop overlay = blanca con botones de vidrio sobre ilustración
-src/components/Hero.astro   hero fijo (sticky): ilustración + texto + notificaciones + píldora; el contenido
-                            y la barra se difuminan apenas al bajar, la imagen no
+src/components/Hero.astro   hero fijo (sticky): ilustración + video encima + texto + notificaciones (en el
+                            plano de la laptop) + píldora; el contenido y la barra se difuminan al bajar
 src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj; todas las
-                            secciones van en .rise, que sube sobre el hero con un borde pixelado (8 patrones
-                            que se turnan); tokens --cell/--band/--overlap/--lag. Fija la barra en la home
+                            secciones van en .rise, que sube sobre el hero con un PixelEdge arriba; tokens
+                            --cell/--band/--overlap/--lag. Fija la barra en la home
+src/components/PixelEdge.astro borde de cuadrados con 8 patrones (flip = denso arriba); quien lo usa pone la
+                            posición y la línea de tiempo de los patrones. Lo usan .rise (Home) y el cierre
 src/components/CvMenu.astro botón "Descargar CV" con popover de dos PDF; se usa en el hero y en contacto
 src/components/Contact.astro cierre al atardecer; se usa como footer en todas las páginas
 src/components/ProjectCase.astro página de caso
@@ -35,17 +37,23 @@ src/assets/projects/        capturas originales (PNG); Astro las pasa a webp en 
 src/assets/hero/            ilustraciones generadas con Figma AI (prompts en DESIGN.md)
 public/cv/                  CV Lead y Software Engineer (en inglés) + export de LinkedIn (no enlazado)
 public/fonts/               Switzer y Gambetta self-hosted
+public/video/hero.mp4       video del hero, versión web (~1,4 MB)
+assets-src/                 originales pesados, fuera de git (video de Veo)
 ```
 
 Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
 
 ## Reglas e invariantes
 
-- **Texto nuevo → clave en `es.json` y en `en.json`**, nunca hardcodeado en el template. Excepciones
-  conscientes: los textos decorativos `aria-hidden` dentro de la pantalla del mail en `Contact.astro` y el
-  código que se tipea en la laptop del hero (`Hero.astro`).
-- **Si cambia la ilustración del hero, hay que volver a medir las cuatro esquinas** del área de código
-  (`quad` en `Hero.astro`, en píxeles de la imagen de 1536×864). Si no, el código tipeado queda corrido.
+- **Texto nuevo → clave en `es.json` y en `en.json`**, nunca hardcodeado en el template. Excepción
+  consciente: los textos decorativos `aria-hidden` dentro de la pantalla del mail en `Contact.astro`.
+- **Si cambia la ilustración o el video del hero, hay que volver a medir las cuatro esquinas** de la pantalla
+  de la laptop (`quad` en `Hero.astro`, en píxeles de la imagen de 1536×864). Las notificaciones toman de
+  ahí su inclinación.
+- **El video del hero se procesa así** (ffmpeg; el original queda en `assets-src/`, ignorado por git):
+  `ffmpeg -i assets-src/hero-veo-original.mp4 -filter_complex "[0:v]split[a][b];[a]trim=start=1,setpts=PTS-STARTPTS[main];[b]trim=0:1,setpts=PTS-STARTPTS[head];[main][head]xfade=transition=fade:duration=1:offset=<duración-2>,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 28 -movflags +faststart public/video/hero.mp4`.
+  El fundido final cierra el loop. Playwright con su Chromium no reproduce H.264: para probar el video usar
+  `chromium.launch({ channel: 'chrome' })`.
 - **Un proyecto nuevo** = un item en `work.items` de ambos JSON + sus capturas en `src/assets/projects/`.
   Las páginas de caso salen solas de `getStaticPaths`. Si falta una captura, el build falla (`lib/shots.ts`).
 - **Texto blanco sobre ilustración siempre con velo** (`::before` con gradiente). El cielo de la imagen es

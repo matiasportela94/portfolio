@@ -77,25 +77,33 @@ scroll normal, con un techo pixelado de cuadrados del color del fondo. Nada del 
   pie del hero.
 - El borde tiene 8 patrones de cuadrados que se turnan cada 12svh de scroll, así los cuadrados parecen
   moverse. Salen de semillas fijas en el frontmatter de `Home.astro`.
+- La junta entre la última sección y el cierre ("Hablemos") lleva el mismo borde, dado vuelta: el fondo
+  claro se deshace en cuadrados sobre el atardecer (pedido de Matías). Sus patrones se turnan mientras el
+  cierre entra en pantalla (`view-timeline: --contact`). Como el cierre es el footer de todas las páginas,
+  también aparece en las de proyecto.
 - Sin movimiento o sin scroll-driven animations (Firefox), el hero igual queda fijo, pero sin difuminado,
   con un solo patrón, el borde montado sobre el pie del hero (`--overlap`) y la píldora subida para no
   quedar tapada (`--edge-offset`).
 
-### Código que se tipea en la laptop
+### Hero animado (video de Veo)
 
-Pedido de Matías: que en la pantalla de la laptop se esté escribiendo código. Encima del editor pintado va
-un `<pre>` con código real de Anthony (contar stock por audio, colores de VS Code Dark+), que se tipea de a
-una letra en loop. Calza en perspectiva con una homografía (`matrix3d`) calculada en el build desde las
-cuatro esquinas del área de código, medidas a mano sobre la imagen de 1536×864. Una caja replica el
-`object-fit: cover` de la imagen (y su `object-position`, 72 % en el celular) y el script escala la capa
-con la imagen (`--k`). Los números de línea y la barra lateral siguen siendo los pintados. Sin JS se ve el
-código pintado; con movimiento reducido, el código completo y quieto.
+Pedido de Matías: que la ilustración se mueva (cascada, arroyo, hojas del árbol de la derecha, bosque
+lejano) y que en la laptop se esté escribiendo código. Lo generó Matías con Veo 3.1 (de imagen a video)
+desde el chat de Weave, con la imagen del hero como primer cuadro. El encuadre coincide con la imagen.
 
-**Pendiente: video del hero.** Elegido: animar la ilustración con Veo 3.1 (de imagen a video, loop de 8 s
-con el primer y el último cuadro iguales): cascada, arroyo, hojas del árbol de la derecha, bosque lejano.
-Desde acá no se pudo generar: la cuenta de Weave ya usó sus corridas gratis. Matías lo genera desde el chat
-de Weave y lo deja en `public/video/hero.mp4`; después hay que comprimirlo, hacer la versión de celular
-(720p) y montarlo con la imagen como póster, detrás del código tipeado. Prompt:
+- **La pantalla de la laptop es la del video.** El código cambia solo, ilegible como el resto de la pintura.
+  Hubo una versión con código de Anthony legible tipeado por encima (homografía sobre la pantalla); Matías
+  eligió el del video, más integrado.
+- **El original** (720p, 10 s, 8,2 MB, con audio) está en `assets-src/hero-veo-original.mp4`, fuera de git.
+  En `public/video/hero.mp4` va la versión web: sin audio, H.264 CRF 28, `faststart`, ~1,4 MB. El loop se
+  cierra con un fundido de 1 s del final hacia el segundo 1 (el original no termina igual que empieza).
+  Comando en `CLAUDE.md`.
+- **Carga:** la imagen sigue siendo el LCP y lo que se ve primero. El script pone el `src` del video y lo
+  muestra con un fundido cuando empieza a reproducirse. No carga con movimiento reducido, sin JS ni con
+  ahorro de datos. Se pausa cuando las secciones terminan de tapar el hero.
+- Es 720p: en pantallas grandes se ve un poco más suave que la imagen. Si se regenera, pedir 1080p.
+
+Prompt usado (Veo 3.1 Image to Video, 8 s, 16:9, sin audio):
 
 > Locked-off static camera, a living painting. Hand-painted anime background art, keep the exact
 > composition, colors and every object in place. Only subtle natural ambient motion: the waterfall on the
@@ -106,6 +114,23 @@ de Weave y lo deja en `public/video/hero.mp4`; después hay que comprimirlo, hac
 
 Negativo: camera movement, zoom, pan, dolly, people, hands, text, new objects, morphing, flicker, laptop
 moving, style change.
+
+### Notificaciones del hero
+
+Se apilan como en un teléfono y salen de la laptop (pedidos de Matías). Primero aparece "Project lead en
+Interaxa" justo arriba de la pantalla; después "Anthony" debajo, empujándola hacia arriba; al final
+"Bristol" debajo de las dos, empujando a ambas. Cada una sube desde la pantalla con fundido y un desenfoque
+que se va. La pila está anclada abajo a la izquierda: la ranura de cada tarjeta se abre (`grid-template-rows`
+de 0fr a 1fr) y eso empuja a las de arriba. La ranura cerrada mide 0 porque la tarjeta va dentro de un
+`.slot__in` sin relleno ni margen.
+
+Son chicas (18rem) y están en el plano de la pantalla, prolongado hacia arriba: la pila se apoya sobre el
+borde superior y no sobre la pantalla misma, porque ahí el borde de abajo, más inclinado, les daba otro
+ángulo (primer intento, que Matías vio torcido). La homografía (`matrix3d`) sale de las cuatro esquinas de
+la pantalla medidas a mano sobre la imagen de 1536×864. La esquina de abajo a la izquierda se ubica sobre la
+imagen con la misma cuenta que `object-fit: cover` (`--ax`, `--ay`), así acompaña a la laptop en cualquier
+ancho. Una primera versión entraba desde el borde derecho con rebote, estilo macOS, y se sentía agresiva. En
+el celular se ve una sola (Bristol), plana, debajo de la laptop.
 
 ### Cómo trabajo (`#process`)
 

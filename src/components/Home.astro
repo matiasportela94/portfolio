@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Contact from './Contact.astro';
+import PixelEdge from './PixelEdge.astro';
 import { getCopy, homePath, casePath, otherLang, type Lang } from '../i18n';
 import { shot } from '../lib/shots';
 import sea from '../assets/hero/path-sea.png';
@@ -15,42 +16,18 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getCopy(lang);
 
-// Borde pixelado (como cofounder.co): el techo de la sección Hoy es una grilla de cuadrados del color del
-// fondo que se densifica hacia abajo. El hero queda fijo y todas las secciones (envueltas en .rise) suben
-// por encima con el scroll normal: el corte pasa por encima de la ilustración pegado al contenido. Con
-// movimiento, .rise arranca más abajo (--lag) para que el primer giro de la rueda solo difumine el
-// contenido del hero; sin movimiento, se monta sobre su pie (--overlap). Hay FRAMES patrones
-// distintos que se turnan a medida que se baja, así los cuadrados parecen moverse. Semillas fijas: los
-// patrones son los mismos en cada build. Los semitransparentes van en otro path.
-const COLS = 64, ROWS = 6, FRAMES = 8;
-const frames = Array.from({ length: FRAMES }, (_, f) => {
-  let seed = 7 + f * 7919;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  let solid = '', soft = '';
-  for (let y = 0; y < ROWS; y++) {
-    const density = ((y + 1) / ROWS) ** 1.7;
-    for (let x = 0; x < COLS; x++) {
-      if (y < ROWS - 1 && rand() > density) continue;
-      const cell = `M${x} ${y}h1v1h-1z`;
-      if (y < ROWS - 2 && rand() < 0.3) soft += cell; else solid += cell;
-    }
-  }
-  return { solid, soft };
-});
+// Borde pixelado (PixelEdge) en el techo de .rise. El hero queda fijo y todas las secciones (envueltas en
+// .rise) suben por encima con el scroll normal: el corte pasa por encima de la ilustración pegado al
+// contenido. Con movimiento, .rise arranca más abajo (--lag) para que el primer giro de la rueda solo
+// difumine el contenido del hero; sin movimiento, se monta sobre su pie (--overlap). Los patrones del borde
+// se turnan cada 12svh de scroll desde que entra, así los cuadrados parecen moverse.
 
 ---
 <Base lang={lang} altHref={homePath(otherLang(lang))} overlay>
   <Hero lang={lang} />
 
   <div class="rise">
-  <svg class="rise__edge" viewBox={`0 0 ${COLS} ${ROWS}`} preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
-    {frames.map((fr, i) => (
-      <g class="rise__frame" style={`--f:${i}`}>
-        <path d={fr.soft} fill="var(--ground)" opacity="0.6" />
-        <path d={fr.solid} fill="var(--ground)" />
-      </g>
-    ))}
-  </svg>
+  <PixelEdge />
   <section class="now wrap" id="now" aria-labelledby="now-title">
     <div class="window" data-reveal>
       <div class="window__rail" aria-hidden="true">
@@ -205,8 +182,7 @@ const frames = Array.from({ length: FRAMES }, (_, f) => {
   /* La barra de arriba también queda fija con el hero y la tapan las secciones al subir (z 1: entre el hero
      y .rise). Solo en la home: este CSS no se carga en otras páginas. */
   :global(body .frame.frame--overlay) { position: fixed; z-index: 1; }
-  .rise__edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--band); }
-  .rise__frame + .rise__frame { display: none; } /* sin movimiento: un solo patrón, fijo */
+  .rise > :global(.pixel-edge) { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--band); }
   @supports (animation-timeline: view()) {
     /* La línea de tiempo va en otra regla (más específica) a propósito: si quedan juntas, el minificador las
        funde en un solo shorthand `animation` con el timeline adentro, que Chrome descarta entero. */
@@ -214,13 +190,9 @@ const frames = Array.from({ length: FRAMES }, (_, f) => {
        de ~--lag de scroll (segundo giro de la rueda). */
     :global(html.motion) .rise { margin-top: calc(var(--lag) + var(--band)); }
     /* Cada patrón se ve en su tramo de 12svh de scroll desde que entra el borde (fuera de su rango la
-       animación no aplica y queda en 0); el último se queda (forwards). */
-    :global(html.motion) .rise__frame { opacity: 0; animation: frame-on linear; }
-    :global(html.motion) .rise__frame + .rise__frame { display: inline; } /* misma forma que la regla que los oculta, para ganarle */
-    :global(html.motion) .rise__frame:last-child { animation-fill-mode: forwards; }
-    :global(html.motion) :global(body) .rise__frame { animation-timeline: scroll(root); animation-range: calc(var(--lag) + var(--f) * 12svh) calc(var(--lag) + (var(--f) + 1) * 12svh); }
+       animación no aplica y queda en 0); el último se queda (forwards, en PixelEdge). */
+    :global(html.motion) :global(body) .rise :global(.pixel-edge__frame) { animation-timeline: scroll(root); animation-range: calc(var(--lag) + var(--f) * 12svh) calc(var(--lag) + (var(--f) + 1) * 12svh); }
   }
-  @keyframes frame-on { from, to { opacity: 1; } }
 
   /* Hoy: ventana de app, como lo que se ve en la pantalla de la laptop. */
   .now { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(4rem, 12vw, 9rem); }

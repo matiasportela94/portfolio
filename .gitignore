@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # QA del skill awwwards (capturas y reportes)
 .shots/
+
+# Originales pesados (video de Veo); en public/ va la versión comprimida
+assets-src/
