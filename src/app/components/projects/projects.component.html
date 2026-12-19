@@ -1,0 +1,176 @@
+@if (copy; as copy) {
+  <main class="projects-page">
+    <section class="projects-hero">
+      <nav class="projects-topbar">
+        <span class="brand brand-status">{{ copy.topbarStatus }}</span>
+
+        <div class="projects-topbar-actions">
+          <div class="language-toggle" aria-label="Language selector">
+            <button type="button" [class.is-active]="currentLanguage === 'en'" (click)="setLanguage('en')">EN</button>
+            <button type="button" [class.is-active]="currentLanguage === 'es'" (click)="setLanguage('es')">ES</button>
+          </div>
+
+          <a class="button button-secondary" href="#case-studies">{{ copy.jumpToWork }}</a>
+        </div>
+      </nav>
+
+      <div class="projects-hero-layout">
+        <div class="projects-copy">
+          <p class="eyebrow">{{ copy.heroEyebrow }}</p>
+          <h1>{{ copy.heroTitle }}</h1>
+          <p class="lead">{{ copy.heroLead }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-index section">
+      <div class="project-pills">
+        @for (project of featuredProjects; track project.slug) {
+          <a class="project-pill" [href]="'#' + project.slug">{{ project.name }}</a>
+        }
+      </div>
+    </section>
+
+    <section class="case-studies section" id="case-studies">
+      @for (project of featuredProjects; track project.slug; let pi = $index) {
+        <article class="project-story" [id]="project.slug" [class.project-story--flip]="pi % 2 !== 0">
+          <div class="project-main-grid">
+            <div class="project-primary-column">
+              <div class="project-browser-frame project-clickable" (click)="openLightbox(project, 0)">
+                <div class="project-browser-bar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <small>{{ project.primary.caption }}</small>
+                </div>
+
+                <img class="project-primary-image" [src]="project.primary.imageUrl" [alt]="project.name + ' main view'" />
+              </div>
+
+              <div class="project-support-band">
+                @for (item of project.secondaryDesktop; track item.imageUrl; let si = $index) {
+                  <figure class="project-support-shot project-clickable" (click)="openLightbox(project, 1 + si)">
+                    <div class="project-gallery-frame">
+                      <img [src]="item.imageUrl" [alt]="project.name + ' ' + item.caption" />
+                    </div>
+
+                    <figcaption>
+                      <span>{{ item.label }}</span>
+                      <strong>{{ item.caption }}</strong>
+                    </figcaption>
+                  </figure>
+                }
+              </div>
+            </div>
+
+            <div class="project-copy-column">
+              <div class="project-copy-block">
+                <p class="eyebrow">{{ copy.caseStudyEyebrow }}</p>
+                <h2>{{ project.name }}</h2>
+                <p class="project-summary">{{ project.summary }}</p>
+              </div>
+
+              <div class="project-meta-card">
+                <div class="project-meta-line">
+                  <span>{{ copy.metaYear }}</span>
+                  <strong>{{ project.year }}</strong>
+                </div>
+                <div class="project-meta-line">
+                  <span>{{ copy.metaRole }}</span>
+                  <strong>{{ project.role }}</strong>
+                </div>
+                <div class="project-meta-line">
+                  <span>{{ copy.metaCategory }}</span>
+                  <strong>{{ project.category }}</strong>
+                </div>
+              </div>
+
+              <div class="project-detail-grid">
+                <article class="project-detail-card">
+                  <span class="eyebrow">{{ copy.stackTitle }}</span>
+                  <div class="project-token-list">
+                    @for (token of project.stack; track token) {
+                      <span class="project-token">{{ token }}</span>
+                    }
+                  </div>
+                </article>
+              </div>
+
+              @if (project.liveUrl) {
+                <a class="button button-primary project-live-link" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">View live</a>
+              }
+            </div>
+          </div>
+
+          <div class="project-gallery-grid">
+            @for (item of project.gallery; track item.imageUrl; let gi = $index) {
+              <figure class="project-gallery-item project-clickable" [class.is-mobile]="item.mode === 'mobile'" (click)="openLightbox(project, 1 + project.secondaryDesktop.length + gi)">
+                <div class="project-gallery-frame">
+                  <img [src]="item.imageUrl" [alt]="project.name + ' ' + item.caption" />
+                </div>
+
+                <figcaption>
+                  <span>{{ item.label }}</span>
+                  <strong>{{ item.caption }}</strong>
+                </figcaption>
+              </figure>
+            }
+          </div>
+        </article>
+      }
+    </section>
+  </main>
+}
+
+@if (lightboxOpen && activeLbImage) {
+  <div class="lb" role="dialog" aria-modal="true" (click)="closeLightbox()">
+    <div class="lb-bg" aria-hidden="true">
+      <img [src]="activeLbImage.imageUrl" alt="" />
+    </div>
+
+    <header class="lb-header" (click)="$event.stopPropagation()">
+      <div class="lb-meta">
+        <span class="lb-counter">{{ lightboxIndex + 1 }} / {{ lightboxImages.length }}</span>
+        <div class="lb-caption-block">
+          <strong>{{ activeLbImage.label }}</strong>
+          <span>{{ activeLbImage.caption }}</span>
+        </div>
+      </div>
+      <button class="lb-close" (click)="closeLightbox()" aria-label="Close lightbox">✕</button>
+    </header>
+
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" (click)="$event.stopPropagation(); navigateLb(-1)" aria-label="Previous image">‹</button>
+
+      <div
+        class="lb-frame-wrap"
+        [class.is-mobile]="activeLbImage.mode === 'mobile'"
+        [class.lb-fade]="!lbVisible"
+        (click)="$event.stopPropagation()"
+      >
+        @if (activeLbImage.mode !== 'mobile') {
+          <div class="lb-browser-bar">
+            <span></span><span></span><span></span>
+            <small>{{ activeLbImage.caption }}</small>
+          </div>
+        }
+        <img class="lb-img" [src]="activeLbImage.imageUrl" [alt]="activeLbImage.label" />
+      </div>
+
+      <button class="lb-nav lb-next" (click)="$event.stopPropagation(); navigateLb(1)" aria-label="Next image">›</button>
+    </div>
+
+    <div class="lb-strip" (click)="$event.stopPropagation()">
+      @for (img of lightboxImages; track img.imageUrl; let i = $index) {
+        <button
+          class="lb-thumb"
+          [class.is-active]="i === lightboxIndex"
+          (click)="goToLbIndex(i)"
+          [attr.aria-label]="'Image ' + (i + 1)"
+        >
+          <img [src]="img.imageUrl" [alt]="img.label" />
+        </button>
+      }
+    </div>
+  </div>
+}

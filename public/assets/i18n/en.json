@@ -134,7 +134,7 @@
         "status": "Exam passed"
       },
       {
-        "title": "Cambridge English",
+        "title": "International Baccalaureate",
         "issuer": "Cambridge",
         "status": "Certification earned"
       }
@@ -152,5 +152,159 @@
   "footerCta": {
     "title": "Let's talk about your project.",
     "action": "Contact me"
+  },
+  "projects": {
+    "topbarStatus": "Project archive",
+    "backHome": "Back to home",
+    "jumpToWork": "Jump to work",
+    "heroEyebrow": "Projects",
+    "heroTitle": "Selected work, framed as product stories.",
+    "heroLead": "A look at real projects, told with more context than noise. Large product screens, clear decisions, and enough room to show not only how each product looks, but what problem it solves.",
+    "introEyebrow": "Approach",
+    "introTitle": "Visual-first case studies",
+    "introCopy": "Real screenshots sit inside browser and device-like frames, while the supporting details stay compact and scannable.",
+    "caseStudyEyebrow": "Case study",
+    "metaYear": "Year",
+    "metaRole": "Role",
+    "metaCategory": "Category",
+    "stackTitle": "Stack",
+    "items": [
+      {
+        "name": "Bristol Platform",
+        "slug": "bristol-platform",
+        "year": "2025",
+        "role": "Full stack product development",
+        "category": "E-commerce + operations platform",
+        "summary": "Bristol is a platform built to organize the full commercial flow: public catalog, distributor purchasing, and internal backoffice management. The case shows the product in use, focusing on real workflows and how each screen supports a concrete operation.",
+        "liveUrl": "https://bristol-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+        "primary": {
+          "label": "Primary capture",
+          "caption": "Landing / public entry point",
+          "imageUrl": "/assets/projects/bristol/bristol-home-desktop.png",
+          "mode": "desktop"
+        },
+        "secondaryDesktop": [
+          {
+            "label": "Customer dashboard",
+            "caption": "Distributor workspace",
+            "imageUrl": "/assets/projects/bristol/bristol-customer-dashboard.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Admin dashboard",
+            "caption": "Backoffice overview",
+            "imageUrl": "/assets/projects/bristol/bristol-admin-dashboard.png",
+            "mode": "desktop"
+          }
+        ],
+        "gallery": [
+          {
+            "label": "Public catalog",
+            "caption": "Desktop browsing flow",
+            "imageUrl": "/assets/projects/bristol/bristol-public-catalog.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Customer catalog",
+            "caption": "Authenticated catalog view",
+            "imageUrl": "/assets/projects/bristol/bristol-customer-catalog.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Cart",
+            "caption": "Order assembly flow",
+            "imageUrl": "/assets/projects/bristol/bristol-customer-cart.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Admin dashboard",
+            "caption": "Backoffice overview",
+            "imageUrl": "/assets/projects/bristol/bristol-admin-dashboard.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Landing mobile",
+            "caption": "Mobile public experience",
+            "imageUrl": "/assets/projects/bristol/bristol-home-mobile.png",
+            "mode": "mobile"
+          },
+          {
+            "label": "Catalog mobile",
+            "caption": "Mobile catalog view",
+            "imageUrl": "/assets/projects/bristol/bristol-public-catalog-mobile.png",
+            "mode": "mobile"
+          }
+        ]
+      },
+      {
+        "name": "Chef Control",
+        "slug": "chef-control",
+        "year": "2025",
+        "role": "Full stack product development",
+        "category": "Restaurant management platform",
+        "summary": "Chef Control is a platform built to help restaurant owners and chefs manage the full kitchen operation: menu engineering, food cost tracking, quick inventory entry with AI assistance, and a real-time dashboard for operational oversight. The case shows the product across its core workflows, from daily data entry to cost analysis.",
+        "liveUrl": "https://chef-control-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Firebase", "Java", "Spring Boot", "PostgreSQL", "Docker", "Claude AI", "Gemini AI"],
+        "primary": {
+          "label": "Primary capture",
+          "caption": "Landing / public entry point",
+          "imageUrl": "/assets/projects/chef-control/chef-home-desktop.png",
+          "mode": "desktop"
+        },
+        "secondaryDesktop": [
+          {
+            "label": "Dashboard",
+            "caption": "Operational overview",
+            "imageUrl": "/assets/projects/chef-control/chef-dashboard-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Menu management",
+            "caption": "Menu engineering workspace",
+            "imageUrl": "/assets/projects/chef-control/chef-menu-desktop.png",
+            "mode": "desktop"
+          }
+        ],
+        "gallery": [
+          {
+            "label": "Login",
+            "caption": "Authentication screen",
+            "imageUrl": "/assets/projects/chef-control/chef-login-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Restaurant selection",
+            "caption": "Choose between restaurants",
+            "imageUrl": "/assets/projects/chef-control/chef-login-select-restaurant-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Food costs",
+            "caption": "Cost tracking and analysis",
+            "imageUrl": "/assets/projects/chef-control/chef-food-costs-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Quick entry AI",
+            "caption": "AI-assisted inventory entry",
+            "imageUrl": "/assets/projects/chef-control/chef-quick-entry-ai-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Landing mobile",
+            "caption": "Mobile public experience",
+            "imageUrl": "/assets/projects/chef-control/chef-home-mobile.png",
+            "mode": "mobile"
+          },
+          {
+            "label": "Quick entry mobile",
+            "caption": "AI entry on mobile",
+            "imageUrl": "/assets/projects/chef-control/chef-quick-entry-ai-mobile.png",
+            "mode": "mobile"
+          }
+        ]
+      }
+    ]
   }
 }

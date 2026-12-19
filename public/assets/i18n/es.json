@@ -5,7 +5,7 @@
   },
   "navItems": [
     { "id": "work", "label": "Experiencia" },
-    { "id": "services", "label": "Qué hago" },
+    { "id": "services", "label": "Sobre mí" },
     { "id": "education", "label": "Educación" },
     { "id": "contact", "label": "Contacto" }
   ],
@@ -51,7 +51,7 @@
   },
   "services": {
     "kicker": "Qué hago",
-    "title": "Ingeniería hands-on con ownership más allá de la implementación.",
+    "title": "Ingeniería hands-on más allá de la implementación.",
     "items": [
       {
         "title": "Entrega Full Stack",
@@ -69,7 +69,7 @@
   },
   "education": {
     "kicker": "Educación",
-    "title": "Formación académica y perfil de idiomas.",
+    "title": "Formación académica y certificaciones.",
     "cardTitle": "Educación",
     "languagesTitle": "Idiomas",
     "certificationsTitle": "Certificaciones y diplomas",
@@ -142,7 +142,7 @@
   },
   "contact": {
     "kicker": "Contacto",
-    "title": "Disponible para trabajo serio de producto con bases sólidas de ingeniería.",
+    "title": "Disponible para trabajo remoto.",
     "copy": "Trabajo en inglés y español y aporto una perspectiva orientada a backend al delivery full stack.",
     "links": [
       { "label": "Email", "value": "matiasportela94@gmail.com", "href": "mailto:matiasportela94@gmail.com" },
@@ -152,5 +152,153 @@
   "footerCta": {
     "title": "Hablemos de tu proyecto.",
     "action": "Contactame"
+  },
+  "projects": {
+    "topbarStatus": "Archivo de proyectos",
+    "backHome": "Volver al inicio",
+    "jumpToWork": "Ir a proyectos",
+    "heroEyebrow": "Proyectos",
+    "heroTitle": "Proyectos contados como historias.",
+    "heroLead": "Un recorrido por proyectos reales, contado con mas contexto que ruido. Pantallas grandes, decisiones claras y el espacio justo para mostrar no solo como se ve cada producto, sino que problema resuelve.",
+    "introEyebrow": "Enfoque",
+    "introTitle": "Casos de estudio centrados en lo visual",
+    "introCopy": "Las capturas reales viven dentro de marcos tipo browser o dispositivo, mientras que el contexto tecnico queda compacto y facil de escanear.",
+    "caseStudyEyebrow": "Caso de estudio",
+    "metaYear": "Año",
+    "metaRole": "Rol",
+    "metaCategory": "Categoria",
+    "stackTitle": "Stack",
+    "items": [
+      {
+        "name": "Bristol Platform",
+        "slug": "bristol-platform",
+        "year": "2025",
+        "role": "Desarrollo full stack de producto",
+        "category": "E-commerce + plataforma operativa",
+        "summary": "Bristol es una plataforma pensada para ordenar todo el circuito comercial: catalogo publico, compra para distribuidores y gestion interna desde backoffice. El caso muestra el producto en uso, con foco en los flujos reales y en como cada pantalla acompana una operacion concreta.",
+        "liveUrl": "https://bristol-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+        "primary": {
+          "label": "Captura principal",
+          "caption": "Landing / entrada publica",
+          "imageUrl": "/assets/projects/bristol/bristol-home-desktop.png",
+          "mode": "desktop"
+        },
+        "secondaryDesktop": [
+          {
+            "label": "Dashboard cliente",
+            "caption": "Workspace de distribuidor",
+            "imageUrl": "/assets/projects/bristol/bristol-customer-dashboard.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Dashboard admin",
+            "caption": "Vista general de backoffice",
+            "imageUrl": "/assets/projects/bristol/bristol-admin-dashboard.png",
+            "mode": "desktop"
+          }
+        ],
+        "gallery": [
+          {
+            "label": "Catalogo publico",
+            "caption": "Flujo de exploracion desktop",
+            "imageUrl": "/assets/projects/bristol/bristol-public-catalog.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Catalogo cliente",
+            "caption": "Vista autenticada de catalogo",
+            "imageUrl": "/assets/projects/bristol/bristol-customer-catalog.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Carrito",
+            "caption": "Flujo de armado de pedido",
+            "imageUrl": "/assets/projects/bristol/bristol-customer-cart.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Dashboard admin",
+            "caption": "Vista general de backoffice",
+            "imageUrl": "/assets/projects/bristol/bristol-admin-dashboard.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Landing mobile",
+            "caption": "Experiencia publica mobile",
+            "imageUrl": "/assets/projects/bristol/bristol-home-mobile.png",
+            "mode": "mobile"
+          },
+          {
+            "label": "Catalogo mobile",
+            "caption": "Vista mobile de catalogo",
+            "imageUrl": "/assets/projects/bristol/bristol-public-catalog-mobile.png",
+            "mode": "mobile"
+          }
+        ]
+      },
+      {
+        "name": "Chef Control",
+        "slug": "chef-control",
+        "year": "2025",
+        "role": "Desarrollo full stack de producto",
+        "category": "Plataforma de gestion para restaurantes",
+        "summary": "Chef Control es una plataforma para ayudar a duenos y chefs a gestionar la operacion completa de la cocina: ingenieria de menu, seguimiento de costos de alimentos, carga rapida de inventario con asistencia de IA, y un dashboard en tiempo real para el control operativo. El caso muestra el producto en sus flujos principales, desde la carga diaria hasta el analisis de costos.",
+        "liveUrl": "https://chef-control-platform.web.app/",
+        "stack": ["Angular", "TypeScript", "Firebase", "Firestore", "Gemini AI"],
+        "primary": {
+          "label": "Captura principal",
+          "caption": "Landing / entrada publica",
+          "imageUrl": "/assets/projects/chef-control/chef-home-desktop.png",
+          "mode": "desktop"
+        },
+        "secondaryDesktop": [
+          {
+            "label": "Dashboard",
+            "caption": "Vista operativa general",
+            "imageUrl": "/assets/projects/chef-control/chef-dashboard-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Gestion de menu",
+            "caption": "Workspace de ingenieria de menu",
+            "imageUrl": "/assets/projects/chef-control/chef-menu-desktop.png",
+            "mode": "desktop"
+          }
+        ],
+        "gallery": [
+          {
+            "label": "Login",
+            "caption": "Pantalla de autenticacion",
+            "imageUrl": "/assets/projects/chef-control/chef-login-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Costos de alimentos",
+            "caption": "Seguimiento y analisis de costos",
+            "imageUrl": "/assets/projects/chef-control/chef-food-costs-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Carga rapida IA",
+            "caption": "Carga de inventario asistida por IA",
+            "imageUrl": "/assets/projects/chef-control/chef-quick-entry-ai-desktop.png",
+            "mode": "desktop"
+          },
+          {
+            "label": "Landing mobile",
+            "caption": "Experiencia publica mobile",
+            "imageUrl": "/assets/projects/chef-control/chef-home-mobile.png",
+            "mode": "mobile"
+          },
+          {
+            "label": "Carga rapida mobile",
+            "caption": "Carga IA en mobile",
+            "imageUrl": "/assets/projects/chef-control/chef-quick-entry-ai-mobile.png",
+            "mode": "mobile"
+          }
+        ]
+      }
+    ]
   }
 }
