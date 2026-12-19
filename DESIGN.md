@@ -81,6 +81,32 @@ scroll normal, con un techo pixelado de cuadrados del color del fondo. Nada del 
   con un solo patrón, el borde montado sobre el pie del hero (`--overlap`) y la píldora subida para no
   quedar tapada (`--edge-offset`).
 
+### Código que se tipea en la laptop
+
+Pedido de Matías: que en la pantalla de la laptop se esté escribiendo código. Encima del editor pintado va
+un `<pre>` con código real de Anthony (contar stock por audio, colores de VS Code Dark+), que se tipea de a
+una letra en loop. Calza en perspectiva con una homografía (`matrix3d`) calculada en el build desde las
+cuatro esquinas del área de código, medidas a mano sobre la imagen de 1536×864. Una caja replica el
+`object-fit: cover` de la imagen (y su `object-position`, 72 % en el celular) y el script escala la capa
+con la imagen (`--k`). Los números de línea y la barra lateral siguen siendo los pintados. Sin JS se ve el
+código pintado; con movimiento reducido, el código completo y quieto.
+
+**Pendiente: video del hero.** Elegido: animar la ilustración con Veo 3.1 (de imagen a video, loop de 8 s
+con el primer y el último cuadro iguales): cascada, arroyo, hojas del árbol de la derecha, bosque lejano.
+Desde acá no se pudo generar: la cuenta de Weave ya usó sus corridas gratis. Matías lo genera desde el chat
+de Weave y lo deja en `public/video/hero.mp4`; después hay que comprimirlo, hacer la versión de celular
+(720p) y montarlo con la imagen como póster, detrás del código tipeado. Prompt:
+
+> Locked-off static camera, a living painting. Hand-painted anime background art, keep the exact
+> composition, colors and every object in place. Only subtle natural ambient motion: the waterfall on the
+> left flows continuously with white foam, the clear stream water ripples and sparkles over the stones, the
+> leaves of the big tree on the right edge rustle gently in a light breeze, the distant pine forest sways
+> very slightly, clouds drift very slowly, sunlight dapples softly on the wooden deck. The laptop, mate,
+> thermos, tray and deck stay completely still. Seamless calm loop.
+
+Negativo: camera movement, zoom, pan, dolly, people, hands, text, new objects, morphing, flicker, laptop
+moving, style change.
+
 ### Cómo trabajo (`#process`)
 
 Línea de tiempo pedida por Matías sobre una referencia tipo "agent workflow": una línea azul que une

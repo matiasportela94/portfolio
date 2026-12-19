@@ -10,10 +10,45 @@ import { getCopy, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getCopy(lang);
+
+// Código que se tipea en la pantalla de la laptop. La pantalla está en perspectiva: el área del editor es
+// un cuadrilátero en la imagen (1536×864, medido a mano: esquinas TL, TR, BR, BL). Una homografía calculada
+// acá lleva un rectángulo de CODE_W×CODE_H px a ese cuadrilátero (matrix3d); la capa entera se escala con la
+// imagen desde el script (--k). Si cambia la ilustración, hay que volver a medir las esquinas.
+const IMG_W = 1536;
+const CODE_W = 400, CODE_H = 300;
+const quad = [[1031, 485], [1234, 494], [1222, 659], [1017, 636]] as const;
+const screenMatrix = (() => {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = quad;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+  return [a / CODE_W, d / CODE_W, 0, g / CODE_W, b / CODE_H, e / CODE_H, 0, h / CODE_H, 0, 0, 1, 0, x0, y0, 0, 1]
+    .map((n) => +n.toFixed(6)).join(',');
+})();
+// Decorativo (aria-hidden): código de Anthony, contar stock por audio. Colores de VS Code Dark+.
+const code: [string, string][][] = [
+  [['c', '// anthony/stock.service.ts']],
+  [['k', 'export async function '], ['f', 'countStock'], ['p', '(audio: '], ['t', 'Blob'], ['p', ') {']],
+  [['p', '  '], ['b', 'const '], ['v', 'text'], ['p', ' = '], ['k', 'await '], ['f', 'transcribe'], ['p', '(audio);']],
+  [['p', '  '], ['b', 'const '], ['v', 'items'], ['p', ' = '], ['k', 'await '], ['f', 'parseItems'], ['p', '(text);']],
+  [['p', '  '], ['k', 'for '], ['p', '('], ['b', 'const '], ['v', 'item'], ['p', ' of items) {']],
+  [['p', '    '], ['k', 'await '], ['v', 'stock'], ['p', '.'], ['f', 'update'], ['p', '(item.sku, item.qty);']],
+  [['p', '  }']],
+  [['p', '  '], ['k', 'return '], ['v', 'costs'], ['p', '.'], ['f', 'recalculate'], ['p', '(items);']],
+  [['p', '}']],
+  [['p', '']],
+  [['f', 'deploy'], ['p', '('], ['s', "'prod'"], ['p', ');  '], ['c', '// ✓ en línea']],
+];
 ---
 <section class="hero" id="top">
   <div class="hero__stage">
     <Image class="hero__bg" src={day} alt={t.hero.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="screen" aria-hidden="true" data-img-w={IMG_W}>
+      <pre class="screen__code" style={`width:${CODE_W}px;height:${CODE_H}px;transform:matrix3d(${screenMatrix})`} data-code={JSON.stringify(code)}></pre>
+    </div>
   </div>
 
   <div class="hero__inner wrap">
@@ -50,6 +85,45 @@ const t = getCopy(lang);
   </a>
 </section>
 
+<script>
+  // Escala la capa de la pantalla con la imagen y tipea el código de a una letra, en loop. Con movimiento
+  // reducido muestra el código completo, sin tipeo.
+  const screen = document.querySelector<HTMLElement>('.screen');
+  const pre = screen?.querySelector<HTMLElement>('.screen__code');
+  if (screen && pre) {
+    const imgW = Number(screen.dataset.imgW);
+    new ResizeObserver(() => screen.style.setProperty('--k', String(screen.offsetWidth / imgW))).observe(screen);
+    const lines: [string, string][][] = JSON.parse(pre.dataset.code ?? '[]');
+    const total = lines.reduce((n, l) => n + l.reduce((m, [, s]) => m + s.length, 0) + 1, 0);
+    const render = (count: number, caret: boolean) => {
+      let left = count, html = '';
+      for (const line of lines) {
+        if (left <= 0) break;
+        for (const [cls, text] of line) {
+          const part = text.slice(0, Math.max(0, left));
+          left -= text.length;
+          if (part) html += `<span class="${cls}">${part.replace(/</g, '&lt;')}</span>`;
+          if (left < 0) break;
+        }
+        if (left-- > 0) html += '\n';
+      }
+      pre.innerHTML = html + (caret ? '<span class="caret"></span>' : '');
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) render(total, false);
+    else {
+      let count = 0;
+      const step = () => {
+        count = count >= total ? 0 : count + 1;
+        render(count, true);
+        // ponytail: setTimeout alcanza para un tipeo; pausa larga al final de cada línea y del archivo
+        const atLineEnd = pre.textContent?.endsWith('\n');
+        setTimeout(step, count >= total ? 3500 : atLineEnd ? 380 : 25 + Math.random() * 45);
+      };
+      step();
+    }
+  }
+</script>
+
 <style>
   .hero {
     /* Lo que tapa de abajo la sección siguiente cuando el borde pixelado queda fijo (sin movimiento);
@@ -67,7 +141,42 @@ const t = getCopy(lang);
     isolation: isolate;
     color: #fff;
   }
-  .hero__stage { position: absolute; inset: 0; z-index: -1; }
+  .hero__stage { position: absolute; inset: 0; z-index: -1; container-type: size; --ox: 0.5; }
+  /* Caja con el mismo tamaño y posición que la imagen con object-fit: cover (y su object-position en --ox);
+     adentro, la capa de 1536×864 px de la imagen escalada por --k. */
+  .screen {
+    --bw: max(100cqw, 177.778cqh);
+    position: absolute;
+    width: var(--bw);
+    height: max(100cqh, 56.25cqw);
+    left: calc((100cqw - var(--bw)) * var(--ox));
+    top: calc((100cqh - max(100cqh, 56.25cqw)) / 2);
+    visibility: hidden; /* sin JS no hay --k: queda el código pintado de la imagen */
+  }
+  .screen[style] { visibility: visible; }
+  .screen__code {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    scale: var(--k);
+    margin: 0;
+    padding: 6px 10px;
+    overflow: hidden;
+    background: linear-gradient(#202733, #222b37);
+    color: #d4d4d4;
+    font: 13px/20px ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+    white-space: pre;
+  }
+  .screen__code :global(.c) { color: #6a9955; }
+  .screen__code :global(.k) { color: #c586c0; }
+  .screen__code :global(.b) { color: #569cd6; }
+  .screen__code :global(.f) { color: #dcdcaa; }
+  .screen__code :global(.v) { color: #9cdcfe; }
+  .screen__code :global(.t) { color: #4ec9b0; }
+  .screen__code :global(.s) { color: #ce9178; }
+  .screen__code :global(.caret) { display: inline-block; width: 2px; height: 15px; vertical-align: -3px; background: #aeafad; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
   .hero__bg {
     position: absolute;
     inset: 0;
@@ -180,6 +289,7 @@ const t = getCopy(lang);
   @media (max-width: 860px) {
     .hero { --screen: max(100svh, 680px); }
     .hero__bg { object-position: 72% 50%; }
+    .hero__stage { --ox: 0.72; }
     .hero__stage::after {
       background:
         linear-gradient(to bottom, rgb(14 52 110 / 0.5), rgb(14 52 110 / 0.15) 55%, transparent 70%),
