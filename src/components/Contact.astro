@@ -2,6 +2,7 @@
 // Cierre: el mismo deck al atardecer, la laptop sigue abierta con código. Se usa como footer en todas las páginas.
 import { Image } from 'astro:assets';
 import dusk from '../assets/hero/patagonia-dusk.png';
+import CvMenu from './CvMenu.astro';
 import { getCopy, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -18,12 +19,13 @@ const year = new Date().getFullYear();
       <a class="contact__email" href={`mailto:${t.contact.email}`}>
         <span class="visually-hidden">{t.contact.emailLabel}: </span>{t.contact.email}
       </a>
+      <a class="contact__social" href={t.contact.linkedin} target="_blank" rel="noopener me">LinkedIn ↗</a>
       <div class="contact__ctas">
         <a class="contact__btn" href={`mailto:${t.contact.email}`}>
           {t.contact.emailLabel}
           <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="m2 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
         </a>
-        <a class="contact__btn contact__btn--dark" href={t.contact.cvHref} download>{t.contact.cv}</a>
+        <CvMenu lang={lang} id="cv-contact" label={t.contact.cv} />
       </div>
     </div>
   </div>
@@ -70,6 +72,8 @@ const year = new Date().getFullYear();
     text-shadow: 0 1px 10px rgb(40 10 40 / 0.6);
   }
   .contact__email:hover { color: #ffd2b8; }
+  .contact__social { display: block; width: fit-content; margin-top: 0.6rem; padding-block: 0.6rem; font-weight: 500; text-underline-offset: 0.2em; text-shadow: 0 1px 10px rgb(40 10 40 / 0.6); }
+  .contact__social:hover { color: #ffd2b8; }
   .contact__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
   .contact__btn {
     display: inline-flex;
@@ -85,7 +89,6 @@ const year = new Date().getFullYear();
     transition: translate 0.25s var(--ease);
   }
   .contact__btn:hover { translate: 0 -2px; }
-  .contact__btn--dark { background: rgb(28 14 40 / 0.55); color: #fff; border: 1px solid rgb(255 255 255 / 0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
   .contact__base {
     display: flex;

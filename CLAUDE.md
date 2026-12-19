@@ -4,12 +4,13 @@ Portfolio personal de Matías Portela, versión 2. Reemplaza a la v1 en Angular,
 La dirección de arte y el concepto están en `DESIGN.md`: leerlo antes de tocar algo visual.
 
 **Ramas:** `main` = versión con escena SVG y zoom GSAP a la laptop. `hero-pintado` = versión estilo
-cofounder.co con ilustraciones pintadas (Figma AI). Este archivo describe la rama en la que está.
+cofounder.co con ilustraciones pintadas (Figma AI), base de la versión final. `correcciones` = sale de
+`hero-pintado` y junta las correcciones que va pidiendo Matías. Este archivo describe la rama en la que está.
 
 ## Stack y por qué
 
 - **Astro 7, salida estática.** El sitio es contenido; no hay datos dinámicos. ~1 KB de JS gzip
-  (el reloj de la sección Hoy y el cierre del menú).
+  (el reloj de la sección Hoy y el cierre del menú). Los popovers (menú, CV) son nativos.
 - **Sin framework de UI ni Tailwind.** Componentes `.astro` con CSS scoped y tokens en `src/styles/global.css`.
 - **Todo el movimiento es CSS** (en esta rama no hay GSAP ni Lenis).
 - **Navegación = carga completa** con `@view-transition { navigation: auto; }`. No se usa `ClientRouter`:
@@ -22,13 +23,14 @@ src/i18n/es.json, en.json   TODO el texto visible. en.json espeja es.json (index
 src/i18n/index.ts           getCopy(lang) y las rutas: es en "/", en en "/en/"
 src/components/Header.astro barra absoluta; prop overlay = blanca con botones de vidrio sobre ilustración
 src/components/Hero.astro   ilustración a sangre + texto + notificaciones + píldora
-src/components/Home.astro   home completa (Hoy, Proyectos, Trayectoria, Formación) + reloj
+src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj
+src/components/CvMenu.astro botón "Descargar CV" con popover de dos PDF; se usa en el hero y en contacto
 src/components/Contact.astro cierre al atardecer; se usa como footer en todas las páginas
 src/components/ProjectCase.astro página de caso
 src/pages/                  wrappers finos por idioma + 404 bilingüe
 src/assets/projects/        capturas originales (PNG); Astro las pasa a webp en el build
 src/assets/hero/            ilustraciones generadas con Figma AI (prompts en DESIGN.md)
-public/cv/                  CV en es y en
+public/cv/                  CV Lead y Software Engineer (en inglés) + export de LinkedIn (no enlazado)
 public/fonts/               Switzer y Gambetta self-hosted
 ```
 
@@ -71,12 +73,16 @@ node <skill>/scripts/audit.mjs http://127.0.0.1:4400/
 
 - Hecho: home es/en, 2 casos de estudio por idioma, 404, SEO (canonical, hreflang, OG, JSON-LD, sitemap,
   robots), QA en 1440px y 390px, reduced-motion y teclado. Audit: 0 FAIL. axe: 0 serias.
-- Peso de la home: ~865 KB, casi todo ilustraciones (webp, lazy salvo el hero).
+- Peso de la home: ~925 KB, casi todo imágenes (webp, lazy salvo el hero).
+- `shoot.mjs --nav` se cuelga en `/en/`: elige como primer link interno el PDF de un CV, que está dentro del
+  popover cerrado. Correr el crawl sin `--nav`.
+- El audit avisa que "Los dos CV están en inglés." se repite: son los dos menús de CV (hero y contacto).
 - Errores conocidos del QA headless, no del sitio: navegar al PDF del CV no "llega" (es una descarga) y
   "Transition was aborted" al volver atrás durante una view transition (aparece de forma intermitente).
-- **Pendiente: deploy.** `astro.config.mjs` apunta `site` al hosting de la v1 (`portfolio-5e185.web.app`).
-  Falta decidir si la v2 reemplaza ese sitio o va a otro proyecto de Firebase, y agregar `firebase.json`
-  con `"public": "dist"` (sin rewrite a index.html: es multipágina y tiene 404.html propio).
+- **Pendiente: deploy.** `site` apunta a `matiasportela.dev` (el dominio de los CV). Falta definir el
+  hosting y agregar su config (si es Firebase: `firebase.json` con `"public": "dist"`, sin rewrite a
+  index.html: es multipágina y tiene 404.html propio).
 - Pendiente de confirmar con Matías: ver "Pendientes" en `DESIGN.md`.
 - No probado en un teléfono real ni en Safari/Firefox (solo Chromium headless). Firefox no soporta
-  `animation-timeline`: las apariciones quedan sin animar, el contenido se ve igual.
+  `animation-timeline`: las apariciones quedan sin animar y la checklist del proceso aparece ya tildada.
+  Sin anchor positioning, el menú de CV se abre centrado en la pantalla.

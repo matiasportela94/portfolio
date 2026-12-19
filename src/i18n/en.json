@@ -14,14 +14,15 @@
     "contact": "Contact",
     "switchLabel": "Leer en español",
     "switchShort": "ES",
-    "cta": "Write to me"
+    "cta": "Write to me",
+    "process": "How I work"
   },
   "hero": {
     "title": "I build web products from Patagonia.",
     "lead": "I'm Matías Portela, a full stack software engineer in Río Negro, Argentina. I design, build and lead applications end to end.",
     "ctaWork": "See the work",
     "ctaCv": "Download CV",
-    "pill": "See the 2 products I have live",
+    "pill": "See the products I built",
     "feedLabel": "Recent activity",
     "imageAlt": "Illustration: a wooden deck facing a Patagonian lake and the snowy Andes; on a tray, a laptop with code on the screen, a mate and a thermos.",
     "notifications": [
@@ -32,13 +33,13 @@
       },
       {
         "time": "9:46 AM",
-        "title": "Chef Control: AI entry",
-        "body": "Gemini-assisted inventory for kitchens."
+        "title": "Anthony launches soon",
+        "body": "AI kitchen management: stock and costs, told by voice."
       },
       {
         "time": "10:08 AM",
-        "title": "Tech lead at Interaxa",
-        "body": "Leading web delivery since 2023."
+        "title": "Project lead at Interaxa",
+        "body": "From the client to production, since 2023."
       }
     ]
   },
@@ -54,71 +55,27 @@
     "available": "Available for remote work",
     "stats": [
       {
-        "value": "2020",
+        "value": "2017",
         "label": "building software for clients since"
       },
       {
         "value": "2",
-        "label": "live products I designed and built"
+        "label": "products of my own, from idea to deploy"
       },
       {
         "value": "2023",
-        "label": "leading a technical team at Interaxa since"
+        "label": "leading projects at Interaxa since"
       },
       {
         "value": "ES + EN",
         "label": "working languages"
       }
     ],
-    "feedTitle": "Experience",
-    "feed": [
-      {
-        "company": "Interaxa",
-        "role": "Team Tech Leader and Software Engineer",
-        "period": "2023 to now",
-        "description": "I lead delivery on web initiatives, design applications end to end and keep technical execution aligned with planning and team coordination."
-      },
-      {
-        "company": "Freelance",
-        "role": "Full Stack Web Developer and Technical Lead",
-        "period": "2020 to now",
-        "description": "I build websites and web applications, maintain microservices and databases, and work directly with clients on scope, estimates and delivery."
-      },
-      {
-        "company": "Accenture",
-        "role": "Semi Senior Web Developer",
-        "period": "2022 to 2023",
-        "description": "Shipped frontend and backend features with a focus on usability, release planning and work across teams."
-      },
-      {
-        "company": "Globant",
-        "role": "Web Developer",
-        "period": "2021 to 2022",
-        "description": "Worked on backend features, legacy system maintenance and cloud engineering with microservices and CI/CD pipelines."
-      }
-    ],
-    "tasksTitle": "How I work",
-    "tasks": [
-      {
-        "title": "Full stack delivery",
-        "copy": "Product-minded applications, with ownership across frontend, backend, data and deployment.",
-        "tag": "Product"
-      },
-      {
-        "title": "Technical leadership",
-        "copy": "Estimates, release planning and team guidance, followed through until it reaches production.",
-        "tag": "Team"
-      },
-      {
-        "title": "Backend systems",
-        "copy": "Microservices, databases, cloud workflows and services that stay maintainable over time.",
-        "tag": "Backend"
-      }
-    ]
+    "copy": "I lead projects at Interaxa: I talk to clients, define scope and take each release all the way to production. On the side I'm finishing Anthony, my kitchen management product for restaurants."
   },
   "work": {
-    "heading": "Products that are running today.",
-    "intro": "Two platforms I designed and built end to end. They are live: you can open them and use them.",
+    "heading": "Products I designed and built.",
+    "intro": "Two platforms of my own, end to end: from the data model to the interface and the deploy.",
     "live": "Live",
     "caseLink": "Read the case",
     "siteLink": "Open site",
@@ -131,18 +88,19 @@
         "slug": "bristol-platform",
         "name": "Bristol Platform",
         "year": "2025",
-        "role": "Full stack product development",
+        "role": "Fractional CTO: end to end design and development",
         "category": "E-commerce and operations platform",
         "pitch": "Public catalog, distributor ordering and back office in one commercial flow.",
         "summary": "Bristol brings the brand's whole commercial flow together: the public catalog, ordering for distributors and internal management from the back office. Every screen supports a concrete task, from browsing products to building an order and managing it.",
         "liveUrl": "https://bristol-platform.web.app/",
         "stack": [
           "Angular",
-          "TypeScript",
-          "Java",
           "Spring Boot",
           "PostgreSQL",
-          "Docker"
+          "Flyway",
+          "Mercado Pago",
+          "Docker",
+          "Railway"
         ],
         "cover": "bristol/bristol-home-desktop.png",
         "screens": [
@@ -183,64 +141,58 @@
         ]
       },
       {
-        "slug": "chef-control",
-        "name": "Chef Control",
-        "year": "2025",
-        "role": "Full stack product development",
-        "category": "Restaurant management",
-        "pitch": "Menu engineering, food cost tracking and AI-assisted inventory entry for kitchens.",
-        "summary": "Chef Control helps owners and chefs run the kitchen: menu engineering, food cost tracking, fast AI-assisted inventory entry and a real-time dashboard for day-to-day control.",
-        "liveUrl": "https://chef-control-platform.web.app/",
+        "slug": "anthony",
+        "name": "Anthony",
+        "year": "2026",
+        "role": "Full stack design and development",
+        "category": "AI kitchen management for restaurants",
+        "pitch": "Your team says what happened in the kitchen, by voice or text, and Anthony updates stock, costs and alerts.",
+        "summary": "Anthony is the new version of Chef Control. The kitchen team says what happened (a purchase, waste, a dish that went out) by voice or text, and AI turns it into stock movements, cost per dish and expiry alerts. It connects to the Fudo point of sale to pull sales in real time and bills subscriptions through Mercado Pago. I designed and built the landing page, the dashboard, Google sign-in and the AI features.",
+        "liveUrl": "",
         "stack": [
           "Angular",
-          "TypeScript",
-          "Firebase",
-          "Firestore",
-          "Gemini AI"
+          "Spring Boot",
+          "PostgreSQL",
+          "Flyway",
+          "Docker",
+          "OpenAI",
+          "Claude",
+          "Fudo API",
+          "Mercado Pago",
+          "Three.js"
         ],
-        "cover": "chef-control/chef-home-desktop.png",
+        "cover": "anthony/anthony-desktop-hero.png",
         "screens": [
           {
-            "image": "chef-control/chef-dashboard-desktop.png",
-            "caption": "Dashboard"
+            "image": "anthony/anthony-desktop-conversation-story.png",
+            "caption": "You tell it, Anthony sorts it out"
           },
           {
-            "image": "chef-control/chef-menu-desktop.png",
-            "caption": "Menu engineering"
+            "image": "anthony/anthony-desktop-pase.png",
+            "caption": "The pass: every ticket goes through Anthony"
           },
           {
-            "image": "chef-control/chef-food-costs-desktop.png",
-            "caption": "Food costs"
-          },
-          {
-            "image": "chef-control/chef-quick-entry-ai-desktop.png",
-            "caption": "Quick entry with AI"
-          },
-          {
-            "image": "chef-control/chef-login-select-restaurant-desktop.png",
-            "caption": "Restaurant picker"
+            "image": "anthony/anthony-desktop-por-que.png",
+            "caption": "The losses nobody sees"
           }
         ],
         "phones": [
           {
-            "image": "chef-control/chef-home-mobile.png",
-            "caption": "Landing on a phone"
+            "image": "anthony/anthony-mobile-hero.png",
+            "caption": "The kitchen on a phone"
           },
           {
-            "image": "chef-control/chef-quick-entry-ai-mobile.png",
-            "caption": "AI entry on a phone"
+            "image": "anthony/anthony-mobile-conversation-story.png",
+            "caption": "The conversation"
           },
           {
-            "image": "chef-control/chef-quick-stock-mobile.png",
-            "caption": "Quick stock"
-          },
-          {
-            "image": "chef-control/chef-alertas-mobile.png",
-            "caption": "Alerts"
+            "image": "anthony/anthony-mobile-pase.png",
+            "caption": "The pass"
           }
         ]
       }
-    ]
+    ],
+    "soon": "Coming soon"
   },
   "path": {
     "heading": "From the sea to the Andes.",
@@ -266,76 +218,8 @@
         "place": "Río Negro",
         "period": "Now",
         "title": "Now, Patagonia",
-        "copy": "From here I lead delivery at Interaxa and build products with freelance clients, remotely and in two languages.",
+        "copy": "From here I lead projects at Interaxa and build my own products, like Bristol and Anthony, remotely and in two languages.",
         "alt": "Illustration: a cabin by a Patagonian lake with a laptop and a mate on the porch."
-      }
-    ]
-  },
-  "education": {
-    "heading": "Education",
-    "studiesTitle": "Studies",
-    "studies": [
-      {
-        "title": "University Programming Technician",
-        "place": "Universidad Tecnológica Nacional",
-        "period": "2017 to 2020",
-        "status": "Graduated"
-      },
-      {
-        "title": "Architecture",
-        "place": "Universidad Nacional de Mar del Plata",
-        "period": "2013 to 2016",
-        "status": "Not completed"
-      },
-      {
-        "title": "International Baccalaureate",
-        "place": "Holy Trinity College",
-        "period": "2006 to 2012",
-        "status": "Diploma awarded"
-      }
-    ],
-    "certsTitle": "Certifications",
-    "certs": [
-      {
-        "title": "Principles of Artificial Intelligence",
-        "issuer": "Digital House",
-        "date": "September 2025"
-      },
-      {
-        "title": "SQL: building databases",
-        "issuer": "Udemy",
-        "date": "October 2020"
-      },
-      {
-        "title": "Complete Java master, zero to expert",
-        "issuer": "Udemy",
-        "date": ""
-      },
-      {
-        "title": "Spring Boot from scratch",
-        "issuer": "Udemy",
-        "date": ""
-      },
-      {
-        "title": "Docker and networking master",
-        "issuer": "Udemy",
-        "date": ""
-      },
-      {
-        "title": "Complete Web Developer",
-        "issuer": "Udemy",
-        "date": ""
-      }
-    ],
-    "languagesTitle": "Languages",
-    "languages": [
-      {
-        "name": "Spanish",
-        "level": "Native"
-      },
-      {
-        "name": "English",
-        "level": "Fluent"
       }
     ]
   },
@@ -345,10 +229,21 @@
     "email": "matiasportela94@gmail.com",
     "emailLabel": "Write to me",
     "cv": "Download CV",
-    "cvHref": "/cv/matias-portela-cv-en.pdf",
     "top": "Back to top",
     "rights": "Matías Portela. Made in Río Negro, Argentine Patagonia.",
-    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern."
+    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern.",
+    "cvs": [
+      {
+        "label": "Project Lead",
+        "href": "/cv/Matias_Portela_Lead_CV.pdf"
+      },
+      {
+        "label": "Software Engineer",
+        "href": "/cv/Matias_Portela_Software_Engineer_DevOps_CV.pdf"
+      }
+    ],
+    "cvNote": "Both CVs are in English.",
+    "linkedin": "https://www.linkedin.com/in/matiasportela94/"
   },
   "case": {
     "back": "All projects",
@@ -362,5 +257,47 @@
     "copy": "The page you're looking for isn't here. Head back home and start again from the lake.",
     "cta": "Back to home",
     "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern."
+  },
+  "process": {
+    "heading": "How I work, from the first call to the deploy.",
+    "steps": [
+      {
+        "label": "Understand the business",
+        "copy": "Before writing code, I learn what hurts and how we will measure that it is fixed.",
+        "quote": "We lose money in the kitchen and we do not know where.",
+        "quoteBy": "First call with a client"
+      },
+      {
+        "label": "Design the solution",
+        "copy": "Scope, architecture and a release plan the client understands.",
+        "items": [
+          "Goal and how we measure it",
+          "Scope of the first release",
+          "Data model",
+          "Architecture and integrations",
+          "Release plan"
+        ]
+      },
+      {
+        "label": "Build and iterate",
+        "copy": "Short releases the client can try, with tests and code review.",
+        "items": [
+          "Release to a test environment",
+          "Review with the client",
+          "Adjustments and the next release"
+        ]
+      },
+      {
+        "label": "Production deploy",
+        "copy": "CI/CD, monitoring and a clear way to roll back if something fails.",
+        "items": [
+          "git push origin main",
+          "tests ok",
+          "build ok",
+          "deploy prod ok",
+          "rollback ready"
+        ]
+      }
+    ]
   }
 }

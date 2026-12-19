@@ -2,12 +2,15 @@
 
 ## Brief
 
-- **Quién:** Matías Portela, ingeniero de software full stack y tech lead (Interaxa), freelance desde 2020.
+- **Quién:** Matías Portela, ingeniero de software full stack y tech lead (Interaxa), freelance desde 2017. Datos tomados de sus CV (`public/cv/`).
 - **Dónde:** Río Negro, Patagonia argentina. El lugar es parte del mensaje: ahí vive y crece como persona y
   como desarrollador.
 - **Para quién:** recruiters y clientes que buscan trabajo remoto (ES y EN).
-- **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean dos productos en línea
-  (Bristol, Chef Control) y la trayectoria.
+- **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus dos productos (Bristol,
+  en línea, y Anthony, por salir), cómo trabaja y la trayectoria.
+- **No es un CV.** Decisión de Matías: el sitio cuenta qué hace y cómo trabaja; el detalle (empleos,
+  estudios, certificaciones, idiomas) vive en los PDF. Por eso no hay sección de formación ni lista de
+  experiencia, y "Descargar CV" ofrece los dos PDF (Project Lead y Software Engineer, ambos en inglés).
 - **Inspiración:** cofounder.co (escena ilustrada a pantalla completa + UI de producto en ventanas planas,
   badges "Live", feed de actividad), llevado al bosque y la cordillera.
 
@@ -21,7 +24,7 @@ Idea:        Una mañana de trabajo en un deck frente al lago patagónico, conta
 Referencia:  hero de cofounder.co: ilustración pintada a sangre, texto blanco arriba a la izquierda,
              botones de vidrio azul, notificaciones de vidrio a la derecha, píldora abajo al centro.
 Firma:       La laptop de la ilustración tiene código en pantalla (VS Code oscuro); las notificaciones
-             son hechos reales (Bristol en línea, Chef Control con IA, tech lead en Interaxa).
+             son hechos reales (Bristol en línea, Anthony por salir, project lead en Interaxa).
 Cierre:      el mismo deck al atardecer, con la laptop todavía abierta ("Hablemos.").
 ```
 
@@ -57,7 +60,32 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 - **Teléfono:** la imagen se corre (`object-position` 72%) para dejar la laptop a la vista; queda una sola
   notificación, sobre el deck, arriba de la píldora.
 
-Las secciones de contenido (Hoy, Proyectos, Formación) son las mismas de `main`.
+Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Proyectos, Cómo trabajo,
+Trayectoria, Contacto.
+
+### Cómo trabajo (`#process`)
+
+Línea de tiempo pedida por Matías sobre una referencia tipo "agent workflow": una línea azul que une
+etiquetas en píldora, y debajo de cada una algo distinto. Cuatro pasos, no más de cinco:
+
+1. **Entender el negocio**: burbuja blanca con una frase de cliente y botón de enviar.
+2. **Diseñar la solución**: checklist en píldoras que se van tildando a medida que la lista sube por la
+   pantalla (todas miran la línea de tiempo de la lista, `view-timeline: --checks`, para que el escalonado
+   se note; sin movimiento quedan todas tildadas).
+3. **Construir e iterar**: lista en mono con ícono de ciclo.
+4. **Deploy productivo**: terminal oscura.
+
+En escritorio la línea arranca arriba en el primer paso y baja en curva a la fila de los demás (dos
+pseudo-elementos con borde y radio, detrás de las píldoras con `z-index: -1` + `isolation`). En el
+teléfono es vertical, a la izquierda.
+
+### Anthony (antes Chef Control)
+
+El producto se renombró a Anthony. Las capturas salen de la landing que va a producción
+(`chefcito/docs/design-examples/awwwards/landing-vfinal-anthony-axonometric`), tomadas con Playwright
+sirviendo la carpeta `awwwards/` entera: la landing carga CSS y JS de `../landing-vfinal-shared/`, y
+servida sola se ve sin estilos. Mientras no tenga URL pública, `liveUrl` va vacío: la tarjeta dice
+"Próximamente" y no hay botón "Abrir sitio".
 
 ### Paleta (tokens en `src/styles/global.css`)
 
@@ -73,7 +101,7 @@ Las secciones de contenido (Hoy, Proyectos, Formación) son las mismas de `main`
 
 ## Pendientes
 
-- Confirmar el origen en Mar del Plata (la tarjeta "Mar" de la trayectoria lo deduce de UNMdP y del Holy
-  Trinity College).
-- Confirmar que "2 productos en línea que diseñé y desarrollé" es exacto (Bristol y Chef Control).
-- Links a LinkedIn y GitHub: no estaban en la v1, no se inventaron.
+- URL pública de Anthony: Matías la va a pasar. Va en `liveUrl` de `work.items` (es y en).
+- GitHub: no figura en los CV, no se inventó. LinkedIn sí (contacto y JSON-LD).
+- `public/cv/LinkedCV.pdf` (export de LinkedIn) está en el repo pero el sitio no lo enlaza; igual se publica
+  con el deploy si queda en `public/`.

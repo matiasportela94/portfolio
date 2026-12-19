@@ -20,7 +20,7 @@ const next = items[(i + 1) % items.length];
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 3 5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
         {t.case.back}
       </a>
-      <span class="chip live">{t.work.live}</span>
+      <span class:list={['chip', { live: p.liveUrl }]}>{p.liveUrl ? t.work.live : t.work.soon}</span>
       <h1 class="case__title">{p.name}</h1>
       <p class="case__summary">{p.summary}</p>
       <dl class="case__meta">
@@ -31,15 +31,17 @@ const next = items[(i + 1) % items.length];
       <ul class="case__stack" aria-label={t.work.stackLabel}>
         {p.stack.map((s) => <li class="chip">{s}</li>)}
       </ul>
-      <a class="btn" href={p.liveUrl} target="_blank" rel="noopener">
-        {t.case.visit}
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
-      </a>
+      {p.liveUrl && (
+        <a class="btn" href={p.liveUrl} target="_blank" rel="noopener">
+          {t.case.visit}
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        </a>
+      )}
     </header>
 
     <figure class="case__cover wrap">
       <div class="browser">
-        <span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{new URL(p.liveUrl).host}</span></span>
+        <span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.liveUrl ? new URL(p.liveUrl).host : p.name}</span></span>
         <Image src={shot(p.cover)} alt={`${p.name}: ${p.pitch}`} widths={[640, 1100, 1600, 2000]} sizes="(min-width: 1320px) 1240px, 92vw" loading="eager" fetchpriority="high" />
       </div>
     </figure>
