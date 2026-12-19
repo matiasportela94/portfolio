@@ -27,18 +27,18 @@
     "imageAlt": "Ilustración: un deck de madera frente a un lago patagónico con la cordillera nevada; sobre una bandeja, una laptop con código en la pantalla, un mate y un termo.",
     "notifications": [
       {
-        "time": "9:20",
-        "title": "Bristol Platform está en línea",
-        "body": "Catálogo, pedidos y backoffice para distribuidores."
-      },
-      {
         "time": "9:46",
         "title": "Anthony está en línea",
-        "body": "Gestión de cocina con IA: stock y costos contados por audio."
+        "body": "Asistente IA para tu cocina."
       },
       {
-        "time": "10:08",
-        "title": "Project lead en Interaxa",
+        "time": "9:20",
+        "title": "Bristol Platform está en línea",
+        "body": "E-commerce y backoffice para distribuidores."
+      },
+      {
+        "time": "08:50",
+        "title": "Project Lead en Interaxa",
         "body": "Del cliente a producción, desde 2023."
       }
     ]
@@ -291,9 +291,12 @@
     "steps": [
       {
         "label": "Entender el negocio",
-        "copy": "Antes de escribir código, entiendo qué duele y cómo vamos a medir que se resolvió.",
+        "copy": "Antes de escribir código, escucho al cliente: qué problema tiene el negocio y cómo vamos a saber que quedó resuelto.",
         "quote": "Perdemos plata en la cocina y no sabemos dónde.",
-        "quoteBy": "Primera charla con un cliente"
+        "quoteBy": "Cliente",
+        "reply": "¿Dónde se te va más: mermas, stock o el costo de cada plato?",
+        "replyBy": "Yo",
+        "chatLabel": "Primera reunión con un cliente"
       },
       {
         "label": "Diseñar la solución",
@@ -318,13 +321,8 @@
       {
         "label": "Deploy productivo",
         "copy": "CI/CD, monitoreo y una forma clara de volver atrás si algo falla.",
-        "items": [
-          "git push origin main",
-          "tests ok",
-          "build ok",
-          "deploy prod ok",
-          "rollback listo"
-        ]
+        "shotAlt": "Anthony en un celular: la pantalla de inicio de anthonychef.com con la cocina en isométrico.",
+        "shotCaption": "Anthony en producción, anthonychef.com"
       }
     ]
   }

@@ -60,7 +60,7 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 - **Teléfono:** la imagen se corre (`object-position` 72%) para dejar la laptop a la vista; queda una sola
   notificación, sobre el deck, arriba de la píldora.
 
-Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Proyectos, Cómo trabajo,
+Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Cómo trabajo, Proyectos,
 Trayectoria, Contacto.
 
 ### Del hero a "Hoy": hero fijo y secciones que suben
@@ -130,19 +130,23 @@ borde superior y no sobre la pantalla misma, porque ahí el borde de abajo, más
 la pantalla medidas a mano sobre la imagen de 1536×864. La esquina de abajo a la derecha, alineada con el borde derecho de la tapa (pedido de Matías), se ubica sobre la
 imagen con la misma cuenta que `object-fit: cover` (`--ax`, `--ay`), así acompaña a la laptop en cualquier
 ancho. Una primera versión entraba desde el borde derecho con rebote, estilo macOS, y se sentía agresiva. En
-el celular se ve una sola (Bristol), plana, debajo de la laptop.
+el celular no se muestran (pedido de Matías): solo en pantallas de más de 860px.
 
 ### Cómo trabajo (`#process`)
+
+Va antes de Proyectos (pedido de Matías): primero cómo trabajo, después lo que salió de eso.
 
 Línea de tiempo pedida por Matías sobre una referencia tipo "agent workflow": una línea azul que une
 etiquetas en píldora, y debajo de cada una algo distinto. Cuatro pasos, no más de cinco:
 
-1. **Entender el negocio**: burbuja blanca con una frase de cliente y botón de enviar.
+1. **Entender el negocio**: dos globos de chat, el cliente y yo, rotulados "Primera reunión con un cliente".
+   Antes era una sola burbuja con botón de enviar y se leía como una cita suelta, no como una charla.
 2. **Diseñar la solución**: checklist en píldoras que se van tildando a medida que la lista sube por la
    pantalla (todas miran la línea de tiempo de la lista, `view-timeline: --checks`, para que el escalonado
    se note; sin movimiento quedan todas tildadas).
 3. **Construir e iterar**: lista en mono con ícono de ciclo.
-4. **Deploy productivo**: terminal oscura.
+4. **Deploy productivo**: Anthony en un teléfono (la landing nueva, en producción). Reemplaza a una
+   terminal con `git push`: mejor mostrar el resultado real que el comando.
 
 En escritorio la línea arranca arriba en el primer paso y baja en curva a la fila de los demás (dos
 pseudo-elementos con borde y radio, detrás de las píldoras con `z-index: -1` + `isolation`). En el
