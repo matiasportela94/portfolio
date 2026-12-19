@@ -1,9 +1,9 @@
-/* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: todo el texto. Kalam: solo las
-   anotaciones a mano sobre la escena. Monospace del sistema: solo la terminal dentro de la laptop. */
+/* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: todo el texto.
+   Gambetta: solo el nombre en la barra (la "marca"). */
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Kalam'; src: url('/fonts/kalam-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gambetta'; src: url('/fonts/gambetta-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 :root {
   /* Paleta (ver DESIGN.md): nieve, bosque, notro. */
@@ -13,13 +13,9 @@
   --muted: #53635c;
   --line: rgb(20 33 28 / 0.12);
   --accent: #c23a22;
-  --night: #0b1412;
-  --night-ink: #eef2ee;
-  --night-muted: #b4c0bb;
 
   --font: 'Switzer', system-ui, sans-serif;
-  --hand: 'Kalam', 'Segoe Print', cursive;
-  --mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --serif: 'Gambetta', Georgia, serif;
 
   --t-display: clamp(3.1rem, 13.5vw, 10.5rem);
   --t-h2: clamp(2.3rem, 7vw, 5.25rem);
@@ -29,8 +25,7 @@
 
   --pad: clamp(1.25rem, 4.5vw, 3.75rem);
   --max: 1320px;
-  --radius: 14px; /* una sola regla: 14px para ventanas y tarjetas, 999px para chips y botones */
-  --table-h: clamp(60px, 11svh, 124px);
+  --radius: 14px; /* 14px ventanas y tarjetas, 10px botones, 999px chips y la píldora del hero */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -51,7 +46,8 @@ ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.night :focus-visible { outline-color: #ff9b85; }
+/* Sobre las ilustraciones el foco va en blanco: el rojo notro no se ve sobre el atardecer. */
+.hero :focus-visible, .contact :focus-visible, .lost :focus-visible { outline-color: #fff; }
 
 .skip-link {
   position: fixed; left: 1rem; top: 1rem; z-index: 100;
@@ -74,10 +70,10 @@ h2.title {
 }
 .lead { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--muted); max-width: 38ch; text-wrap: pretty; }
 
-/* Botones: píldora; primario tinta, secundario con borde. */
+/* Botones: rectángulo redondeado de 10px como los del hero; primario tinta, secundario con borde. */
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 48px; padding: 0.7rem 1.3rem; border-radius: 999px;
+  min-height: 48px; padding: 0.7rem 1.2rem; border-radius: 10px;
   font: 500 1rem/1 var(--font); text-decoration: none;
   background: var(--ink); color: var(--ground); border: 1px solid var(--ink);
   transition: background 0.25s var(--ease), color 0.25s var(--ease), translate 0.25s var(--ease);
@@ -86,10 +82,6 @@ h2.title {
 .btn:active { translate: 0 1px; }
 .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
 .btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-.night .btn { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
-.night .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.night .btn--ghost { background: transparent; color: var(--night-ink); }
-.night .btn--ghost:hover { background: var(--night-ink); border-color: var(--night-ink); color: var(--night); }
 
 .chip {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -102,27 +94,28 @@ h2.title {
   box-shadow: 0 0 0 3px rgb(35 163 109 / 0.2);
 }
 
-/* Anotaciones a mano sobre la escena. */
-.note {
-  font-family: var(--hand);
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-  line-height: 1.1;
-  color: #fff;
-  pointer-events: none;
+/* Tarjeta de vidrio sobre las ilustraciones (notificaciones del hero, mensaje del cierre). */
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.15rem 0.8rem;
+  align-items: start;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgb(240 244 248 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 12px 30px -14px rgb(10 30 60 / 0.45);
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.35;
 }
-.note svg { overflow: visible; }
-.note path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* Mesa de madera (lenga) en primer plano: hero y contacto. */
-.table {
-  position: absolute; left: 0; right: 0; bottom: 0; height: var(--table-h);
-  background:
-    linear-gradient(#b27a50, #9b6640 14%, transparent 15%),
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0) 0 120px, rgb(0 0 0 / 0.06) 120px 122px),
-    linear-gradient(#865433, #5e3a23);
-  box-shadow: 0 -1px 0 #c99268;
-}
-.night .table { filter: brightness(0.42) saturate(0.8); }
+.notice__icon { grid-row: span 2; width: 34px; height: 34px; border-radius: 9px; background: #14211c; display: grid; place-items: center; }
+.notice__icon svg { width: 20px; }
+.notice__title { font-weight: 600; min-width: 0; }
+.notice__time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.notice__body { grid-column: 2 / -1; color: #33423c; }
 
 /* Aparición al entrar en pantalla: scroll-driven nativo, sin JS. Navegadores sin soporte: todo visible. */
 @supports (animation-timeline: view()) {
@@ -143,7 +136,3 @@ h2.title {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
-
-/* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }

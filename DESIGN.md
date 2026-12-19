@@ -11,22 +11,53 @@
 - **Inspiración:** cofounder.co (escena ilustrada a pantalla completa + UI de producto en ventanas planas,
   badges "Live", feed de actividad), llevado al bosque y la cordillera.
 
-## Concept Card
+## Rama `hero-pintado` (esta versión)
+
+`main` tiene la primera versión: escena SVG generada por código y zoom con GSAP a la pantalla de la laptop.
+A Matías le resultó "rara"; esta rama sigue mucho más de cerca la referencia de cofounder.co.
 
 ```
-Idea:        La oficina de Matías es una mesa frente al lago; el sitio está adentro de esa laptop.
-Metaphor:    Una mañana de trabajo en la cordillera: escena afuera, interfaz adentro.
-Signature:   Al scrollear, la cámara atraviesa el bosque y entra en la pantalla de la laptop; el fondo
-             de la pantalla es el fondo del resto del sitio (motion.ts > heroCamera).
-Emotion:     Aire frío y luz clara; calma, foco, oficio.
-Motion verb: "Acercarse": las cosas se acercan y se asientan (ease-out largo), nunca rebotan.
-Screenshot:  El hero: nombre enorme sobre el cielo, cerros nevados, lago, y la laptop con el mate.
+Idea:        Una mañana de trabajo en un deck frente al lago patagónico, contada como una app.
+Referencia:  hero de cofounder.co: ilustración pintada a sangre, texto blanco arriba a la izquierda,
+             botones de vidrio azul, notificaciones de vidrio a la derecha, píldora abajo al centro.
+Firma:       La laptop de la ilustración tiene código en pantalla (VS Code oscuro); las notificaciones
+             son hechos reales (Bristol en línea, Chef Control con IA, tech lead en Interaxa).
+Cierre:      el mismo deck al atardecer, con la laptop todavía abierta ("Hablemos.").
 ```
 
-Bookend: el cierre (contacto) es el mismo lago **de noche**, con la laptop todavía abierta y un mail a
-medio escribir. La 404 también es de noche ("Este sendero no existe").
+### Ilustraciones (`src/assets/hero/`)
 
-## Sistema
+Generadas con Figma AI (`generate_image`, modelo gpt-image-2.5-flare) en el archivo de Figma
+"Portfolio v2 - hero pintado" del equipo de Matías. Estilo común en todos los prompts: *"Hand-painted anime
+background art, lush and highly detailed painterly illustration…, no people, no text, no logos"*.
+
+| Archivo | Uso | Clave del prompt |
+|---|---|---|
+| `patagonia-day.png` | hero | deck de lenga, lago turquesa, cordillera, arroyo con lupinos, laptop con VS Code oscuro, mate y termo; tercio superior izquierdo libre para el título |
+| `patagonia-dusk.png` | contacto y 404 | el mismo deck al atardecer con alpenglow, laptop con código, mate, termo y farol |
+| `path-sea.png` | trayectoria 1 | costa de Mar del Plata, cuaderno de arquitectura sobre un muro |
+| `path-city.png` | trayectoria 2 | escritorio con código frente a una ciudad al anochecer |
+| `path-mountain.png` | trayectoria 3 | cabaña junto al lago con laptop y mate en el porche |
+
+Para cambiar una: regenerarla con el mismo estilo de prompt y respetar dónde queda la laptop (el texto
+y las notificaciones del hero están ubicados en función de eso). La primera versión del hero tenía un
+paisaje en la pantalla; se regeneró a pedido de Matías para que muestre código.
+
+### Sistema
+
+- **Tipografía:** Gambetta (Fontshare, serif) solo para el nombre en la barra, como el logo de la
+  referencia. Switzer para todo lo demás; títulos sobre ilustración en 500, no 600.
+- **Botones:** rectángulo de 10px (como la referencia). Claro `#f6f7f6` para la acción principal, vidrio
+  oscuro para la secundaria. En la barra, vidrio azul `rgb(52 120 215 / .58)` sobre la ilustración.
+- **Notificaciones:** `.notice` en `global.css`, vidrio claro con blur y el ícono de la montaña.
+- **Legibilidad:** texto blanco sobre cielo claro necesita velo: gradiente radial azul detrás del texto
+  del hero y gradiente violeta a la izquierda en el cierre.
+- **Movimiento:** solo CSS (entrada del título, notificaciones escalonadas, pulso del punto verde,
+  apariciones por scroll). Sin GSAP ni Lenis en esta rama.
+- **Teléfono:** la imagen se corre (`object-position` 72%) para dejar la laptop a la vista; queda una sola
+  notificación, sobre el deck, arriba de la píldora.
+
+Las secciones de contenido (Hoy, Proyectos, Formación) son las mismas de `main`.
 
 ### Paleta (tokens en `src/styles/global.css`)
 
@@ -39,55 +70,6 @@ medio escribir. La 404 también es de noche ("Este sendero no existe").
 | line | `rgb(20 33 28 / .12)` | líneas finas |
 | accent | `#c23a22` | flor de notro (ciruelillo). Uso escaso: `$` del prompt, primer punto del feed, focus, hover |
 | night | `#0b1412` | el lago de noche |
-
-La escena tiene su propia paleta (cielo, cerros, lago, follaje) en `Scene.astro`, con un set `day` y uno
-`night` sobre las mismas variables.
-
-### Tipografía
-
-- **Switzer** (Fontshare, 400/500/600, self-hosted): todo el texto. Display con tracking −0.055em y
-  leading 0.88.
-- **Kalam** (Google, 400): solo las anotaciones a mano sobre la escena ("mi oficina", "te respondo desde
-  acá"). Es el elemento inesperado: notas de campo sobre el paisaje.
-- **Monospace del sistema**: solo la terminal de la laptop. No se descarga fuente mono.
-
-### Forma y movimiento
-
-- Radio: 14px para ventanas y tarjetas, 999px para chips y botones. Nada más.
-- Ease: `cubic-bezier(.16,1,.3,1)` en CSS; en el scrub del hero `power2.in` para que la entrada acelere.
-- Lo que se puede hacer en CSS, se hace en CSS: intro del nombre, apariciones (`animation-timeline: view()`),
-  vapor del mate, niebla, reflejos del lago, transición entre páginas (`@view-transition`).
-- JS (GSAP + ScrollTrigger + Lenis): solo el zoom del hero, la deriva con el mouse, la barra que se corre
-  al bajar y el reloj.
-
-### Composición
-
-```
-HERO (sticky, 260svh)     [nombre gigante arriba-izq]       [sol]
-                          [lead + 2 CTAs]   mi oficina →  [LAPTOP]  [mate]
-                          ~~~~~~~~ lago ~~~~~~~~ / mesa de lenga ////////
-
-HOY (ventana de app)      [riel][saludo + reloj real · disponible]
-                                [h2]
-                                [4 stats en grilla con líneas]
-                                [feed de experiencia | checklist "cómo trabajo"]
-
-PROYECTOS                 [h2 + intro]
-                          [captura en browser grande | texto]   (alterna lado)
-
-TRAYECTORIA               [h2]  sendero que sube: mar → código → cordillera (3 escenas, escalonadas)
-
-FORMACIÓN                 [estudios | certificaciones + idiomas] listas con líneas finas
-
-CONTACTO (noche)          [Hablemos. gigante]  te respondo desde acá ↓ [LAPTOP con mail]
-```
-
-### Test de lo genérico
-
-- Una paleta default "verde bosque + crema" con serif era lo esperable: se cambió a nieve fría + tinta de
-  bosque + un rojo de notro, con grotesca.
-- Una "sección de servicios" con tres tarjetas iguales: se volvió un checklist dentro de la ventana de app.
-- Timeline de experiencia clásica: se volvió un feed de actividad, como en la UI de cofounder.
 
 ## Pendientes
 

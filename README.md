@@ -1,16 +1,16 @@
 # Matías Portela | Portfolio v2
 
-Mi portfolio, ambientado en la Patagonia argentina, donde vivo y trabajo. La primera pantalla es un lago
-con la cordillera de fondo y mi laptop sobre la mesa. Al scrollear, la cámara entra en la pantalla y el
-resto del sitio sucede ahí adentro: lo que estoy haciendo hoy, los productos que tengo en línea, cómo
-llegué hasta acá y cómo contactarme.
+Mi portfolio, ambientado en la Patagonia argentina, donde vivo y trabajo. Arranca con una ilustración
+pintada: un deck frente al lago, con la cordillera de fondo y mi laptop con código abierta junto al mate.
+Abajo: lo que estoy haciendo hoy, los productos que tengo en línea, cómo llegué hasta acá y cómo
+contactarme. Cierra con el mismo lugar al atardecer.
 
 Español en `/` e inglés en `/en/`.
 
 ## Stack
 
-Astro (sitio estático), CSS propio, GSAP + Lenis para el zoom del hero. La ilustración es SVG generado
-por código, sin imágenes.
+Astro (sitio estático) y CSS propio, casi sin JavaScript. Las ilustraciones se generaron con Figma AI
+(prompts en `DESIGN.md`). La rama `main` tiene una versión anterior con una escena SVG y zoom animado.
 
 ## Uso
 

@@ -13,31 +13,62 @@
     "path": "Path",
     "contact": "Contact",
     "switchLabel": "Leer en español",
-    "switchShort": "ES"
+    "switchShort": "ES",
+    "cta": "Write to me"
   },
   "hero": {
-    "title": "Matías Portela",
-    "lead": "Full stack software engineer. I build and lead web products from Río Negro, with the Andes out the window.",
+    "title": "I build web products from Patagonia.",
+    "lead": "I'm Matías Portela, a full stack software engineer in Río Negro, Argentina. I design, build and lead applications end to end.",
     "ctaWork": "See the work",
     "ctaCv": "Download CV",
-    "note": "my office",
-    "scroll": "Scroll to step inside",
-    "screen": {
-      "prompt": "matias@rionegro ~",
-      "lines": ["hi, I'm Matías", "full stack and tech lead", "open to remote projects"]
-    }
+    "pill": "See the 2 products I have live",
+    "feedLabel": "Recent activity",
+    "imageAlt": "Illustration: a wooden deck facing a Patagonian lake and the snowy Andes; on a tray, a laptop with code on the screen, a mate and a thermos.",
+    "notifications": [
+      {
+        "time": "9:20 AM",
+        "title": "Bristol Platform is live",
+        "body": "Catalog, ordering and back office for distributors."
+      },
+      {
+        "time": "9:46 AM",
+        "title": "Chef Control: AI entry",
+        "body": "Gemini-assisted inventory for kitchens."
+      },
+      {
+        "time": "10:08 AM",
+        "title": "Tech lead at Interaxa",
+        "body": "Leading web delivery since 2023."
+      }
+    ]
   },
   "now": {
     "heading": "What I'm working on now.",
-    "greeting": { "morning": "Good morning", "afternoon": "Good afternoon", "night": "Good evening" },
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "night": "Good evening"
+    },
     "clockSuffix": "in Río Negro",
     "clockFallback": "Río Negro, Argentina (UTC−3)",
     "available": "Available for remote work",
     "stats": [
-      { "value": "2020", "label": "building software for clients since" },
-      { "value": "2", "label": "live products I designed and built" },
-      { "value": "2023", "label": "leading a technical team at Interaxa since" },
-      { "value": "ES + EN", "label": "working languages" }
+      {
+        "value": "2020",
+        "label": "building software for clients since"
+      },
+      {
+        "value": "2",
+        "label": "live products I designed and built"
+      },
+      {
+        "value": "2023",
+        "label": "leading a technical team at Interaxa since"
+      },
+      {
+        "value": "ES + EN",
+        "label": "working languages"
+      }
     ],
     "feedTitle": "Experience",
     "feed": [
@@ -68,9 +99,21 @@
     ],
     "tasksTitle": "How I work",
     "tasks": [
-      { "title": "Full stack delivery", "copy": "Product-minded applications, with ownership across frontend, backend, data and deployment.", "tag": "Product" },
-      { "title": "Technical leadership", "copy": "Estimates, release planning and team guidance, followed through until it reaches production.", "tag": "Team" },
-      { "title": "Backend systems", "copy": "Microservices, databases, cloud workflows and services that stay maintainable over time.", "tag": "Backend" }
+      {
+        "title": "Full stack delivery",
+        "copy": "Product-minded applications, with ownership across frontend, backend, data and deployment.",
+        "tag": "Product"
+      },
+      {
+        "title": "Technical leadership",
+        "copy": "Estimates, release planning and team guidance, followed through until it reaches production.",
+        "tag": "Team"
+      },
+      {
+        "title": "Backend systems",
+        "copy": "Microservices, databases, cloud workflows and services that stay maintainable over time.",
+        "tag": "Backend"
+      }
     ]
   },
   "work": {
@@ -93,19 +136,50 @@
         "pitch": "Public catalog, distributor ordering and back office in one commercial flow.",
         "summary": "Bristol brings the brand's whole commercial flow together: the public catalog, ordering for distributors and internal management from the back office. Every screen supports a concrete task, from browsing products to building an order and managing it.",
         "liveUrl": "https://bristol-platform.web.app/",
-        "stack": ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker"],
+        "stack": [
+          "Angular",
+          "TypeScript",
+          "Java",
+          "Spring Boot",
+          "PostgreSQL",
+          "Docker"
+        ],
         "cover": "bristol/bristol-home-desktop.png",
         "screens": [
-          { "image": "bristol/bristol-public-catalog.png", "caption": "Public catalog" },
-          { "image": "bristol/bristol-customer-dashboard.png", "caption": "Distributor dashboard" },
-          { "image": "bristol/bristol-customer-catalog.png", "caption": "Signed-in catalog" },
-          { "image": "bristol/bristol-customer-cart.png", "caption": "Building an order" },
-          { "image": "bristol/bristol-admin-dashboard.png", "caption": "Back office" },
-          { "image": "bristol/bristol-admin-products.png", "caption": "Product management" }
+          {
+            "image": "bristol/bristol-public-catalog.png",
+            "caption": "Public catalog"
+          },
+          {
+            "image": "bristol/bristol-customer-dashboard.png",
+            "caption": "Distributor dashboard"
+          },
+          {
+            "image": "bristol/bristol-customer-catalog.png",
+            "caption": "Signed-in catalog"
+          },
+          {
+            "image": "bristol/bristol-customer-cart.png",
+            "caption": "Building an order"
+          },
+          {
+            "image": "bristol/bristol-admin-dashboard.png",
+            "caption": "Back office"
+          },
+          {
+            "image": "bristol/bristol-admin-products.png",
+            "caption": "Product management"
+          }
         ],
         "phones": [
-          { "image": "bristol/bristol-home-mobile.png", "caption": "Landing on a phone" },
-          { "image": "bristol/bristol-public-catalog-mobile.png", "caption": "Catalog on a phone" }
+          {
+            "image": "bristol/bristol-home-mobile.png",
+            "caption": "Landing on a phone"
+          },
+          {
+            "image": "bristol/bristol-public-catalog-mobile.png",
+            "caption": "Catalog on a phone"
+          }
         ]
       },
       {
@@ -117,20 +191,53 @@
         "pitch": "Menu engineering, food cost tracking and AI-assisted inventory entry for kitchens.",
         "summary": "Chef Control helps owners and chefs run the kitchen: menu engineering, food cost tracking, fast AI-assisted inventory entry and a real-time dashboard for day-to-day control.",
         "liveUrl": "https://chef-control-platform.web.app/",
-        "stack": ["Angular", "TypeScript", "Firebase", "Firestore", "Gemini AI"],
+        "stack": [
+          "Angular",
+          "TypeScript",
+          "Firebase",
+          "Firestore",
+          "Gemini AI"
+        ],
         "cover": "chef-control/chef-home-desktop.png",
         "screens": [
-          { "image": "chef-control/chef-dashboard-desktop.png", "caption": "Dashboard" },
-          { "image": "chef-control/chef-menu-desktop.png", "caption": "Menu engineering" },
-          { "image": "chef-control/chef-food-costs-desktop.png", "caption": "Food costs" },
-          { "image": "chef-control/chef-quick-entry-ai-desktop.png", "caption": "Quick entry with AI" },
-          { "image": "chef-control/chef-login-select-restaurant-desktop.png", "caption": "Restaurant picker" }
+          {
+            "image": "chef-control/chef-dashboard-desktop.png",
+            "caption": "Dashboard"
+          },
+          {
+            "image": "chef-control/chef-menu-desktop.png",
+            "caption": "Menu engineering"
+          },
+          {
+            "image": "chef-control/chef-food-costs-desktop.png",
+            "caption": "Food costs"
+          },
+          {
+            "image": "chef-control/chef-quick-entry-ai-desktop.png",
+            "caption": "Quick entry with AI"
+          },
+          {
+            "image": "chef-control/chef-login-select-restaurant-desktop.png",
+            "caption": "Restaurant picker"
+          }
         ],
         "phones": [
-          { "image": "chef-control/chef-home-mobile.png", "caption": "Landing on a phone" },
-          { "image": "chef-control/chef-quick-entry-ai-mobile.png", "caption": "AI entry on a phone" },
-          { "image": "chef-control/chef-quick-stock-mobile.png", "caption": "Quick stock" },
-          { "image": "chef-control/chef-alertas-mobile.png", "caption": "Alerts" }
+          {
+            "image": "chef-control/chef-home-mobile.png",
+            "caption": "Landing on a phone"
+          },
+          {
+            "image": "chef-control/chef-quick-entry-ai-mobile.png",
+            "caption": "AI entry on a phone"
+          },
+          {
+            "image": "chef-control/chef-quick-stock-mobile.png",
+            "caption": "Quick stock"
+          },
+          {
+            "image": "chef-control/chef-alertas-mobile.png",
+            "caption": "Alerts"
+          }
         ]
       }
     ]
@@ -143,21 +250,24 @@
         "place": "Mar del Plata",
         "period": "2013 to 2016",
         "title": "First, architecture",
-        "copy": "Before code I studied architecture at the Universidad Nacional de Mar del Plata. It left me with the habit of thinking about space, hierarchy and flow before building anything."
+        "copy": "Before code I studied architecture at the Universidad Nacional de Mar del Plata. It left me with the habit of thinking about space, hierarchy and flow before building anything.",
+        "alt": "Illustration: the Mar del Plata coast with an open architecture sketchbook on a stone wall."
       },
       {
         "scene": "city",
         "place": "UTN, Globant, Accenture",
         "period": "2017 to 2023",
         "title": "Then, code",
-        "copy": "I graduated as a University Programming Technician from UTN and grew inside large teams: backend, legacy systems, microservices and CI/CD."
+        "copy": "I graduated as a University Programming Technician from UTN and grew inside large teams: backend, legacy systems, microservices and CI/CD.",
+        "alt": "Illustration: a desk with code on screen in front of a city at dusk."
       },
       {
         "scene": "mountain",
         "place": "Río Negro",
         "period": "Now",
         "title": "Now, Patagonia",
-        "copy": "From here I lead delivery at Interaxa and build products with freelance clients, remotely and in two languages."
+        "copy": "From here I lead delivery at Interaxa and build products with freelance clients, remotely and in two languages.",
+        "alt": "Illustration: a cabin by a Patagonian lake with a laptop and a mate on the porch."
       }
     ]
   },
@@ -165,23 +275,68 @@
     "heading": "Education",
     "studiesTitle": "Studies",
     "studies": [
-      { "title": "University Programming Technician", "place": "Universidad Tecnológica Nacional", "period": "2017 to 2020", "status": "Graduated" },
-      { "title": "Architecture", "place": "Universidad Nacional de Mar del Plata", "period": "2013 to 2016", "status": "Not completed" },
-      { "title": "International Baccalaureate", "place": "Holy Trinity College", "period": "2006 to 2012", "status": "Diploma awarded" }
+      {
+        "title": "University Programming Technician",
+        "place": "Universidad Tecnológica Nacional",
+        "period": "2017 to 2020",
+        "status": "Graduated"
+      },
+      {
+        "title": "Architecture",
+        "place": "Universidad Nacional de Mar del Plata",
+        "period": "2013 to 2016",
+        "status": "Not completed"
+      },
+      {
+        "title": "International Baccalaureate",
+        "place": "Holy Trinity College",
+        "period": "2006 to 2012",
+        "status": "Diploma awarded"
+      }
     ],
     "certsTitle": "Certifications",
     "certs": [
-      { "title": "Principles of Artificial Intelligence", "issuer": "Digital House", "date": "September 2025" },
-      { "title": "SQL: building databases", "issuer": "Udemy", "date": "October 2020" },
-      { "title": "Complete Java master, zero to expert", "issuer": "Udemy", "date": "" },
-      { "title": "Spring Boot from scratch", "issuer": "Udemy", "date": "" },
-      { "title": "Docker and networking master", "issuer": "Udemy", "date": "" },
-      { "title": "Complete Web Developer", "issuer": "Udemy", "date": "" }
+      {
+        "title": "Principles of Artificial Intelligence",
+        "issuer": "Digital House",
+        "date": "September 2025"
+      },
+      {
+        "title": "SQL: building databases",
+        "issuer": "Udemy",
+        "date": "October 2020"
+      },
+      {
+        "title": "Complete Java master, zero to expert",
+        "issuer": "Udemy",
+        "date": ""
+      },
+      {
+        "title": "Spring Boot from scratch",
+        "issuer": "Udemy",
+        "date": ""
+      },
+      {
+        "title": "Docker and networking master",
+        "issuer": "Udemy",
+        "date": ""
+      },
+      {
+        "title": "Complete Web Developer",
+        "issuer": "Udemy",
+        "date": ""
+      }
     ],
     "languagesTitle": "Languages",
     "languages": [
-      { "name": "Spanish", "level": "Native" },
-      { "name": "English", "level": "Fluent" }
+      {
+        "name": "Spanish",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "Fluent"
+      }
     ]
   },
   "contact": {
@@ -191,9 +346,9 @@
     "emailLabel": "Write to me",
     "cv": "Download CV",
     "cvHref": "/cv/matias-portela-cv-en.pdf",
-    "note": "I'll answer from here",
     "top": "Back to top",
-    "rights": "Matías Portela. Made in Río Negro, Argentine Patagonia."
+    "rights": "Matías Portela. Made in Río Negro, Argentine Patagonia.",
+    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern."
   },
   "case": {
     "back": "All projects",
@@ -205,6 +360,7 @@
   "notFound": {
     "title": "This trail doesn't exist.",
     "copy": "The page you're looking for isn't here. Head back home and start again from the lake.",
-    "cta": "Back to home"
+    "cta": "Back to home",
+    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern."
   }
 }

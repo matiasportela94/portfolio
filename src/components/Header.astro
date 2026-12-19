@@ -1,31 +1,40 @@
 ---
 import { getCopy, homePath, type Lang } from '../i18n';
 
-interface Props { lang: Lang; altHref: string; current: 'home' | 'work' }
-const { lang, altHref, current } = Astro.props;
+interface Props {
+  lang: Lang;
+  altHref: string;
+  current: 'home' | 'work';
+  overlay: boolean; // true: flota sobre una ilustración (texto blanco, botones de vidrio)
+}
+const { lang, altHref, current, overlay } = Astro.props;
 const t = getCopy(lang);
 const home = homePath(lang);
 const links = [
-  { href: `${home}#now`, label: t.nav.now },
   { href: `${home}#work`, label: t.nav.work, current: current === 'work' },
   { href: `${home}#path`, label: t.nav.path },
   { href: `${home}#contact`, label: t.nav.contact },
 ];
 ---
-<header class="frame">
-  <a class="frame__brand" href={home} aria-label={`Matías Portela, ${t.nav.home}`}>
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 12 9l5 8 4-5 9 14Z" /><path class="peak" d="m12 9 2.4 4-2.4 1.6L9.8 13Z" /></svg>
-    <span>Matías Portela</span>
-  </a>
+<header class:list={['frame', { 'frame--overlay': overlay }]}>
+  <a class="frame__brand" href={home} aria-label={`Matías Portela, ${t.nav.home}`}>Matías Portela</a>
   <!-- En el teléfono los links viven en un popover nativo (sin JS); desde 760px se muestran en línea. -->
-  <button class="frame__toggle" popovertarget="site-menu" aria-label={t.nav.label}>
+  <button class="frame__toggle glass" popovertarget="site-menu" aria-label={t.nav.label}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
   </button>
   <nav id="site-menu" class="frame__nav" popover aria-label={t.nav.label}>
     <ul>
-      {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+      {links.map((l) => <li><a class="glass" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+      <li>
+        <a class="glass" href={altHref} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'} aria-label={`${t.nav.switchShort}, ${t.nav.switchLabel}`}>{t.nav.switchShort}</a>
+      </li>
+      <li>
+        <a class="frame__cta" href={`mailto:${t.contact.email}`}>
+          {t.nav.cta}
+          <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="m2 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </a>
+      </li>
     </ul>
-    <a class="frame__lang" href={altHref} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'} aria-label={`${t.nav.switchShort}, ${t.nav.switchLabel}`}>{t.nav.switchShort}</a>
   </nav>
 </header>
 
@@ -38,93 +47,116 @@ const links = [
 </script>
 
 <style>
+  /* Absoluto, no fijo: como en el hero de referencia, la barra vive arriba de la ilustración y se va con ella. */
   .frame {
-    position: fixed;
-    inset: 0.75rem 0.75rem auto;
+    position: absolute;
+    inset: 0 0 auto;
     z-index: 50;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    pointer-events: none;
-    transition: translate 0.6s var(--ease);
+    max-width: calc(var(--max) + 2 * var(--pad));
+    margin-inline: auto;
+    padding: 0.9rem var(--pad);
+    color: var(--ink);
   }
-  :global(html.frame-away) .frame { translate: 0 -160%; }
-  .frame > * { pointer-events: auto; }
-  .frame__brand, .frame__toggle, .frame__nav {
-    background: rgb(243 245 242 / 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-  }
+  .frame--overlay { color: #fff; }
   .frame__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 44px;
-    padding: 0.35rem 1rem 0.35rem 0.5rem;
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
     letter-spacing: -0.01em;
     text-decoration: none;
-    min-width: 0;
+    white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
-  .frame__brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .frame__brand svg { width: 30px; flex: none; fill: var(--ink); }
-  .frame__brand .peak { fill: var(--ground); }
-  .frame__toggle {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    color: var(--ink);
-    cursor: pointer;
+  .frame--overlay .frame__brand { text-shadow: 0 1px 12px rgb(10 40 80 / 0.35); }
+
+  /* Botones de vidrio: sobre la ilustración, azul translúcido; sobre fondo claro, tinta suave. */
+  .glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    color: inherit;
+    background: rgb(20 33 28 / 0.06);
+    border: 1px solid rgb(20 33 28 / 0.1);
+    transition: background 0.25s var(--ease);
   }
+  .glass:hover { background: rgb(20 33 28 / 0.12); }
+  .frame--overlay .glass {
+    background: rgb(52 120 215 / 0.58);
+    border-color: rgb(255 255 255 / 0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .frame--overlay .glass:hover { background: rgb(52 120 215 / 0.78); }
+  .glass[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--accent); }
+
+  .frame__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--ink);
+    color: #fff;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .frame--overlay .frame__cta { background: #f6f7f6; color: var(--ink); box-shadow: 0 6px 20px -8px rgb(0 30 70 / 0.5); }
+  .frame__cta:hover { translate: 0 -1px; }
+
+  .frame__toggle { width: 44px; padding: 0; cursor: pointer; font: inherit; }
   .frame__toggle svg { width: 20px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-  /* Teléfono: popover anclado arriba a la derecha. */
+  /* Teléfono: popover de vidrio claro anclado arriba a la derecha. */
   .frame__nav {
-    inset: 4.25rem 0.75rem auto auto;
+    inset: 4.5rem var(--pad) auto auto;
     margin: 0;
     padding: 0.5rem;
+    width: min(17rem, calc(100vw - 2 * var(--pad)));
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    width: min(16rem, calc(100vw - 1.5rem));
+    background: rgb(246 247 246 / 0.97);
     color: var(--ink);
-    background: rgb(243 245 242 / 0.96);
   }
-  .frame__nav ul { display: grid; }
-  .frame__nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 0.9rem;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .frame__nav a:hover { background: rgb(20 33 28 / 0.06); }
-  .frame__nav a[aria-current='page'] { color: var(--accent); }
-  .frame__lang { border-top: 1px solid var(--line); margin-top: 0.25rem; }
+  .frame__nav ul { display: grid; gap: 0.25rem; }
+  .frame__nav .glass, .frame__nav .frame__cta { width: 100%; justify-content: flex-start; }
+  .frame__nav .glass { background: transparent; border-color: transparent; backdrop-filter: none; color: var(--ink); }
 
-  @media (min-width: 760px) {
-    .frame { inset: 1rem 1.25rem auto; }
+  @media (min-width: 860px) {
+    .frame { padding-top: 1.1rem; }
     .frame__toggle { display: none; }
     .frame__nav {
       /* el autor le gana al estilo del UA que esconde los [popover] cerrados */
-      display: flex;
+      display: block;
       position: static;
       inset: auto;
       width: auto;
+      padding: 0;
+      border: 0;
+      background: none;
       overflow: visible;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.25rem;
-      border-radius: 999px;
-      background: rgb(243 245 242 / 0.82);
+      color: inherit;
     }
-    .frame__nav ul { display: flex; gap: 0.15rem; }
-    .frame__nav a { min-height: 38px; border-radius: 999px; font-size: 0.95rem; }
-    .frame__lang { border-top: 0; margin: 0; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0 !important; }
+    .frame__nav ul { display: flex; gap: 0.6rem; }
+    .frame__nav .glass, .frame__nav .frame__cta { width: auto; }
+    .frame--overlay .frame__nav .glass {
+      color: #fff;
+      background: rgb(52 120 215 / 0.58);
+      border-color: rgb(255 255 255 / 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .frame:not(.frame--overlay) .frame__nav .glass { background: rgb(20 33 28 / 0.06); border-color: rgb(20 33 28 / 0.1); }
   }
 </style>

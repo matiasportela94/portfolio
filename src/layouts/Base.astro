@@ -9,8 +9,9 @@ interface Props {
   title?: string;
   description?: string;
   current?: 'home' | 'work';
+  overlay?: boolean; // la página arranca con una ilustración a sangre: barra blanca sobre la imagen
 }
-const { lang, altHref, current = 'home' } = Astro.props;
+const { lang, altHref, current = 'home', overlay = false } = Astro.props;
 const t = getCopy(lang);
 const title = Astro.props.title ? `${Astro.props.title} | Matías Portela` : t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
@@ -37,7 +38,7 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={lang === 'es' ? 'en' : 'es'} href={alternate} />
-    <meta name="theme-color" content="#86aeca" />
+    <meta name="theme-color" content="#3f8fe0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -48,9 +49,10 @@ const jsonLd = {
     <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/fonts/switzer-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/switzer-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/switzer-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gambetta-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <!-- Antes del primer paint: con movimiento permitido, activa las animaciones (sin JS o con
+    <!-- Antes del primer paint: con movimiento permitido, activa las animaciones CSS (sin JS o con
          reduced-motion, todo queda estático y visible). -->
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
@@ -58,13 +60,10 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
-    <Header lang={lang} altHref={altHref} current={current} />
+    <Header lang={lang} altHref={altHref} current={current} overlay={overlay} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <slot name="footer" />
-    <script>
-      import '../scripts/motion';
-    </script>
   </body>
 </html>

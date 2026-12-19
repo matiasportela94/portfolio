@@ -5,20 +5,18 @@ import Hero from './Hero.astro';
 import Contact from './Contact.astro';
 import { getCopy, homePath, casePath, otherLang, type Lang } from '../i18n';
 import { shot } from '../lib/shots';
+import sea from '../assets/hero/path-sea.png';
+import city from '../assets/hero/path-city.png';
+import mountain from '../assets/hero/path-mountain.png';
+
+const pathImages = { sea, city, mountain } as const;
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getCopy(lang);
 
-// Mini paisajes de la trayectoria, en la misma técnica que la escena principal.
-const rows = (n: number, fn: (i: number) => string) => Array.from({ length: n }, (_, i) => fn(i)).join('');
-const city = rows(14, (i) => {
-  const x = i * 30 - 4, h = 60 + ((i * 37) % 70), w = 26;
-  const lit = rows(Math.floor(h / 16), (j) => (((i + 1) * (j + 3)) % 3 === 0 ? `<rect x="${x + 6 + ((i + j) % 2) * 10}" y="${232 - h + 8 + j * 16}" width="5" height="6" fill="#f2d48f"/>` : ''));
-  return `<rect x="${x}" y="${232 - h}" width="${w}" height="${h}" fill="#28344a"/>${lit}`;
-});
 ---
-<Base lang={lang} altHref={homePath(otherLang(lang))}>
+<Base lang={lang} altHref={homePath(otherLang(lang))} overlay>
   <Hero lang={lang} />
 
   <!-- Adentro de la laptop: el fondo continúa el de la pantalla. -->
@@ -120,39 +118,7 @@ const city = rows(14, (i) => {
     <ol class="trail">
       {t.path.items.map((step, i) => (
         <li class="trail__step" style={`--i:${i}`} data-reveal>
-          <div class="trail__scene" aria-hidden="true">
-            {step.scene === 'sea' && (
-              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-                <defs><linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d3bd" /><stop offset="1" stop-color="#b9cfd6" /></linearGradient></defs>
-                <rect width="400" height="260" fill="url(#g-sea)" />
-                <circle cx="290" cy="128" r="24" fill="#fff3e2" />
-                <rect y="140" width="400" height="120" fill="#3d6f85" />
-                <path d="M0 150c40-6 80 6 120 0s80 6 120 0 80 6 160 0M0 172c50-6 90 6 140 0s90 6 140 0 70 6 120 0M0 198c40-6 80 6 130 0s90 6 130 0 80 6 140 0" stroke="#9cc0cc" stroke-width="2" fill="none" />
-                <path d="M0 210c60-8 120-4 170 10s110 30 230 24v26H0Z" fill="#e7d3ac" />
-                <path d="M118 84c6-6 12-6 16 0 4-6 10-6 16 0" stroke="#33454c" stroke-width="2" fill="none" />
-              </svg>
-            )}
-            {step.scene === 'city' && (
-              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-                <rect width="400" height="260" fill="#141c2b" />
-                <circle cx="320" cy="60" r="14" fill="#e9e4d4" />
-                <g set:html={city} />
-                <rect y="232" width="400" height="28" fill="#0d131e" />
-                <path d="M30 248h80M150 248h40M240 248h90" stroke="#3b4a63" stroke-width="2" />
-              </svg>
-            )}
-            {step.scene === 'mountain' && (
-              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-                <defs><linearGradient id="g-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86aeca" /><stop offset="1" stop-color="#e4ebe8" /></linearGradient></defs>
-                <rect width="400" height="260" fill="url(#g-mtn)" />
-                <path d="M0 160 60 110l40 26 70-82 50 50 40-30 70 60 70-30v116H0Z" fill="#7d94a6" />
-                <path d="m170 54 22 26-12-4-10 12-8-10-12 6Z" fill="#f5f8f9" />
-                <path d="M0 178c60-20 120 6 200-6s140-22 200-4v42H0Z" fill="#3e5d58" />
-                <rect y="200" width="400" height="60" fill="#3f7086" />
-                <path d="M40 214h60M210 228h90M120 242h50" stroke="#a9cbd6" stroke-width="2" />
-              </svg>
-            )}
-          </div>
+          <Image class="trail__scene" src={pathImages[step.scene as keyof typeof pathImages]} alt={step.alt} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 92vw" />
           <p class="trail__meta"><span>{step.period}</span><span>{step.place}</span></p>
           <h3 class="trail__title">{step.title}</h3>
           <p class="trail__copy">{step.copy}</p>
@@ -189,6 +155,25 @@ const city = rows(14, (i) => {
 
   <Contact lang={lang} slot="footer" />
 </Base>
+
+<script>
+  // Hora real en Río Negro (UTC−3; en la base tz es la zona America/Argentina/Salta) y saludo acorde.
+  const el = document.querySelector<HTMLElement>('[data-clock]');
+  const greet = document.querySelector<HTMLElement>('[data-greeting]');
+  if (el) {
+    const es = el.dataset.lang !== 'en';
+    const zone = 'America/Argentina/Salta';
+    const tick = () => {
+      const now = new Date();
+      const time = new Intl.DateTimeFormat(es ? 'es-AR' : 'en-US', { hour: '2-digit', minute: '2-digit', hourCycle: es ? 'h23' : 'h12', timeZone: zone }).format(now);
+      const hour = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: zone }).format(now);
+      el.textContent = `${time} ${el.dataset.suffix}`;
+      if (greet) greet.textContent = greet.dataset[hour >= 5 && hour < 13 ? 'morning' : hour < 20 && hour >= 13 ? 'afternoon' : 'night'] ?? '';
+    };
+    tick();
+    setInterval(tick, 30_000); // ponytail: precisión de minuto alcanza para un reloj de pared
+  }
+</script>
 
 <style>
   section[id] { scroll-margin-top: 5rem; }
@@ -289,8 +274,7 @@ const city = rows(14, (i) => {
   /* Trayectoria: un sendero que sube del mar a la montaña. */
   .path { padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 12vw, 10rem); }
   .trail { display: grid; gap: 3rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); position: relative; }
-  .trail__scene { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 1.1rem; }
-  .trail__scene svg { width: 100%; height: 100%; }
+  .trail__scene { width: 100%; border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.1rem; }
   .trail__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--t-small); color: var(--muted); }
   .trail__meta span:first-child { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
   .trail__title { font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.02em; margin-top: 0.3rem; }
