@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { getCopy, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  altHref: string; // la misma página en el otro idioma
+  title?: string;
+  description?: string;
+  current?: 'home' | 'work';
+  overlay?: boolean; // la página arranca con una ilustración a sangre: barra blanca sobre la imagen
+}
+const { lang, altHref, current = 'home', overlay = false } = Astro.props;
+const t = getCopy(lang);
+const title = Astro.props.title ? `${Astro.props.title} | Matías Portela` : t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const alternate = new URL(altHref, site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Matías Portela',
+  jobTitle: lang === 'es' ? 'Ingeniero de software full stack' : 'Full stack software engineer',
+  email: `mailto:${t.contact.email}`,
+  url: site.href,
+  sameAs: [t.contact.linkedin],
+  homeLocation: { '@type': 'Place', name: 'Río Negro, Argentina' },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={lang === 'es' ? 'en' : 'es'} href={alternate} />
+    <meta name="theme-color" content="#3f8fe0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/switzer-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/switzer-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gambetta-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!-- Antes del primer paint: con movimiento permitido, activa las animaciones CSS (sin JS o con
+         reduced-motion, todo queda estático y visible). -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <Header lang={lang} altHref={altHref} current={current} overlay={overlay} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

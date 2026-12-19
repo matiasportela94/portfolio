@@ -1,0 +1,329 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "Matías Portela | Full stack software engineer",
+    "description": "Portfolio of Matías Portela, a full stack software engineer based in Río Negro, Argentine Patagonia. Live web products, technical leadership and backend systems."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Main navigation",
+    "home": "Home",
+    "now": "Now",
+    "work": "Work",
+    "path": "Path",
+    "contact": "Contact",
+    "switchLabel": "Leer en español",
+    "switchShort": "ES",
+    "cta": "Write to me",
+    "process": "How I work"
+  },
+  "hero": {
+    "title": "I build web products from Patagonia.",
+    "lead": "I'm Matías Portela, a full stack software engineer in Río Negro, Argentina. I design, build and lead applications end to end.",
+    "ctaWork": "See the work",
+    "ctaCv": "Download CV",
+    "pill": "See the 2 products I have live",
+    "feedLabel": "Recent activity",
+    "imageAlt": "Illustration: a wooden deck facing a Patagonian lake and the snowy Andes; on a tray, a laptop with code on the screen, a mate and a thermos.",
+    "notifications": [
+      {
+        "time": "9:46 AM",
+        "title": "Anthony is live",
+        "body": "AI kitchen assistant."
+      },
+      {
+        "time": "9:20 AM",
+        "title": "Bristol Platform is live",
+        "body": "E-commerce and back office for distributors."
+      },
+      {
+        "time": "08:50 AM",
+        "title": "Project lead at Interaxa",
+        "body": "From concept to production, since 2023."
+      }
+    ]
+  },
+  "now": {
+    "heading": "What I'm working on now.",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "night": "Good evening"
+    },
+    "clockSuffix": "in Río Negro",
+    "clockFallback": "Río Negro, Argentina (UTC−3)",
+    "available": "Available for remote work",
+    "stats": [
+      {
+        "value": "2017",
+        "label": "building software for clients since"
+      },
+      {
+        "value": "2",
+        "label": "products of my own, from idea to deploy"
+      },
+      {
+        "value": "2023",
+        "label": "leading projects at Interaxa since"
+      },
+      {
+        "value": "ES + EN",
+        "label": "working languages"
+      }
+    ],
+    "copy": "I lead projects at Interaxa: I talk to clients, define scope and take each release all the way to production. On the side I'm growing Anthony, my kitchen management product for restaurants."
+  },
+  "work": {
+    "heading": "Products I designed and built.",
+    "intro": "Two platforms of my own, live and end to end: from the data model to the interface and the deploy.",
+    "live": "Live",
+    "caseLink": "Read the case",
+    "siteLink": "Open site",
+    "yearLabel": "Year",
+    "roleLabel": "Role",
+    "categoryLabel": "Category",
+    "stackLabel": "Stack",
+    "items": [
+      {
+        "slug": "bristol-platform",
+        "name": "Bristol Platform",
+        "year": "2025",
+        "role": "Fractional CTO: end to end design and development",
+        "category": "E-commerce and operations platform",
+        "pitch": "Public catalog, distributor ordering and back office in one commercial flow.",
+        "summary": "Bristol brings the brand's whole commercial flow together: the public catalog, ordering for distributors and internal management from the back office. Every screen supports a concrete task, from browsing products to building an order and managing it.",
+        "liveUrl": "https://bristol-platform.web.app/",
+        "stack": [
+          "Angular",
+          "Spring Boot",
+          "PostgreSQL",
+          "Flyway",
+          "Mercado Pago",
+          "Docker",
+          "Railway"
+        ],
+        "cover": "bristol/bristol-home-desktop.png",
+        "screens": [
+          {
+            "image": "bristol/bristol-public-catalog.png",
+            "caption": "Public catalog"
+          },
+          {
+            "image": "bristol/bristol-customer-dashboard.png",
+            "caption": "Distributor dashboard"
+          },
+          {
+            "image": "bristol/bristol-customer-catalog.png",
+            "caption": "Signed-in catalog"
+          },
+          {
+            "image": "bristol/bristol-customer-cart.png",
+            "caption": "Building an order"
+          },
+          {
+            "image": "bristol/bristol-admin-dashboard.png",
+            "caption": "Back office"
+          },
+          {
+            "image": "bristol/bristol-admin-products.png",
+            "caption": "Product management"
+          }
+        ],
+        "phones": [
+          {
+            "image": "bristol/bristol-home-mobile.png",
+            "caption": "Landing on a phone"
+          },
+          {
+            "image": "bristol/bristol-public-catalog-mobile.png",
+            "caption": "Catalog on a phone"
+          }
+        ]
+      },
+      {
+        "slug": "anthony",
+        "name": "Anthony",
+        "year": "2026",
+        "role": "Full stack design and development",
+        "category": "AI kitchen management for restaurants",
+        "pitch": "Your team says what happened in the kitchen, by voice or text, and Anthony updates stock, costs and alerts.",
+        "summary": "Anthony is the new version of Chef Control. The kitchen team says what happened (a purchase, waste, a dish that went out) by voice or text, and AI turns it into stock movements, cost per dish and expiry alerts. It connects to the Fudo point of sale to pull sales in real time and bills subscriptions through Mercado Pago. I designed and built the landing page, the dashboard, Google sign-in and the AI features.",
+        "liveUrl": "https://www.anthonychef.com/",
+        "stack": [
+          "Angular",
+          "Spring Boot",
+          "PostgreSQL",
+          "Flyway",
+          "Docker",
+          "OpenAI",
+          "Claude",
+          "Fudo API",
+          "Mercado Pago",
+          "Three.js"
+        ],
+        "cover": "anthony/anthony-desktop-hero.png",
+        "screens": [
+          {
+            "image": "anthony/anthony-desktop-conversation-story.png",
+            "caption": "You tell it, Anthony sorts it out"
+          },
+          {
+            "image": "anthony/anthony-desktop-pase.png",
+            "caption": "The pass: every ticket goes through Anthony"
+          },
+          {
+            "image": "anthony/anthony-desktop-por-que.png",
+            "caption": "The losses nobody sees"
+          },
+          {
+            "image": "anthony/app-dashboard-desktop.png",
+            "caption": "Dashboard (previous version)"
+          },
+          {
+            "image": "anthony/app-menu-desktop.png",
+            "caption": "Menu engineering (previous version)"
+          },
+          {
+            "image": "anthony/app-food-costs-desktop.png",
+            "caption": "Food costs (previous version)"
+          },
+          {
+            "image": "anthony/app-quick-entry-ai-desktop.png",
+            "caption": "AI quick entry (previous version)"
+          }
+        ],
+        "phones": [
+          {
+            "image": "anthony/anthony-mobile-hero.png",
+            "caption": "The kitchen on a phone"
+          },
+          {
+            "image": "anthony/anthony-mobile-conversation-story.png",
+            "caption": "The conversation"
+          },
+          {
+            "image": "anthony/anthony-mobile-pase.png",
+            "caption": "The pass"
+          },
+          {
+            "image": "anthony/app-quick-entry-ai-mobile.png",
+            "caption": "AI entry (previous version)"
+          },
+          {
+            "image": "anthony/app-quick-stock-mobile.png",
+            "caption": "Quick stock (previous version)"
+          },
+          {
+            "image": "anthony/app-alertas-mobile.png",
+            "caption": "Alerts (previous version)"
+          }
+        ]
+      }
+    ],
+    "soon": "Coming soon"
+  },
+  "path": {
+    "heading": "From the sea to the Andes.",
+    "items": [
+      {
+        "scene": "sea",
+        "place": "Mar del Plata",
+        "period": "2013 to 2016",
+        "title": "First, architecture",
+        "copy": "Before code I studied architecture at the Universidad Nacional de Mar del Plata. It left me with the habit of thinking about space, hierarchy and flow before building anything.",
+        "alt": "Illustration: the Mar del Plata coast with an open architecture sketchbook on a stone wall."
+      },
+      {
+        "scene": "city",
+        "place": "UTN, Globant, Accenture",
+        "period": "2017 to 2023",
+        "title": "Then, code",
+        "copy": "I graduated as a University Programming Technician from UTN and grew inside large teams: backend, legacy systems, microservices and CI/CD.",
+        "alt": "Illustration: a desk with code on screen in front of a city at dusk."
+      },
+      {
+        "scene": "mountain",
+        "place": "Río Negro",
+        "period": "Now",
+        "title": "Now, Patagonia",
+        "copy": "From here I lead projects at Interaxa and build my own products, like Bristol and Anthony, remotely and in two languages.",
+        "alt": "Illustration: a cabin by a Patagonian lake with a laptop and a mate on the porch."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's talk.",
+    "copy": "I work remotely, in English and Spanish. Tell me what you're building.",
+    "email": "matiasportela94@gmail.com",
+    "emailLabel": "Write to me",
+    "cv": "Download CV",
+    "top": "Back to top",
+    "rights": "Matías Portela. Made in Río Negro, Argentine Patagonia.",
+    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern.",
+    "cvs": [
+      {
+        "label": "Project Lead",
+        "href": "/cv/Matias_Portela_Lead_CV.pdf"
+      },
+      {
+        "label": "Software Engineer",
+        "href": "/cv/Matias_Portela_Software_Engineer_DevOps_CV.pdf"
+      }
+    ],
+    "cvNote": "Both CVs are in English.",
+    "linkedin": "https://www.linkedin.com/in/matiasportela94/"
+  },
+  "case": {
+    "back": "All projects",
+    "visit": "Open the live site",
+    "screensTitle": "Screens",
+    "phonesTitle": "On a phone",
+    "next": "Next project"
+  },
+  "notFound": {
+    "title": "This trail doesn't exist.",
+    "copy": "The page you're looking for isn't here. Head back home and start again from the lake.",
+    "cta": "Back to home",
+    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern."
+  },
+  "process": {
+    "heading": "How I work, from the first call to the deploy.",
+    "steps": [
+      {
+        "label": "Understand the business",
+        "copy": "Before writing code, I listen to the client: what problem the business has and how we will know it is solved.",
+        "quote": "We lose money in the kitchen and we do not know where.",
+        "quoteBy": "Client",
+        "reply": "Where does most of it go: waste, stock or the cost of each dish?",
+        "replyBy": "Me",
+        "chatLabel": "First meeting with a client"
+      },
+      {
+        "label": "Design the solution",
+        "copy": "Scope, architecture and a release plan the client understands.",
+        "items": [
+          "Goal and how we measure it",
+          "Scope of the first release",
+          "Data model",
+          "Architecture and integrations",
+          "Release plan"
+        ]
+      },
+      {
+        "label": "Build and iterate",
+        "copy": "Short releases the client can try, with tests and code review.",
+        "items": [
+          "Release to a test environment",
+          "Review with the client",
+          "Adjustments and the next release"
+        ]
+      },
+      {
+        "label": "Production deploy",
+        "copy": "CI/CD, monitoring and a clear way to roll back if something fails.",
+        "shotAlt": "Anthony on a phone: the anthonychef.com home screen with the isometric kitchen.",
+        "shotCaption": "Anthony in production, anthonychef.com"
+      }
+    ]
+  }
+}

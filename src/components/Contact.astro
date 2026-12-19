@@ -1,0 +1,118 @@
+---
+// Cierre: el mismo deck al atardecer, la laptop sigue abierta con código. Se usa como footer en todas las páginas.
+import { Image } from 'astro:assets';
+import dusk from '../assets/hero/patagonia-dusk.png';
+import CvMenu from './CvMenu.astro';
+import PixelEdge from './PixelEdge.astro';
+import { getCopy, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const year = new Date().getFullYear();
+---
+<footer class="contact" id="contact">
+  <div class="contact__stage">
+    <Image class="contact__bg" src={dusk} alt={t.contact.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" />
+    <PixelEdge flip />
+    <div class="contact__copy wrap">
+      <h2 class="contact__title" data-reveal>{t.contact.heading}</h2>
+      <p class="contact__lead">{t.contact.copy}</p>
+      <a class="contact__email" href={`mailto:${t.contact.email}`}>
+        <span class="visually-hidden">{t.contact.emailLabel}: </span>{t.contact.email}
+      </a>
+      <a class="contact__social" href={t.contact.linkedin} target="_blank" rel="noopener me">LinkedIn ↗</a>
+      <div class="contact__ctas">
+        <a class="contact__btn" href={`mailto:${t.contact.email}`}>
+          {t.contact.emailLabel}
+          <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="m2 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </a>
+        <CvMenu lang={lang} id="cv-contact" label={t.contact.cv} />
+      </div>
+    </div>
+  </div>
+  <div class="contact__base">
+    <p>© {year} {t.contact.rights}</p>
+    <a href="#top">{t.contact.top}</a>
+  </div>
+</footer>
+
+<style>
+  .contact { background: #1c1220; color: #fff; }
+  .contact__stage {
+    position: relative;
+    min-height: max(100svh, 640px);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .contact__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  /* Junta con la sección de arriba: el fondo claro se deshace en cuadrados sobre el atardecer. Con
+     movimiento, los patrones se turnan mientras el cierre entra en pantalla. */
+  .contact__stage { view-timeline: --contact; }
+  .contact__stage > :global(.pixel-edge) { position: absolute; top: -1px; left: 0; width: 100%; height: var(--band); }
+  @supports (animation-timeline: view()) {
+    :global(html.motion) :global(body) .contact__stage :global(.pixel-edge__frame) { animation-timeline: --contact; animation-range: entry calc(var(--f) * 8%) entry calc((var(--f) + 1) * 8%); }
+  }
+  .contact__stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgb(28 14 40 / 0.62) 0%, rgb(28 14 40 / 0.3) 45%, transparent 65%);
+  }
+  .contact__copy { padding-top: clamp(6rem, 16svh, 10rem); }
+  .contact__title {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-shadow: 0 2px 30px rgb(40 10 40 / 0.35);
+  }
+  .contact__lead { margin-top: 1.2rem; max-width: 30ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.4; text-shadow: 0 1px 10px rgb(40 10 40 / 0.6); }
+  .contact__email {
+    display: inline-block;
+    margin-top: 1.3rem;
+    font-size: clamp(1.15rem, 2.6vw, 1.8rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 10px rgb(40 10 40 / 0.6);
+  }
+  .contact__email:hover { color: #ffd2b8; }
+  .contact__social { display: block; width: fit-content; margin-top: 0.6rem; padding-block: 0.6rem; font-weight: 500; text-underline-offset: 0.2em; text-shadow: 0 1px 10px rgb(40 10 40 / 0.6); }
+  .contact__social:hover { color: #ffd2b8; }
+  .contact__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
+  .contact__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.15rem;
+    border-radius: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    background: #f6f7f6;
+    color: var(--ink);
+    transition: translate 0.25s var(--ease);
+  }
+  .contact__btn:hover { translate: 0 -2px; }
+
+  .contact__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    padding: 1rem max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+    font-size: var(--t-small);
+    color: #d9cfd8;
+  }
+  .contact__base a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 860px) {
+    .contact__bg { object-position: 75% 50%; }
+    .contact__stage::before { background: linear-gradient(to bottom, rgb(28 14 40 / 0.7), rgb(28 14 40 / 0.25) 60%, transparent 75%); }
+  }
+</style>

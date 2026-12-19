@@ -1,38 +1,36 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# build output
+dist/
+# generated types
+.astro/
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# dependencies
+node_modules/
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
 
-# Visual Studio Code
-.vscode/
-.history/*
+# environment variables
+.env
+.env.production
 
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-
-# System files
+# macOS-specific files
 .DS_Store
-Thumbs.db
+
+# jetbrains setting folder
+.idea/
+
+# QA del skill awwwards (capturas y reportes)
+.shots/
+
+# Originales pesados (video de Veo); en public/ va la versión comprimida
+assets-src/
+
+# Firebase CLI cache
+.firebase/
+
+# Caché de la v1 (Angular), si quedó en disco
+.angular/

@@ -1,0 +1,143 @@
+/* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: todo el texto.
+   Gambetta: solo el nombre en la barra (la "marca"). */
+@font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Gambetta'; src: url('/fonts/gambetta-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  /* Paleta (ver DESIGN.md): nieve, bosque, notro. */
+  --ground: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #14211c;
+  --muted: #53635c;
+  --line: rgb(20 33 28 / 0.12);
+  --accent: #c23a22;
+
+  --font: 'Switzer', system-ui, sans-serif;
+  --serif: 'Gambetta', Georgia, serif;
+
+  --t-display: clamp(3.1rem, 13.5vw, 10.5rem);
+  --t-h2: clamp(2.3rem, 7vw, 5.25rem);
+  --t-h3: clamp(1.3rem, 2.2vw, 1.75rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.875rem;
+
+  --pad: clamp(1.25rem, 4.5vw, 3.75rem);
+  --max: 1320px;
+  --radius: 14px; /* 14px ventanas y tarjetas, 10px botones, 999px chips y la píldora del hero */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Borde pixelado entre el hero y la sección Hoy (Home.astro, Hero.astro). */
+  --cell: clamp(16px, 1.7vw, 26px);
+  --band: calc(var(--cell) * 6);
+  --overlap: 18svh;
+  --lag: 11svh; /* scroll con el hero solo, antes de que entre el corte (Home.astro, .rise) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  font-feature-settings: 'tnum' 0;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+/* Sobre las ilustraciones el foco va en blanco: el rojo notro no se ve sobre el atardecer. */
+.hero :focus-visible, .contact :focus-visible, .lost :focus-visible { outline-color: #fff; }
+
+.skip-link {
+  position: fixed; left: 1rem; top: 1rem; z-index: 100;
+  padding: 0.6rem 1rem; background: var(--ink); color: var(--ground); border-radius: 999px;
+  translate: 0 -200%; transition: translate 0.3s var(--ease);
+}
+.skip-link:focus { translate: 0 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+h2.title {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.lead { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--muted); max-width: 38ch; text-wrap: pretty; }
+
+/* Botones: rectángulo redondeado de 10px como los del hero; primario tinta, secundario con borde. */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.7rem 1.2rem; border-radius: 10px;
+  font: 500 1rem/1 var(--font); text-decoration: none;
+  background: var(--ink); color: var(--ground); border: 1px solid var(--ink);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), translate 0.25s var(--ease);
+}
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:active { translate: 0 1px; }
+.btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line);
+  font-size: var(--t-small); line-height: 1.2; color: var(--muted); background: var(--surface);
+}
+.live { color: #1d6b4c; border-color: rgb(29 107 76 / 0.25); background: #e7f2ec; font-weight: 500; }
+.live::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%; background: #23a36d;
+  box-shadow: 0 0 0 3px rgb(35 163 109 / 0.2);
+}
+
+/* Tarjeta de vidrio sobre las ilustraciones (notificaciones del hero, mensaje del cierre). */
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.15rem 0.8rem;
+  align-items: start;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgb(240 244 248 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 12px 30px -14px rgb(10 30 60 / 0.45);
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.35;
+}
+.notice__icon { grid-row: span 2; width: 34px; height: 34px; border-radius: 9px; background: #14211c; display: grid; place-items: center; }
+.notice__icon svg { width: 20px; }
+.notice__title { font-weight: 600; min-width: 0; }
+.notice__time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.notice__body { grid-column: 2 / -1; color: #33423c; }
+
+/* Aparición al entrar en pantalla: scroll-driven nativo, sin JS. Navegadores sin soporte: todo visible. */
+@supports (animation-timeline: view()) {
+  html.motion [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@keyframes reveal { from { opacity: 0; translate: 0 48px; } }
+
+/* Transición entre páginas: cross-document view transitions, sin router. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.35s var(--ease) both vt-out; }
+::view-transition-new(root) { animation: 0.5s var(--ease) both vt-in; }
+@keyframes vt-out { to { opacity: 0; translate: 0 -24px; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

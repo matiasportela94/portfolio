@@ -1,0 +1,42 @@
+---
+// 404 bilingüe (el hosting estático sirve el mismo archivo para cualquier idioma): el deck al atardecer.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import dusk from '../assets/hero/patagonia-dusk.png';
+import { getCopy } from '../i18n';
+
+const es = getCopy('es').notFound;
+const en = getCopy('en').notFound;
+---
+<Base lang="es" altHref="/en/" title="404" description={es.copy} overlay>
+  <section class="lost">
+    <Image class="lost__bg" src={dusk} alt={es.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" loading="eager" />
+    <div class="lost__copy wrap">
+      <p class="lost__code" aria-hidden="true">404</p>
+      <h1 class="lost__title">{es.title}</h1>
+      <p class="lost__lead">{es.copy}</p>
+      <p class="lost__lead" lang="en">{en.title} {en.copy}</p>
+      <div class="lost__ctas">
+        <a class="lost__btn" href="/">{es.cta}</a>
+        <a class="lost__btn lost__btn--dark" href="/en/" lang="en">{en.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; color: #fff; background: #1c1220; }
+  .lost__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .lost::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(28 14 40 / 0.7), rgb(28 14 40 / 0.3) 50%, transparent 70%); }
+  .lost__copy { padding-top: clamp(7rem, 20svh, 12rem); display: grid; justify-items: start; gap: 1rem; }
+  .lost__code { font-family: var(--serif); font-size: 1.75rem; color: #ffd2b8; }
+  .lost__title { font-size: clamp(2.4rem, 6vw, 4.8rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
+  .lost__lead { max-width: 40ch; font-size: 1.125rem; text-shadow: 0 1px 10px rgb(40 10 40 / 0.6); }
+  .lost__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.5rem; }
+  .lost__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.15rem; border-radius: 10px; font-weight: 500; text-decoration: none; background: #f6f7f6; color: var(--ink); }
+  .lost__btn--dark { background: rgb(28 14 40 / 0.55); color: #fff; border: 1px solid rgb(255 255 255 / 0.2); }
+  @media (max-width: 860px) {
+    .lost__bg { object-position: 75% 50%; }
+    .lost::before { background: linear-gradient(to bottom, rgb(28 14 40 / 0.75), rgb(28 14 40 / 0.3) 65%, transparent 80%); }
+  }
+</style>

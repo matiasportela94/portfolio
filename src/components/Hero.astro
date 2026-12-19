@@ -1,0 +1,274 @@
+---
+// Hero a sangre sobre una ilustración pintada (generada con Figma AI, ver DESIGN.md): un deck frente al
+// lago, con la laptop mostrando código. Arriba a la izquierda el texto; a la derecha, notificaciones de
+// vidrio con hechos reales del trabajo; abajo al centro, la píldora que baja a los proyectos.
+import { Image } from 'astro:assets';
+import day from '../assets/hero/patagonia-day.png';
+import CvMenu from './CvMenu.astro';
+import { getCopy, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getCopy(lang);
+
+// Plano de la pantalla de la laptop: el área del editor es un cuadrilátero en la imagen (1536×864, medido a
+// mano: esquinas TL, TR, BR, BL). Lo usan las notificaciones para quedar con el mismo ángulo. Si cambia la
+// ilustración o el video, hay que volver a medir las esquinas.
+type Quad = readonly (readonly [number, number])[];
+const quad: Quad = [[1031, 485], [1234, 494], [1222, 659], [1017, 636]];
+// matrix3d que lleva un rectángulo de w×h px (origen arriba a la izquierda) al cuadrilátero q (TL, TR, BR, BL).
+const quadMatrix = (q: Quad, w: number, h: number) => {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den, k = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+  return [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].map((n) => +n.toFixed(6)).join(',');
+};
+// Punto (u, v) del plano de la pantalla, en píxeles de la imagen: (0,0) esquina TL del área de código, (1,1)
+// la BR; v < 0 queda arriba de la pantalla, en el mismo plano.
+const planePoint = (u: number, v: number) => {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = quad;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den, k = (dx1 * dy3 - dx3 * dy1) / den;
+  const w = g * u + k * v + 1;
+  return [((x1 - x0 + g * x1) * u + (x3 - x0 + k * x3) * v + x0) / w, ((y1 - y0 + g * y1) * u + (y3 - y0 + k * y3) * v + y0) / w] as const;
+};
+// Las notificaciones están en ese plano, apoyadas arriba de la pantalla (no sobre la pantalla: ahí el borde de
+// abajo, más inclinado, les daba otro ángulo). La pila mide FEED_W × FEED_H px (≈ px de la imagen): en
+// unidades del plano, u hasta 1.07 (alineada al borde derecho de la tapa) y v hasta -GAP_V por encima del borde de
+// arriba. La matriz va con transform-origin abajo a la derecha: esa esquina (BR) se ubica en la imagen con
+// --ax/--ay y queda fija aunque la pila crezca; el resto se inclina con el plano.
+const FEED_W = 288, FEED_H = 230;
+const SCREEN_W = quad[1][0] - quad[0][0], SCREEN_H = quad[3][1] - quad[0][1];
+const U1 = 1.07, U0 = U1 - FEED_W / SCREEN_W, // borde derecho = borde exterior de la tapa (bisel ≈ 0.07 del ancho)
+  GAP_V = 0.2, V_TOP = -GAP_V - FEED_H / SCREEN_H;
+const feedCorners = [planePoint(U0, V_TOP), planePoint(U1, V_TOP), planePoint(U1, -GAP_V), planePoint(U0, -GAP_V)];
+const [bx, by] = feedCorners[2]; // ancla abajo a la derecha: el borde derecho calza con la tapa en cualquier escala
+const feedMatrix = (() => {
+  const m = quadMatrix(feedCorners.map(([x, y]) => [x - bx, y - by] as const), FEED_W, FEED_H).split(',').map(Number);
+  for (let c = 0; c < 4; c++) m[12 + c] += FEED_W * m[c] + FEED_H * m[4 + c]; // origen en (ancho, alto)
+  return m.map((n) => +n.toFixed(6)).join(',');
+})();
+const feedAnchor = `--ax:${(bx / 1536).toFixed(4)};--ay:${(by / 864).toFixed(4)}`;
+---
+<section class="hero" id="top">
+  <div class="hero__stage">
+    <Image class="hero__bg" src={day} alt={t.hero.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <!-- Video de Veo (ver DESIGN.md): lo carga el script; hasta que se reproduce se ve la imagen. -->
+    <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src="/video/hero.mp4"></video>
+  </div>
+
+  <div class="hero__inner wrap">
+    <div class="hero__copy">
+      <h1 class="hero__title">{t.hero.title}</h1>
+      <p class="hero__lead">{t.hero.lead}</p>
+      <div class="hero__ctas">
+        <a class="hero__btn" href="#work">
+          {t.hero.ctaWork}
+          <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="m2 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </a>
+        <CvMenu lang={lang} id="cv-hero" label={t.hero.ctaCv} />
+      </div>
+    </div>
+
+    <ul class="hero__feed" aria-label={t.hero.feedLabel} style={`--tilt:matrix3d(${feedMatrix});${feedAnchor}`}>
+      {[...t.hero.notifications].reverse().map((n, k) => (
+        <li class="slot" style={`--k:${k}`}>
+          <div class="slot__in"><div class="notice">
+            <span class="notice__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M3 25 12 9l5 8 4-5 8 13Z" fill="#fff" /><path d="m12 9 2.4 4-2.4 1.6L9.8 13Z" fill="#14211c" /></svg>
+            </span>
+            <span class="notice__title">{n.title}</span>
+            <span class="notice__time">{n.time}</span>
+            <span class="notice__body">{n.body}</span>
+          </div></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <a class="hero__pill" href="#work">
+    <span class="hero__dot" aria-hidden="true"></span>
+    {t.hero.pill}
+    <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1v9m0 0L1.5 6.5M5 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+  </a>
+</section>
+
+<script>
+  // Video del hero: solo con movimiento y sin ahorro de datos. Aparece con un fundido cuando arranca y se
+  // pausa cuando las secciones terminaron de tapar el hero (el hero es sticky: no sale de pantalla solo).
+  const video = document.querySelector<HTMLVideoElement>('.hero__video');
+  const cover = document.querySelector('.rise');
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (video && cover && !saveData && document.documentElement.classList.contains('motion')) {
+    video.src = video.dataset.src ?? '';
+    video.addEventListener('playing', () => video.classList.add('is-on'), { once: true });
+    // La raíz es la línea del borde de arriba de la pantalla: si .rise la cruza (o ya pasó entera), tapa el hero.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) video.pause();
+      else video.play().catch(() => {});
+    }, { rootMargin: '0px 0px -100% 0px' }).observe(cover);
+  }
+</script>
+
+<style>
+  .hero {
+    /* Lo que tapa de abajo la sección siguiente cuando el borde pixelado queda fijo (sin movimiento);
+       con movimiento arranca escondida y es 0. Ver .rise en Home.astro. */
+    --edge-offset: calc(var(--band) + var(--overlap));
+    /* El hero entero (imagen, texto, notificaciones, píldora) queda fijo (sticky) y las secciones de abajo
+       suben por encima (.rise en Home.astro). Si la pantalla es más baja que el hero, se fija cuando su pie
+       llega abajo, así nunca se corta la píldora. */
+    --screen: max(100svh, 640px);
+    position: sticky;
+    top: calc(100svh - var(--screen));
+    container-type: size; /* las notificaciones se ubican con cqw/cqh sobre la imagen */
+    z-index: 0;
+    height: var(--screen);
+    overflow: clip;
+    isolation: isolate;
+    color: #fff;
+  }
+  .hero__stage { position: absolute; inset: 0; z-index: -1; }
+  .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s var(--ease); }
+  .hero__video.is-on { opacity: 1; }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  /* Velo suave detrás del texto: el cielo es claro y el texto blanco tiene que pasar AA. */
+  .hero__stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 60% at 16% 34%, rgb(10 40 90 / 0.55), transparent 72%),
+      linear-gradient(to top, rgb(40 20 10 / 0.35), transparent 22%);
+  }
+
+  @supports (animation-timeline: view()) {
+    :global(html.motion) .hero { --edge-offset: 0px; }
+    /* Al bajar, el contenido del hero y la barra de arriba (no la ilustración) se vuelven apenas
+       transparentes y borrosos, un poco más con cada giro de la rueda, sin moverse. Pedido de Matías: leve.
+       Timeline en regla aparte: ver la trampa del minificador en CLAUDE.md. */
+    :global(html.motion) .hero__inner, :global(html.motion) .hero__pill,
+    :global(html.motion) :global(.frame.frame--overlay) { animation: hero-fade linear both; }
+    :global(html.motion) :global(body) .hero__inner,
+    :global(html.motion) :global(body) .hero__pill,
+    :global(html.motion) :global(body .frame.frame--overlay) { animation-timeline: scroll(root); animation-range: 0 100svh; }
+  }
+  @keyframes hero-fade { to { opacity: 0.55; filter: blur(2px); } }
+  .hero__inner { position: relative; height: 100%; }
+  .hero__copy { padding-top: clamp(6.5rem, 16svh, 9.5rem); max-width: 38rem; }
+  .hero__title {
+    font-size: clamp(2.4rem, 4.3vw, 3.9rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    text-shadow: 0 2px 24px rgb(8 36 80 / 0.35);
+  }
+  .hero__lead {
+    margin-top: 1.2rem;
+    max-width: 30rem;
+    font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+    line-height: 1.45;
+    text-shadow: 0 1px 12px rgb(8 36 80 / 0.55);
+  }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.15rem;
+    border-radius: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    background: #f6f7f6;
+    color: var(--ink);
+    box-shadow: 0 8px 24px -10px rgb(0 30 70 / 0.55);
+    transition: translate 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .hero__btn:hover { translate: 0 -2px; }
+
+  /* Notificaciones: apiladas como en un teléfono. La pila se ancla abajo a la derecha en el punto de la
+     imagen --ax/--ay (justo arriba de la pantalla), con la misma cuenta que object-fit: cover (imagen de
+     --img-w × --img-h centrada en el hero). */
+  .hero__feed {
+    --img-w: max(100cqw, 177.778cqh);
+    --img-h: max(100cqh, 56.25cqw);
+    position: absolute;
+    left: calc(50% + (var(--ax) - 0.5) * var(--img-w) - 18rem);
+    bottom: calc(50% - (var(--ay) - 0.5) * var(--img-h));
+    width: 18rem;
+    display: grid;
+    transform-origin: 100% 100%;
+    transform: var(--tilt);
+  }
+  .slot { display: grid; grid-template-rows: 1fr; }
+  .slot__in { min-height: 0; } /* sin relleno ni margen: así la ranura cerrada mide 0 (la tarjeta desborda, invisible) */
+  .slot + .slot .notice { margin-top: 0.45rem; }
+  .hero__feed .notice { padding: 0.6rem 0.75rem; gap: 0.1rem 0.6rem; border-radius: 13px; font-size: 0.78rem; line-height: 1.3; }
+  .hero__feed .notice__icon { width: 28px; height: 28px; border-radius: 8px; }
+  .hero__feed .notice__icon svg { width: 16px; }
+  /* Entrada: de a una, cada nueva abajo de la anterior. Su ranura se abre (0fr → 1fr) y, como la pila está
+     anclada abajo, empuja hacia arriba a las que ya estaban; la tarjeta sube desde la pantalla con un fundido. */
+  :global(html.motion) .slot { grid-template-rows: 0fr; animation: slot-open 0.9s var(--ease) forwards; animation-delay: calc(0.9s + var(--k) * 1.1s); }
+  :global(html.motion) .hero__feed .notice { animation: notice-in 1s var(--ease) both; animation-delay: calc(0.9s + var(--k) * 1.1s); }
+  @keyframes slot-open { to { grid-template-rows: 1fr; } }
+  @keyframes notice-in { from { opacity: 0; translate: 0 70%; scale: 0.94; filter: blur(4px); } }
+
+  .hero__pill {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--edge-offset) + clamp(1rem, 3.5svh, 2rem));
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    max-width: calc(100vw - 2rem);
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    font-size: var(--t-small);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--ink);
+    background: rgb(246 247 246 / 0.86);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -12px rgb(30 20 10 / 0.5);
+  }
+  .hero__pill:hover { background: #fff; }
+  .hero__dot { width: 8px; height: 8px; border-radius: 50%; background: #23a36d; box-shadow: 0 0 0 3px rgb(35 163 109 / 0.22); flex: none; }
+  :global(html.motion) .hero__dot { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgb(35 163 109 / 0); } }
+
+  :global(html.motion) .hero__title { animation: rise 1s var(--ease) both 0.1s; }
+  :global(html.motion) .hero__lead, :global(html.motion) .hero__ctas { animation: rise 1s var(--ease) both 0.3s; }
+  @keyframes rise { from { opacity: 0; translate: 0 18px; } }
+
+  /* Teléfono: la imagen se corre para dejar la laptop a la vista; queda una sola notificación, sobre el deck. */
+  @media (max-width: 860px) {
+    .hero { --screen: max(100svh, 680px); }
+    .hero__bg, .hero__video { object-position: 72% 50%; }
+    .hero__stage::after {
+      background:
+        linear-gradient(to bottom, rgb(14 52 110 / 0.5), rgb(14 52 110 / 0.15) 55%, transparent 70%),
+        linear-gradient(to top, rgb(40 20 10 / 0.45), transparent 30%);
+    }
+    .hero__copy { padding-top: 6.5rem; }
+    .hero__feed { display: none; } /* solo en escritorio (pedido de Matías) */
+  }
+</style>

@@ -1,0 +1,7 @@
+---
+import ProjectCase from '../../../components/ProjectCase.astro';
+import { getCopy } from '../../../i18n';
+
+export const getStaticPaths = () => getCopy('en').work.items.map((p) => ({ params: { slug: p.slug } }));
+---
+<ProjectCase lang="en" slug={Astro.params.slug} />
