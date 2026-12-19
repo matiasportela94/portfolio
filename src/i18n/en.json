@@ -27,17 +27,17 @@
     "imageAlt": "Illustration: a wooden deck facing a Patagonian lake and the snowy Andes; on a tray, a laptop with code on the screen, a mate and a thermos.",
     "notifications": [
       {
-        "time": "9:20 AM",
-        "title": "Bristol Platform is live",
-        "body": "Catalog, ordering and back office for distributors."
-      },
-      {
         "time": "9:46 AM",
         "title": "Anthony is live",
         "body": "AI kitchen management: stock and costs, told by voice."
       },
       {
-        "time": "10:08 AM",
+        "time": "9:20 AM",
+        "title": "Bristol Platform is live",
+        "body": "Catalog, ordering and back office for distributors."
+      },
+      {
+        "time": "08:50 AM",
         "title": "Project lead at Interaxa",
         "body": "From the client to production, since 2023."
       }

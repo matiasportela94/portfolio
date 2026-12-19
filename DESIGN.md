@@ -120,14 +120,14 @@ moving, style change.
 Se apilan como en un teléfono y salen de la laptop (pedidos de Matías). Primero aparece "Project lead en
 Interaxa" justo arriba de la pantalla; después "Anthony" debajo, empujándola hacia arriba; al final
 "Bristol" debajo de las dos, empujando a ambas. Cada una sube desde la pantalla con fundido y un desenfoque
-que se va. La pila está anclada abajo a la izquierda: la ranura de cada tarjeta se abre (`grid-template-rows`
+que se va. La pila está anclada abajo a la derecha: la ranura de cada tarjeta se abre (`grid-template-rows`
 de 0fr a 1fr) y eso empuja a las de arriba. La ranura cerrada mide 0 porque la tarjeta va dentro de un
 `.slot__in` sin relleno ni margen.
 
 Son chicas (18rem) y están en el plano de la pantalla, prolongado hacia arriba: la pila se apoya sobre el
 borde superior y no sobre la pantalla misma, porque ahí el borde de abajo, más inclinado, les daba otro
 ángulo (primer intento, que Matías vio torcido). La homografía (`matrix3d`) sale de las cuatro esquinas de
-la pantalla medidas a mano sobre la imagen de 1536×864. La esquina de abajo a la izquierda se ubica sobre la
+la pantalla medidas a mano sobre la imagen de 1536×864. La esquina de abajo a la derecha, alineada con el borde derecho de la tapa (pedido de Matías), se ubica sobre la
 imagen con la misma cuenta que `object-fit: cover` (`--ax`, `--ay`), así acompaña a la laptop en cualquier
 ancho. Una primera versión entraba desde el borde derecho con rebote, estilo macOS, y se sentía agresiva. En
 el celular se ve una sola (Bristol), plana, debajo de la laptop.

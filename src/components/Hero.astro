@@ -39,17 +39,18 @@ const planePoint = (u: number, v: number) => {
 };
 // Las notificaciones están en ese plano, apoyadas arriba de la pantalla (no sobre la pantalla: ahí el borde de
 // abajo, más inclinado, les daba otro ángulo). La pila mide FEED_W × FEED_H px (≈ px de la imagen): en
-// unidades del plano, u de -0.21 a 1.21 (centrada sobre la pantalla) y v hasta -GAP_V por encima del borde de
-// arriba. La matriz va con transform-origin abajo a la izquierda: esa esquina (BL) se ubica en la imagen con
+// unidades del plano, u hasta 1.07 (alineada al borde derecho de la tapa) y v hasta -GAP_V por encima del borde de
+// arriba. La matriz va con transform-origin abajo a la derecha: esa esquina (BR) se ubica en la imagen con
 // --ax/--ay y queda fija aunque la pila crezca; el resto se inclina con el plano.
 const FEED_W = 288, FEED_H = 230;
 const SCREEN_W = quad[1][0] - quad[0][0], SCREEN_H = quad[3][1] - quad[0][1];
-const U0 = 0.5 - FEED_W / SCREEN_W / 2, U1 = 0.5 + FEED_W / SCREEN_W / 2, GAP_V = 0.2, V_TOP = -GAP_V - FEED_H / SCREEN_H;
+const U1 = 1.07, U0 = U1 - FEED_W / SCREEN_W, // borde derecho = borde exterior de la tapa (bisel ≈ 0.07 del ancho)
+  GAP_V = 0.2, V_TOP = -GAP_V - FEED_H / SCREEN_H;
 const feedCorners = [planePoint(U0, V_TOP), planePoint(U1, V_TOP), planePoint(U1, -GAP_V), planePoint(U0, -GAP_V)];
-const [bx, by] = feedCorners[3];
+const [bx, by] = feedCorners[2]; // ancla abajo a la derecha: el borde derecho calza con la tapa en cualquier escala
 const feedMatrix = (() => {
   const m = quadMatrix(feedCorners.map(([x, y]) => [x - bx, y - by] as const), FEED_W, FEED_H).split(',').map(Number);
-  for (let c = 0; c < 4; c++) m[12 + c] += FEED_H * m[4 + c]; // origen en (0, alto): fila 4 += alto × fila 2
+  for (let c = 0; c < 4; c++) m[12 + c] += FEED_W * m[c] + FEED_H * m[4 + c]; // origen en (ancho, alto)
   return m.map((n) => +n.toFixed(6)).join(',');
 })();
 const feedAnchor = `--ax:${(bx / 1536).toFixed(4)};--ay:${(by / 864).toFixed(4)}`;
@@ -199,18 +200,18 @@ const feedAnchor = `--ax:${(bx / 1536).toFixed(4)};--ay:${(by / 864).toFixed(4)}
   }
   .hero__btn:hover { translate: 0 -2px; }
 
-  /* Notificaciones: apiladas como en un teléfono. La pila se ancla abajo a la izquierda en el punto de la
+  /* Notificaciones: apiladas como en un teléfono. La pila se ancla abajo a la derecha en el punto de la
      imagen --ax/--ay (justo arriba de la pantalla), con la misma cuenta que object-fit: cover (imagen de
      --img-w × --img-h centrada en el hero). */
   .hero__feed {
     --img-w: max(100cqw, 177.778cqh);
     --img-h: max(100cqh, 56.25cqw);
     position: absolute;
-    left: calc(50% + (var(--ax) - 0.5) * var(--img-w));
+    left: calc(50% + (var(--ax) - 0.5) * var(--img-w) - 18rem);
     bottom: calc(50% - (var(--ay) - 0.5) * var(--img-h));
     width: 18rem;
     display: grid;
-    transform-origin: 0 100%;
+    transform-origin: 100% 100%;
     transform: var(--tilt);
   }
   .slot { display: grid; grid-template-rows: 1fr; }
