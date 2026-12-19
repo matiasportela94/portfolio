@@ -12,7 +12,9 @@ const { lang } = Astro.props;
 const t = getCopy(lang);
 ---
 <section class="hero" id="top">
-  <Image class="hero__bg" src={day} alt={t.hero.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="hero__stage">
+    <Image class="hero__bg" src={day} alt={t.hero.imageAlt} widths={[768, 1280, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
 
   <div class="hero__inner wrap">
     <div class="hero__copy">
@@ -53,14 +55,18 @@ const t = getCopy(lang);
     /* Lo que tapa de abajo la sección siguiente cuando el borde pixelado queda fijo (sin movimiento);
        con movimiento arranca escondida y es 0. Ver .rise en Home.astro. */
     --edge-offset: calc(var(--band) + var(--overlap));
+    /* Con movimiento el hero mide una pantalla + --hero-lag: la ilustración queda fija (sticky) ese tramo
+       mientras el contenido se difumina, y recién después entra el borde pixelado de la sección Hoy. */
+    --screen: max(100svh, 640px);
+    --hero-lag: 0px;
     position: relative;
     view-timeline: --hero;
-    height: 100svh;
-    min-height: 640px;
+    height: calc(var(--screen) + var(--hero-lag));
     overflow: clip;
     isolation: isolate;
     color: #fff;
   }
+  .hero__stage { position: sticky; top: 0; height: var(--screen); z-index: -1; }
   .hero__bg {
     position: absolute;
     inset: 0;
@@ -68,23 +74,27 @@ const t = getCopy(lang);
     height: 100%;
     object-fit: cover;
     object-position: 50% 50%;
-    z-index: -2;
   }
   /* Velo suave detrás del texto: el cielo es claro y el texto blanco tiene que pasar AA. */
-  .hero::before {
+  .hero__stage::after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -1;
     background:
       radial-gradient(ellipse 55% 60% at 16% 34%, rgb(10 40 90 / 0.55), transparent 72%),
       linear-gradient(to top, rgb(40 20 10 / 0.35), transparent 22%);
   }
 
   @supports (animation-timeline: view()) {
-    :global(html.motion) .hero { --edge-offset: 0px; }
+    :global(html.motion) .hero { --edge-offset: 0px; --hero-lag: var(--lag); }
+    /* Al bajar, el contenido del hero (no la ilustración) se vuelve transparente y se desenfoca un poco.
+       Timeline en regla aparte: ver la trampa del minificador en CLAUDE.md. */
+    :global(html.motion) .hero__inner, :global(html.motion) .hero__pill { animation: hero-fade linear both; }
+    :global(html.motion) :global(body) .hero__inner,
+    :global(html.motion) :global(body) .hero__pill { animation-timeline: --hero; animation-range: contain 0% exit 40%; }
   }
-  .hero__inner { position: relative; height: 100%; }
+  @keyframes hero-fade { to { opacity: 0; filter: blur(6px); } }
+  .hero__inner { position: absolute; inset: 0 0 auto; height: var(--screen); }
   .hero__copy { padding-top: clamp(6.5rem, 16svh, 9.5rem); max-width: 38rem; }
   .hero__title {
     font-size: clamp(2.4rem, 4.3vw, 3.9rem);
@@ -133,7 +143,7 @@ const t = getCopy(lang);
   .hero__pill {
     position: absolute;
     left: 50%;
-    bottom: calc(var(--edge-offset) + clamp(1rem, 3.5svh, 2rem));
+    bottom: calc(var(--hero-lag) + var(--edge-offset) + clamp(1rem, 3.5svh, 2rem));
     translate: -50% 0;
     display: inline-flex;
     align-items: center;
@@ -164,9 +174,9 @@ const t = getCopy(lang);
 
   /* Teléfono: la imagen se corre para dejar la laptop a la vista; queda una sola notificación, sobre el deck. */
   @media (max-width: 860px) {
-    .hero { min-height: 680px; }
+    .hero { --screen: max(100svh, 680px); }
     .hero__bg { object-position: 72% 50%; }
-    .hero::before {
+    .hero__stage::after {
       background:
         linear-gradient(to bottom, rgb(14 52 110 / 0.5), rgb(14 52 110 / 0.15) 55%, transparent 70%),
         linear-gradient(to top, rgb(40 20 10 / 0.45), transparent 30%);

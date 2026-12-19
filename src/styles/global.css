@@ -31,6 +31,7 @@
   --cell: clamp(16px, 1.7vw, 26px);
   --band: calc(var(--cell) * 6);
   --overlap: 18svh;
+  --lag: 22svh; /* tramo del hero con la ilustración fija antes de que entre el corte (Hero.astro) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
