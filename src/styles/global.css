@@ -27,6 +27,10 @@
   --max: 1320px;
   --radius: 14px; /* 14px ventanas y tarjetas, 10px botones, 999px chips y la píldora del hero */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Borde pixelado entre el hero y la sección Hoy (Home.astro, Hero.astro). */
+  --cell: clamp(16px, 1.7vw, 26px);
+  --band: calc(var(--cell) * 6);
+  --overlap: 18svh;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

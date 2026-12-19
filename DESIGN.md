@@ -63,6 +63,18 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Proyectos, Cómo trabajo,
 Trayectoria, Contacto.
 
+### Del hero a "Hoy": borde pixelado que sube
+
+Pedido de Matías sobre una referencia de cofounder.co (la ilustración se deshace en cuadrados del color del
+fondo). Al cargar se ve solo la ilustración. Al bajar, la sección Hoy sube con su techo pixelado pegado y el
+corte pasa por encima del hero: arranca bajada `--band + --overlap` y llega a su lugar justo cuando el hero
+termina de salir (`view-timeline: --hero`, rango `exit`). Por eso el corte va un poco más rápido que el
+scroll, pero la distancia entre el corte y la ventana no cambia (la primera versión movía solo la cortina y
+esa distancia crecía mientras se bajaba). La sección se monta sobre el pie del hero (`margin-top:
+-var(--overlap)`). Sin movimiento o sin soporte de scroll-driven animations, el borde queda fijo al pie del
+hero y la píldora sube para no quedar tapada (`--edge-offset`). El patrón de cuadrados sale de una semilla
+fija en el frontmatter de `Home.astro`.
+
 ### Cómo trabajo (`#process`)
 
 Línea de tiempo pedida por Matías sobre una referencia tipo "agent workflow": una línea azul que une
@@ -84,8 +96,12 @@ teléfono es vertical, a la izquierda.
 El producto se renombró a Anthony. Las capturas salen de la landing que va a producción
 (`chefcito/docs/design-examples/awwwards/landing-vfinal-anthony-axonometric`), tomadas con Playwright
 sirviendo la carpeta `awwwards/` entera: la landing carga CSS y JS de `../landing-vfinal-shared/`, y
-servida sola se ve sin estilos. Mientras no tenga URL pública, `liveUrl` va vacío: la tarjeta dice
-"Próximamente" y no hay botón "Abrir sitio".
+servida sola se ve sin estilos. En línea en https://www.anthonychef.com/ . Si un producto no tiene URL
+pública, `liveUrl` va vacío: la tarjeta dice "Próximamente" y no hay botón "Abrir sitio".
+
+Pedido de Matías: además de la landing nueva, el caso muestra pantallas del panel viejo de Chef Control
+(`anthony/app-*.png`, con "(versión anterior)" en el epígrafe) para tener más material. Se reemplazan
+cuando haya capturas del panel nuevo.
 
 ### Paleta (tokens en `src/styles/global.css`)
 
@@ -101,7 +117,7 @@ servida sola se ve sin estilos. Mientras no tenga URL pública, `liveUrl` va vac
 
 ## Pendientes
 
-- URL pública de Anthony: Matías la va a pasar. Va en `liveUrl` de `work.items` (es y en).
+- Capturas del panel nuevo de Anthony, para reemplazar las de la versión anterior.
 - GitHub: no figura en los CV, no se inventó. LinkedIn sí (contacto y JSON-LD).
 - `public/cv/LinkedCV.pdf` (export de LinkedIn) está en el repo pero el sitio no lo enlaza; igual se publica
   con el deploy si queda en `public/`.

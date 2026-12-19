@@ -50,7 +50,11 @@ const t = getCopy(lang);
 
 <style>
   .hero {
+    /* Lo que tapa de abajo la sección siguiente cuando el borde pixelado queda fijo (sin movimiento);
+       con movimiento arranca escondida y es 0. Ver .rise en Home.astro. */
+    --edge-offset: calc(var(--band) + var(--overlap));
     position: relative;
+    view-timeline: --hero;
     height: 100svh;
     min-height: 640px;
     overflow: clip;
@@ -77,6 +81,9 @@ const t = getCopy(lang);
       linear-gradient(to top, rgb(40 20 10 / 0.35), transparent 22%);
   }
 
+  @supports (animation-timeline: view()) {
+    :global(html.motion) .hero { --edge-offset: 0px; }
+  }
   .hero__inner { position: relative; height: 100%; }
   .hero__copy { padding-top: clamp(6.5rem, 16svh, 9.5rem); max-width: 38rem; }
   .hero__title {
@@ -126,7 +133,7 @@ const t = getCopy(lang);
   .hero__pill {
     position: absolute;
     left: 50%;
-    bottom: clamp(1rem, 3.5svh, 2rem);
+    bottom: calc(var(--edge-offset) + clamp(1rem, 3.5svh, 2rem));
     translate: -50% 0;
     display: inline-flex;
     align-items: center;
@@ -165,7 +172,7 @@ const t = getCopy(lang);
         linear-gradient(to top, rgb(40 20 10 / 0.45), transparent 30%);
     }
     .hero__copy { padding-top: 6.5rem; }
-    .hero__feed { left: var(--pad); right: var(--pad); top: auto; bottom: 5rem; width: auto; }
+    .hero__feed { left: var(--pad); right: var(--pad); top: auto; bottom: calc(var(--edge-offset) + 5rem); width: auto; }
     .hero__feed .notice:not(:first-child) { display: none; }
   }
 </style>

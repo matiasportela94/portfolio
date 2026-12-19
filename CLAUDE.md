@@ -23,7 +23,8 @@ src/i18n/es.json, en.json   TODO el texto visible. en.json espeja es.json (index
 src/i18n/index.ts           getCopy(lang) y las rutas: es en "/", en en "/en/"
 src/components/Header.astro barra absoluta; prop overlay = blanca con botones de vidrio sobre ilustración
 src/components/Hero.astro   ilustración a sangre + texto + notificaciones + píldora
-src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj
+src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj; el borde
+                            pixelado que sube sobre el hero vive acá (.rise), con tokens --cell/--band/--overlap
 src/components/CvMenu.astro botón "Descargar CV" con popover de dos PDF; se usa en el hero y en contacto
 src/components/Contact.astro cierre al atardecer; se usa como footer en todas las páginas
 src/components/ProjectCase.astro página de caso
@@ -49,6 +50,15 @@ Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
   en `<html>` la pone un script inline antes del primer paint; las animaciones cuelgan de `html.motion`.
 
 ## Trampas que ya costaron
+
+- **El minificador rompe las animaciones atadas al scroll.** Si `animation: …` y `animation-timeline: …`
+  quedan en la misma regla, el build las funde en un solo `animation` con el timeline adentro, y Chrome
+  descarta la declaración entera: la animación no corre y no hay error. Pasó con el borde pixelado y con la
+  checklist del proceso. El timeline va en una regla aparte, más específica
+  (`:global(html.motion) :global(body) .x { animation-timeline: … }`). Para verificar: en el navegador,
+  `getComputedStyle(el).animationName` no tiene que ser `none`.
+- **Un `view-timeline` con nombre solo lo ven los descendientes.** `--hero` lo define `.hero` y lo usa `.rise`
+  (hermano): por eso `body` lleva `timeline-scope: --hero`.
 
 - **Popover del menú en desktop.** El `<nav popover>` se muestra en línea desde 860px pisando el estilo del UA
   (`display: flex; position: static`). Si se cambia el selector, el menú desaparece en desktop.

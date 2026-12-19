@@ -22,7 +22,7 @@
     "lead": "Soy Matías Portela, ingeniero de software full stack en Río Negro. Diseño, desarrollo y lidero aplicaciones de punta a punta.",
     "ctaWork": "Ver proyectos",
     "ctaCv": "Descargar CV",
-    "pill": "Ver los productos que construí",
+    "pill": "Ver los 2 productos que tengo en línea",
     "feedLabel": "Actividad reciente",
     "imageAlt": "Ilustración: un deck de madera frente a un lago patagónico con la cordillera nevada; sobre una bandeja, una laptop con código en la pantalla, un mate y un termo.",
     "notifications": [
@@ -33,7 +33,7 @@
       },
       {
         "time": "9:46",
-        "title": "Anthony sale pronto",
+        "title": "Anthony está en línea",
         "body": "Gestión de cocina con IA: stock y costos contados por audio."
       },
       {
@@ -71,11 +71,11 @@
         "label": "idiomas de trabajo"
       }
     ],
-    "copy": "Lidero proyectos en Interaxa: hablo con clientes, defino el alcance y llevo cada entrega hasta producción. En paralelo termino Anthony, mi producto de gestión de cocina para restaurantes."
+    "copy": "Lidero proyectos en Interaxa: hablo con clientes, defino el alcance y llevo cada entrega hasta producción. En paralelo hago crecer Anthony, mi producto de gestión de cocina para restaurantes."
   },
   "work": {
     "heading": "Productos que diseñé y construí.",
-    "intro": "Dos plataformas propias, de punta a punta: del modelo de datos a la interfaz y el deploy.",
+    "intro": "Dos plataformas propias, en línea y de punta a punta: del modelo de datos a la interfaz y el deploy.",
     "live": "En línea",
     "caseLink": "Ver el caso",
     "siteLink": "Abrir sitio",
@@ -148,7 +148,7 @@
         "category": "Gestión de cocina con IA para restaurantes",
         "pitch": "Tu equipo cuenta lo que pasa en la cocina, por audio o texto, y Anthony actualiza stock, costos y alertas.",
         "summary": "Anthony es la nueva versión de Chef Control. El equipo de cocina cuenta lo que pasó (una compra, una merma, un plato que salió) por audio o texto, y la IA lo convierte en movimientos de stock, costo por plato y alertas de vencimiento. Se integra con el punto de venta Fudo para tomar las ventas en tiempo real y cobra suscripciones con Mercado Pago. Diseñé y desarrollé la landing, el panel, la autenticación con Google y las funciones de IA.",
-        "liveUrl": "",
+        "liveUrl": "https://www.anthonychef.com/",
         "stack": [
           "Angular",
           "Spring Boot",
@@ -174,6 +174,22 @@
           {
             "image": "anthony/anthony-desktop-por-que.png",
             "caption": "Las pérdidas que no se ven"
+          },
+          {
+            "image": "anthony/app-dashboard-desktop.png",
+            "caption": "Panel (versión anterior)"
+          },
+          {
+            "image": "anthony/app-menu-desktop.png",
+            "caption": "Ingeniería de menú (versión anterior)"
+          },
+          {
+            "image": "anthony/app-food-costs-desktop.png",
+            "caption": "Costos por plato (versión anterior)"
+          },
+          {
+            "image": "anthony/app-quick-entry-ai-desktop.png",
+            "caption": "Carga rápida con IA (versión anterior)"
           }
         ],
         "phones": [
@@ -188,6 +204,18 @@
           {
             "image": "anthony/anthony-mobile-pase.png",
             "caption": "El pase"
+          },
+          {
+            "image": "anthony/app-quick-entry-ai-mobile.png",
+            "caption": "Carga con IA (versión anterior)"
+          },
+          {
+            "image": "anthony/app-quick-stock-mobile.png",
+            "caption": "Stock rápido (versión anterior)"
+          },
+          {
+            "image": "anthony/app-alertas-mobile.png",
+            "caption": "Alertas (versión anterior)"
           }
         ]
       }

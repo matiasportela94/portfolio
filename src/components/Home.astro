@@ -15,11 +15,33 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getCopy(lang);
 
+// Borde pixelado (como cofounder.co): el techo de la sección Hoy es una grilla de cuadrados del color del
+// fondo que se densifica hacia abajo. La sección se monta sobre el pie del hero (--overlap) y, con
+// movimiento, arranca escondida debajo y sube pegada a su borde mientras el hero sale de la pantalla: el
+// corte pasa por encima de la ilustración y la distancia al contenido no cambia. Semilla fija: el patrón
+// es el mismo en cada build. Los semitransparentes van en otro path.
+const COLS = 64, ROWS = 6;
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+let solid = '', soft = '';
+for (let y = 0; y < ROWS; y++) {
+  const density = ((y + 1) / ROWS) ** 1.7;
+  for (let x = 0; x < COLS; x++) {
+    if (y < ROWS - 1 && rand() > density) continue;
+    const cell = `M${x} ${y}h1v1h-1z`;
+    if (y < ROWS - 2 && rand() < 0.3) soft += cell; else solid += cell;
+  }
+}
+
 ---
 <Base lang={lang} altHref={homePath(otherLang(lang))} overlay>
   <Hero lang={lang} />
 
-  <!-- Adentro de la laptop: el fondo continúa el de la pantalla. -->
+  <div class="rise">
+  <svg class="rise__edge" viewBox={`0 0 ${COLS} ${ROWS}`} preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+    <path d={soft} fill="var(--ground)" opacity="0.6" />
+    <path d={solid} fill="var(--ground)" />
+  </svg>
   <section class="now wrap" id="now" aria-labelledby="now-title">
     <div class="window" data-reveal>
       <div class="window__rail" aria-hidden="true">
@@ -47,6 +69,7 @@ const t = getCopy(lang);
       </div>
     </div>
   </section>
+  </div>
 
   <section class="work wrap" id="work" aria-labelledby="work-title">
     <div class="work__intro">
@@ -168,8 +191,20 @@ const t = getCopy(lang);
 <style>
   section[id] { scroll-margin-top: 5rem; }
 
+  /* Borde pixelado + sección Hoy: se monta sobre el pie del hero y sube con él (ver comentario arriba). */
+  :global(body) { timeline-scope: --hero; }
+  .rise { position: relative; z-index: 1; margin-top: calc(-1 * var(--overlap)); background: var(--ground); }
+  .rise__edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--band); }
+  @supports (animation-timeline: view()) {
+    /* La línea de tiempo va en otra regla (más específica) a propósito: si quedan juntas, el minificador las
+       funde en un solo shorthand `animation` con el timeline adentro, que Chrome descarta entero. */
+    :global(html.motion) .rise { animation: edge-rise linear both; }
+    :global(html.motion) :global(body) .rise { animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+  }
+  @keyframes edge-rise { from { translate: 0 calc(var(--band) + var(--overlap)); } }
+
   /* Hoy: ventana de app, como lo que se ve en la pantalla de la laptop. */
-  .now { padding-block: clamp(3rem, 10vw, 7rem) clamp(4rem, 12vw, 9rem); }
+  .now { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(4rem, 12vw, 9rem); }
   .window {
     display: grid;
     grid-template-columns: 1fr;
@@ -298,9 +333,12 @@ const t = getCopy(lang);
   /* Con movimiento: los pendientes se van tildando, de a uno, a medida que la lista sube por la pantalla.
      Todos miran la línea de tiempo de la lista (--checks), no la propia, para que el escalonado se note. */
   :global(html.motion) .flow__checks li,
-  :global(html.motion) .flow__ok { animation: linear both; animation-timeline: --checks; animation-range: entry 60% cover calc(32% + var(--j) * 6%); }
+  :global(html.motion) .flow__ok { animation: linear both; }
   :global(html.motion) .flow__checks li { animation-name: flow-pending; }
   :global(html.motion) .flow__ok { animation-name: flow-done; }
+  /* Timeline en regla aparte: ver la nota de .rise. */
+  :global(html.motion) :global(body) .flow__checks li,
+  :global(html.motion) :global(body) .flow__ok { animation-timeline: --checks; animation-range: entry 60% cover calc(32% + var(--j) * 6%); }
   @keyframes flow-pending { 0%, 99% { color: var(--muted); border-style: dashed; } 100% { color: var(--ink); border-style: solid; } }
   @keyframes flow-done { 0%, 99% { opacity: 0.2; } 100% { opacity: 1; } }
 
