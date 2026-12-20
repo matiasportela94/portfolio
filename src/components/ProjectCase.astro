@@ -12,6 +12,8 @@ const items = t.work.items;
 const i = items.findIndex((p) => p.slug === slug);
 const p = items[i];
 const next = items[(i + 1) % items.length];
+// Letras de la palabra más larga: el título grande se achica para que entre sin cortarla (ver .case__title).
+const longest = (name: string) => `--chars:${Math.max(...name.split(' ').map((w) => w.length))}`;
 ---
 <Base lang={lang} altHref={casePath(otherLang(lang), slug)} title={p.name} description={p.pitch}>
   <article class="case">
@@ -21,7 +23,7 @@ const next = items[(i + 1) % items.length];
         {t.case.back}
       </a>
       <span class:list={['chip', { live: p.liveUrl }]}>{p.liveUrl ? t.work.live : t.work.soon}</span>
-      <h1 class="case__title">{p.name}</h1>
+      <h1 class="case__title" style={longest(p.name)}>{p.name}</h1>
       <p class="case__summary">{p.summary}</p>
       <dl class="case__meta">
         <div><dt>{t.work.yearLabel}</dt><dd>{p.year}</dd></div>
@@ -77,7 +79,7 @@ const next = items[(i + 1) % items.length];
     <nav class="case__next wrap" aria-label={t.case.next}>
       <a href={casePath(lang, next.slug)}>
         <span>{t.case.next}</span>
-        <strong>{next.name}</strong>
+        <strong style={longest(next.name)}>{next.name}</strong>
       </a>
     </nav>
   </article>
@@ -89,7 +91,10 @@ const next = items[(i + 1) % items.length];
   .case__head { display: grid; justify-items: start; gap: 1.1rem; padding-top: clamp(6.5rem, 16svh, 10rem); }
   .case__back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: var(--t-small); font-weight: 500; text-decoration: none; color: var(--muted); }
   .case__back:hover { color: var(--accent); }
-  .case__title { font-size: var(--t-display); line-height: 0.85; }
+  /* Jersey 25 mide ~0.43em por letra; con 0.5 de margen la palabra más larga ("Latinoamericano") entra en el
+     ancho útil sin desbordar la página. */
+  .case__title, .case__next strong { --fit: calc((100vw - 2 * var(--pad)) / (var(--chars, 8) * 0.5)); }
+  .case__title { font-size: min(var(--t-display), var(--fit)); line-height: 0.85; }
   .case__summary { font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.45; max-width: 52ch; text-wrap: pretty; }
   .case__meta { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; font-size: var(--t-small); }
   .case__meta dt { color: var(--muted); }
@@ -125,6 +130,6 @@ const next = items[(i + 1) % items.length];
     text-decoration: none;
   }
   .case__next span { font-size: var(--t-small); color: var(--muted); }
-  .case__next strong { font-family: var(--brand); font-size: var(--t-display); font-weight: 400; font-synthesis: none; line-height: 0.85; transition: color 0.3s var(--ease), translate 0.5s var(--ease); }
+  .case__next strong { font-family: var(--brand); font-size: min(var(--t-display), var(--fit)); font-weight: 400; font-synthesis: none; line-height: 0.85; transition: color 0.3s var(--ease), translate 0.5s var(--ease); }
   .case__next a:hover strong { color: var(--accent); translate: 0.15em 0; }
 </style>

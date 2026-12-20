@@ -9,8 +9,8 @@
   imagen sin nombrar el lugar. El reloj de "Hoy" muestra su hora como dato para coordinar husos ("para mí,
   UTC−3"), no como ubicación. Los números de "Hoy" salen de los CV (9+ años, 85% en Genesys Cloud).
 - **Para quién:** recruiters y clientes que buscan trabajo remoto (ES y EN).
-- **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus dos productos (Bristol,
-  en línea, y Anthony, por salir), cómo trabaja y la trayectoria.
+- **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus productos (Bristol,
+  y Anthony en línea; Ritmo y Hotel Latinoamericano en desarrollo), cómo trabaja y la trayectoria.
 - **No es un CV.** Decisión de Matías: el sitio cuenta qué hace y cómo trabaja; el detalle (empleos,
   estudios, certificaciones, idiomas) vive en los PDF. Por eso no hay sección de formación ni lista de
   experiencia, y "Descargar CV" ofrece los dos PDF (Project Lead y Software Engineer, ambos en inglés).
@@ -174,11 +174,24 @@ El producto se renombró a Anthony. Las capturas salen de la landing que va a pr
 (`chefcito/docs/design-examples/awwwards/landing-vfinal-anthony-axonometric`), tomadas con Playwright
 sirviendo la carpeta `awwwards/` entera: la landing carga CSS y JS de `../landing-vfinal-shared/`, y
 servida sola se ve sin estilos. En línea en https://www.anthonychef.com/ . Si un producto no tiene URL
-pública, `liveUrl` va vacío: la tarjeta dice "Próximamente" y no hay botón "Abrir sitio".
+pública, `liveUrl` va vacío: la tarjeta dice "En desarrollo" y no hay botón "Abrir sitio".
 
 Pedido de Matías: además de la landing nueva, el caso muestra pantallas del panel viejo de Chef Control
 (`anthony/app-*.png`, con "(versión anterior)" en el epígrafe) para tener más material. Se reemplazan
 cuando haya capturas del panel nuevo.
+
+### Ritmo y Hotel Latinoamericano (en desarrollo)
+
+Se sumaron el 2026-12-20, después de Bristol y Anthony (primero lo que está en línea).
+
+- **Ritmo:** la app real es `ritmo-desarrollo` (Expo), pero sin cuenta arranca vacía. Las capturas salen del
+  prototipo (`ritmo-prototype`, `node server.mjs`, puerto 4173), que tiene los perfiles de ejemplo Alex y
+  Sofía y es el diseño aprobado. El texto del caso lo aclara. Para regenerarlas: entrar como Alex
+  (`[data-welcome=alex]`), recorrer `[data-screen=…]` y ocultar `#toast`.
+- **Hotel Latinoamericano:** `hoteleria` (Angular + Spring Boot + PostgreSQL en Docker), solo local. El panel
+  vacío no lucía: Matías aprobó cargar en la base de desarrollo local 7 habitaciones, tarifas por temporada,
+  7 reservas con nombres ficticios y un bloqueo, por la API del panel. El texto aclara que las reservas son de
+  ejemplo. Al capturar se oculta el aviso "Instalación de desarrollo". Matías aprobó mostrar la marca del hotel.
 
 ### Paleta (tokens en `src/styles/global.css`)
 

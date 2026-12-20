@@ -18,7 +18,7 @@
     "lead": "Soy Matías Portela, ingeniero de software full stack y Project Lead. Diseño, desarrollo y lidero aplicaciones de punta a punta, en remoto, para equipos de cualquier país.",
     "ctaWork": "Ver proyectos",
     "ctaCv": "Descargar CV",
-    "pill": "Ver los 2 productos que tengo en línea",
+    "pill": "Ver los productos que construí",
     "feedLabel": "Actividad reciente",
     "imageAlt": "Ilustración: un deck de madera frente a un lago con montañas nevadas; sobre una bandeja, una laptop con código en la pantalla, un mate y un termo.",
     "notifications": [
@@ -71,7 +71,7 @@
   },
   "work": {
     "heading": "Productos que diseñé y construí.",
-    "intro": "Dos plataformas propias, en línea y de punta a punta: del modelo de datos a la interfaz y el deploy.",
+    "intro": "Dos productos en línea y dos en desarrollo, de punta a punta: del modelo de datos a la interfaz y el deploy.",
     "live": "En línea",
     "caseLink": "Ver el caso",
     "siteLink": "Abrir sitio",
@@ -214,9 +214,117 @@
             "caption": "Alertas (versión anterior)"
           }
         ]
+      },
+      {
+        "slug": "ritmo",
+        "name": "Ritmo",
+        "year": "2026",
+        "role": "Diseño y desarrollo, producto propio",
+        "category": "App de bienestar: alimentación, hábitos y progreso",
+        "pitch": "Comidas por ingredientes y gramos, hábitos, entrenamiento y progreso corporal, en una app que se adapta a tu día.",
+        "summary": "Ritmo es una app de bienestar para teléfono y web. Las comidas se registran por ingredientes y gramos, sin escribir calorías: la app calcula energía y macros con una base nutricional de referencia. Suma hábitos con check-in, agua, rutinas y running, suplementos, y el progreso corporal con peso, composición y medidas. Cada persona tiene su cuenta privada con Google y puede conectar su propio asistente de IA por MCP: el asistente propone y la persona revisa antes de aceptar. Diseñé el producto, el prototipo y la app. Las capturas son del prototipo con perfiles de ejemplo.",
+        "stack": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Supabase",
+          "Google OAuth",
+          "MCP"
+        ],
+        "cover": "ritmo/ritmo-desktop-home.png",
+        "screens": [
+          {
+            "image": "ritmo/ritmo-desktop-food.png",
+            "caption": "Alimentación por día, con totales"
+          },
+          {
+            "image": "ritmo/ritmo-desktop-progress.png",
+            "caption": "Progreso: peso, composición y medidas"
+          },
+          {
+            "image": "ritmo/ritmo-desktop-habits.png",
+            "caption": "Hábitos con check-in"
+          },
+          {
+            "image": "ritmo/ritmo-desktop-assistant.png",
+            "caption": "El asistente adapta el plan del día"
+          }
+        ],
+        "phones": [
+          {
+            "image": "ritmo/ritmo-mobile-welcome.png",
+            "caption": "Bienvenida"
+          },
+          {
+            "image": "ritmo/ritmo-mobile-home.png",
+            "caption": "Hoy"
+          },
+          {
+            "image": "ritmo/ritmo-mobile-food.png",
+            "caption": "Comidas"
+          },
+          {
+            "image": "ritmo/ritmo-mobile-habits.png",
+            "caption": "Hábitos"
+          }
+        ]
+      },
+      {
+        "slug": "hotel-latinoamericano",
+        "name": "Hotel Latinoamericano",
+        "year": "2026",
+        "role": "Diseño y desarrollo full stack",
+        "category": "Reservas y operación hotelera",
+        "pitch": "Landing, tarifas, disponibilidad y recepción de un hotel frente al mar, en un producto configurable por hotel.",
+        "summary": "Un producto hotelero configurable: cada hotel tiene su propia instalación con el mismo código, y el Hotel Latinoamericano es el primer caso. La landing muestra las habitaciones, los servicios y una consulta de fechas. Desde el panel, el equipo carga categorías y habitaciones, define tarifas por temporada y registra reservas manuales con disponibilidad calculada sin sobreventa, cobros, check-in, check-out y bloqueos por mantenimiento. Lo construí con TDD; la reserva online con Mercado Pago es la próxima etapa. Las reservas de las capturas son de ejemplo.",
+        "stack": [
+          "Angular",
+          "Spring Boot",
+          "Java 21",
+          "PostgreSQL",
+          "Flyway",
+          "Docker"
+        ],
+        "cover": "hotel/hotel-desktop-landing.png",
+        "screens": [
+          {
+            "image": "hotel/hotel-desktop-landing-2.png",
+            "caption": "Habitaciones y consulta de fechas"
+          },
+          {
+            "image": "hotel/hotel-desktop-admin-calendar.png",
+            "caption": "Calendario de ocupación por habitación"
+          },
+          {
+            "image": "hotel/hotel-desktop-admin-reservations.png",
+            "caption": "Reservas, saldos y cobros"
+          },
+          {
+            "image": "hotel/hotel-desktop-admin-rates.png",
+            "caption": "Tarifas por temporada"
+          }
+        ],
+        "phones": [
+          {
+            "image": "hotel/hotel-mobile-landing.png",
+            "caption": "Landing"
+          },
+          {
+            "image": "hotel/hotel-mobile-landing-2.png",
+            "caption": "Habitaciones"
+          },
+          {
+            "image": "hotel/hotel-mobile-landing-3.png",
+            "caption": "Bienestar"
+          },
+          {
+            "image": "hotel/hotel-mobile-admin-calendar.png",
+            "caption": "Calendario en recepción"
+          }
+        ]
       }
     ],
-    "soon": "Próximamente"
+    "soon": "En desarrollo"
   },
   "path": {
     "heading": "De la arquitectura al código.",

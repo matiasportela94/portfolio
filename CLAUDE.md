@@ -82,6 +82,11 @@ Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
   página es el final de `main` (Trayectoria): "Volver arriba" con `#top` como id del hero llevaba ahí. Ahora
   no hay `id="top"`: un link a `#top` sin destino va al principio del documento (comportamiento del HTML).
 
+- **El título grande del caso se ajusta a su palabra más larga.** Jersey 25 a `--t-display` (192px) hacía
+  que "Latinoamericano" desbordara la página desde 1024px. `ProjectCase` pasa `--chars` (letras de la palabra
+  más larga) y el CSS usa `min(--t-display, ancho útil / (chars × 0.5))`; lo mismo en "Siguiente proyecto".
+  Si cambia la fuente de los títulos, recalcular el 0.5 (Jersey mide ~0.43em por letra).
+
 - **Lo que solo hace falta con movimiento va en la regla de `html.motion`.** Un desplazamiento del borde
   pensado para la versión animada, puesto fuera de esa regla, empujó la notificación del hero encima de los
   botones en el celular con movimiento reducido.
@@ -107,7 +112,8 @@ node <skill>/scripts/audit.mjs http://127.0.0.1:4400/
 
 ## Estado
 
-- Hecho: home es/en, 2 casos de estudio por idioma, 404, SEO (canonical, hreflang, OG, JSON-LD, sitemap,
+- Hecho: home es/en, 4 casos de estudio por idioma (Bristol y Anthony en línea; Ritmo y Hotel
+  Latinoamericano en desarrollo), 404, SEO (canonical, hreflang, OG, JSON-LD, sitemap,
   robots), QA en 1440px y 390px, reduced-motion y teclado. Audit: 0 FAIL. axe: 0 serias.
 - Peso de la home: ~925 KB, casi todo imágenes (webp, lazy salvo el hero).
 - `shoot.mjs --nav` se cuelga en `/en/`: elige como primer link interno el PDF de un CV, que está dentro del

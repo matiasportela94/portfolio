@@ -18,7 +18,7 @@
     "lead": "I'm Matías Portela, a full stack software engineer and Project Lead. I design, build and lead applications end to end, remotely, for teams in any country.",
     "ctaWork": "See the work",
     "ctaCv": "Download CV",
-    "pill": "See the 2 products I have live",
+    "pill": "See the products I've built",
     "feedLabel": "Recent activity",
     "imageAlt": "Illustration: a wooden deck facing a lake and snowy mountains; on a tray, a laptop with code on the screen, a mate and a thermos.",
     "notifications": [
@@ -71,7 +71,7 @@
   },
   "work": {
     "heading": "Products I designed and built.",
-    "intro": "Two platforms of my own, live and end to end: from the data model to the interface and the deploy.",
+    "intro": "Two products live and two in development, end to end: from the data model to the interface and the deploy.",
     "live": "Live",
     "caseLink": "Read the case",
     "siteLink": "Open site",
@@ -214,9 +214,117 @@
             "caption": "Alerts (previous version)"
           }
         ]
+      },
+      {
+        "slug": "ritmo",
+        "name": "Ritmo",
+        "year": "2026",
+        "role": "Design and development, my own product",
+        "category": "Wellness app: food, habits and progress",
+        "pitch": "Meals by ingredient and grams, habits, training and body progress, in an app that adapts to your day.",
+        "summary": "Ritmo is a wellness app for phone and web. Meals are logged by ingredient and grams, without typing calories: the app works out energy and macros from a reference nutrition database. It adds habits with check-ins, water, routines and running, supplements, and body progress with weight, composition and measurements. Each person has a private account with Google and can connect their own AI assistant over MCP: the assistant proposes and the person reviews before accepting. I designed the product, the prototype and the app. Screenshots are from the prototype with sample profiles.",
+        "stack": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Supabase",
+          "Google OAuth",
+          "MCP"
+        ],
+        "cover": "ritmo/ritmo-desktop-home.png",
+        "screens": [
+          {
+            "image": "ritmo/ritmo-desktop-food.png",
+            "caption": "Food by day, with totals"
+          },
+          {
+            "image": "ritmo/ritmo-desktop-progress.png",
+            "caption": "Progress: weight, composition and measurements"
+          },
+          {
+            "image": "ritmo/ritmo-desktop-habits.png",
+            "caption": "Habits with check-ins"
+          },
+          {
+            "image": "ritmo/ritmo-desktop-assistant.png",
+            "caption": "The assistant adapts the day's plan"
+          }
+        ],
+        "phones": [
+          {
+            "image": "ritmo/ritmo-mobile-welcome.png",
+            "caption": "Welcome"
+          },
+          {
+            "image": "ritmo/ritmo-mobile-home.png",
+            "caption": "Today"
+          },
+          {
+            "image": "ritmo/ritmo-mobile-food.png",
+            "caption": "Meals"
+          },
+          {
+            "image": "ritmo/ritmo-mobile-habits.png",
+            "caption": "Habits"
+          }
+        ]
+      },
+      {
+        "slug": "hotel-latinoamericano",
+        "name": "Hotel Latinoamericano",
+        "year": "2026",
+        "role": "Full stack design and development",
+        "category": "Hotel bookings and operations",
+        "pitch": "Landing page, rates, availability and front desk for a seaside hotel, in a product configurable per hotel.",
+        "summary": "A configurable hotel product: each hotel gets its own installation of the same code, and Hotel Latinoamericano is the first one. The landing page shows rooms, services and a date search. From the back office, the team sets up room types and rooms, defines seasonal rates and records manual bookings with availability that prevents overbooking, payments, check-in, check-out and maintenance blocks. I built it test-first; online booking with Mercado Pago is the next stage. The bookings in the screenshots are sample data.",
+        "stack": [
+          "Angular",
+          "Spring Boot",
+          "Java 21",
+          "PostgreSQL",
+          "Flyway",
+          "Docker"
+        ],
+        "cover": "hotel/hotel-desktop-landing.png",
+        "screens": [
+          {
+            "image": "hotel/hotel-desktop-landing-2.png",
+            "caption": "Rooms and date search"
+          },
+          {
+            "image": "hotel/hotel-desktop-admin-calendar.png",
+            "caption": "Occupancy calendar per room"
+          },
+          {
+            "image": "hotel/hotel-desktop-admin-reservations.png",
+            "caption": "Bookings, balances and payments"
+          },
+          {
+            "image": "hotel/hotel-desktop-admin-rates.png",
+            "caption": "Seasonal rates"
+          }
+        ],
+        "phones": [
+          {
+            "image": "hotel/hotel-mobile-landing.png",
+            "caption": "Landing page"
+          },
+          {
+            "image": "hotel/hotel-mobile-landing-2.png",
+            "caption": "Rooms"
+          },
+          {
+            "image": "hotel/hotel-mobile-landing-3.png",
+            "caption": "Wellness"
+          },
+          {
+            "image": "hotel/hotel-mobile-admin-calendar.png",
+            "caption": "Calendar at the front desk"
+          }
+        ]
       }
     ],
-    "soon": "Coming soon"
+    "soon": "In development"
   },
   "path": {
     "heading": "From architecture to code.",
