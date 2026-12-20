@@ -62,9 +62,9 @@ const year = new Date().getFullYear();
     z-index: -1;
     background: linear-gradient(100deg, rgb(28 14 40 / 0.62) 0%, rgb(28 14 40 / 0.3) 45%, transparent 65%);
   }
-  .contact__copy { padding-top: clamp(6rem, 16svh, 10rem); }
+  .contact__copy { padding-top: clamp(6rem, 16svh, 10rem); padding-bottom: 3rem; }
   .contact__title {
-    font-size: clamp(3.6rem, 11vw, 9rem); /* Jersey 25 */
+    font-size: clamp(3.6rem, 7vw, 6.25rem); /* Jersey 25; a 9rem pesaba más que todo menos el hero */
     line-height: 0.9;
     text-shadow: 0 2px 30px rgb(40 10 40 / 0.35);
   }
@@ -72,7 +72,7 @@ const year = new Date().getFullYear();
   .contact__email {
     display: inline-block;
     margin-top: 1.3rem;
-    font-size: clamp(1.15rem, 2.6vw, 1.8rem);
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
     font-weight: 500;
     letter-spacing: -0.015em;
     text-decoration-thickness: 1px;
@@ -110,6 +110,13 @@ const year = new Date().getFullYear();
     color: #d9cfd8;
   }
   .contact__base a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* En desktop el bloque va centrado en la altura de la imagen (sobre el lago, a la altura de la laptop):
+     arriba de todo dejaba la mitad de abajo vacía. En el celular queda arriba: la laptop ocupa la mitad de abajo. */
+  @media (min-width: 900px) {
+    .contact__stage { display: flex; align-items: center; }
+    .contact__copy { padding-block: var(--band) 0; }
+  }
 
   @media (max-width: 860px) {
     .contact__bg { object-position: 75% 50%; }
