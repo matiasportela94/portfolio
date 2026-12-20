@@ -40,34 +40,27 @@
     ]
   },
   "now": {
-    "heading": "Lo que estoy haciendo hoy.",
-    "greeting": {
-      "morning": "Buen día",
-      "afternoon": "Buenas tardes",
-      "night": "Buenas noches"
-    },
-    "clockSuffix": "para mí (UTC−3)",
-    "clockFallback": "UTC−3",
+    "heading": "Negocio e ingeniería, en la misma dirección.",
     "available": "Disponible para trabajo remoto",
     "stats": [
-      {
-        "value": "9+",
-        "label": "años construyendo software"
-      },
       {
         "value": "85%",
         "label": "menos tiempo de atención con mis soluciones en Genesys Cloud"
       },
       {
-        "value": "2",
-        "label": "productos propios en producción"
+        "value": "+50%",
+        "label": "más rápido el desarrollo, con una arquitectura de monolito modular"
       },
       {
-        "value": "ES + EN",
-        "label": "idiomas de trabajo (inglés C1)"
+        "value": "80 ms",
+        "label": "de respuesta en autorización con caché (antes, ~700 ms)"
+      },
+      {
+        "value": "9+",
+        "label": "años llevando software a producción"
       }
     ],
-    "copy": "Lidero proyectos en Interaxa: hablo con clientes, defino el alcance y llevo cada entrega hasta producción. En paralelo hago crecer Anthony, mi producto de gestión de cocina para restaurantes."
+    "copy": "La buena tecnología aparece cuando las necesidades del negocio y la ingeniería van en la misma dirección. De eso me ocupo. Convierto desafíos complejos en soluciones escalables y listas para producción, con ingeniería práctica, liderazgo técnico y trabajo cercano con clientes y equipos. Mi trabajo abarca desarrollo full stack, infraestructura cloud, automatización y CI/CD, y une la visión técnica con la ejecución. Me muevo mejor donde se cruzan la tecnología, las personas y los problemas por resolver."
   },
   "work": {
     "heading": "Productos que diseñé y construí.",

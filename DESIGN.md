@@ -6,8 +6,11 @@
 - **Dónde:** no es parte del mensaje (decisión de Matías, 2026-12-20). El texto no habla de dónde vive sino de que
   trabaja en remoto, en dos idiomas, con equipos de cualquier país. Las ilustraciones (lago, montañas, mate)
   quedan como identidad visual; en los textos no se nombran la Patagonia ni Río Negro, y los alt describen la
-  imagen sin nombrar el lugar. El reloj de "Hoy" muestra su hora como dato para coordinar husos ("para mí,
-  UTC−3"), no como ubicación. Los números de "Hoy" salen de los CV (9+ años, 85% en Genesys Cloud).
+  imagen sin nombrar el lugar. La sección Sobre mí no tiene reloj ni saludo (Matías los sacó el 2026-12-20: no
+  decían nada de él). Su texto es el "about" de LinkedIn (en inglés tal cual, en español traducido) sin la
+  frase de los números, que van a los recuadros. Los cuatro salen de los CV: 85% menos tiempo de atención
+  (Genesys Cloud, Interaxa), +50% en el tiempo de desarrollo (monolito modular), autorización de ~700 a
+  ~80 ms (caché) y 9+ años.
 - **Para quién:** recruiters y clientes que buscan trabajo remoto (ES y EN).
 - **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus productos (Bristol
   y Anthony en línea; Ritmo y Hotel Latinoamericano en desarrollo), cómo trabaja y la trayectoria.
@@ -70,16 +73,16 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 - **Teléfono:** la imagen se corre (`object-position` 72%) para dejar la laptop a la vista; queda una sola
   notificación, sobre el deck, arriba de la píldora.
 
-Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Cómo trabajo, Proyectos,
+Secciones de la home: Sobre mí (`#now`: ventana de app con el texto "about" de LinkedIn y cuatro resultados), Cómo trabajo, Proyectos,
 Trayectoria, Contacto.
 
-Barra: pocos botones a propósito (pedido de Matías, 2026-12-20): **Sobre mí** (lleva a Hoy), **Cómo trabajo**,
+Barra: pocos botones a propósito (pedido de Matías, 2026-12-20): **Sobre mí** (lleva a `#now`), **Cómo trabajo**,
 el cambio de idioma y **Escribime**, que va al cierre de la home (`/#contact`) en vez de abrir el mail.
 Proyectos ya está en el hero ("Ver proyectos" y la píldora) y Trayectoria se llega bajando. **Sin nombre en la
 barra**: quien llega ya sabe de quién es el sitio, y el nombre está en la bajada del hero ("Soy Matías
 Portela…"). Desde las páginas de caso se vuelve con "Todos los proyectos" y los botones de la barra.
 
-### Del hero a "Hoy": hero fijo y secciones que suben
+### Del hero a "Sobre mí": hero fijo y secciones que suben
 
 Pedidos de Matías sobre una referencia de cofounder.co. Todo lo que se ve al entrar (ilustración, textos,
 botones, notificaciones, píldora y barra de arriba) queda fijo: el hero es `position: sticky` y la barra

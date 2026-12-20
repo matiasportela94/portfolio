@@ -39,10 +39,6 @@ const t = getCopy(lang);
       </div>
       <div class="window__body">
         <div class="window__head">
-          <p class="window__greet">
-            <span data-greeting data-morning={t.now.greeting.morning} data-afternoon={t.now.greeting.afternoon} data-night={t.now.greeting.night}>{t.now.greeting.morning}</span>{', '}
-            <span class="window__clock" data-clock data-suffix={t.now.clockSuffix} data-lang={lang}>{t.now.clockFallback}</span>
-          </p>
           <span class="chip live">{t.now.available}</span>
         </div>
         <h2 class="title" id="now-title">{t.now.heading}</h2>
@@ -159,25 +155,6 @@ const t = getCopy(lang);
   <Contact lang={lang} slot="footer" />
 </Base>
 
-<script>
-  // Mi hora (UTC−3; en la base tz es la zona America/Argentina/Salta) y saludo acorde: dato para coordinar
-  // horarios con equipos de otros husos, no una ubicación (pedido de Matías: poca referencia al lugar).
-  const el = document.querySelector<HTMLElement>('[data-clock]');
-  const greet = document.querySelector<HTMLElement>('[data-greeting]');
-  if (el) {
-    const es = el.dataset.lang !== 'en';
-    const zone = 'America/Argentina/Salta';
-    const tick = () => {
-      const now = new Date();
-      const time = new Intl.DateTimeFormat(es ? 'es-AR' : 'en-US', { hour: '2-digit', minute: '2-digit', hourCycle: es ? 'h23' : 'h12', timeZone: zone }).format(now);
-      const hour = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: zone }).format(now);
-      el.textContent = `${time} ${el.dataset.suffix}`;
-      if (greet) greet.textContent = greet.dataset[hour >= 5 && hour < 13 ? 'morning' : hour < 20 && hour >= 13 ? 'afternoon' : 'night'] ?? '';
-    };
-    tick();
-    setInterval(tick, 30_000); // ponytail: precisión de minuto alcanza para un reloj de pared
-  }
-</script>
 
 <style>
   section[id] { scroll-margin-top: 5rem; }
@@ -213,9 +190,7 @@ const t = getCopy(lang);
   .window__rail { display: none; }
   .window__body { padding: clamp(1.25rem, 4vw, 3.25rem); min-width: 0; }
   .window__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
-  .window__greet { color: var(--muted); font-size: var(--t-small); }
-  .window__clock { font-variant-numeric: tabular-nums; }
-  .window__copy { margin-top: 1rem; max-width: 60ch; font-size: 1.125rem; }
+    .window__copy { margin-top: 1rem; max-width: 60ch; font-size: 1.125rem; }
   .stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

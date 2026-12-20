@@ -12,7 +12,7 @@ v1 completa, como estaba antes del reemplazo.
 ## Stack y por qué
 
 - **Astro 7, salida estática.** El sitio es contenido; no hay datos dinámicos. ~1 KB de JS gzip
-  (el reloj de la sección Hoy, el cierre del menú y la carga del video del hero). Los popovers (menú, CV) son nativos.
+  (el cierre del menú y la carga del video del hero). Los popovers (menú, CV) son nativos.
 - **Sin framework de UI ni Tailwind.** Componentes `.astro` con CSS scoped y tokens en `src/styles/global.css`.
 - **Todo el movimiento es CSS** (en esta rama no hay GSAP ni Lenis).
 - **Navegación = carga completa** con `@view-transition { navigation: auto; }`. No se usa `ClientRouter`:
@@ -27,7 +27,7 @@ src/components/Header.astro barra absoluta, sin nombre (alineada a la derecha); 
                             botones de vidrio sobre ilustración
 src/components/Hero.astro   hero fijo (sticky): ilustración + video encima + texto + notificaciones (en el
                             plano de la laptop) + píldora; el contenido y la barra se difuminan al bajar
-src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj; todas las
+src/components/Home.astro   home completa (Sobre mí, Proyectos, Cómo trabajo, Trayectoria); todas las
                             secciones van en .rise, que sube sobre el hero con un PixelEdge arriba; tokens
                             --cell/--band/--overlap/--lag. Fija la barra en la home
 src/components/PixelEdge.astro borde de cuadrados con 8 patrones (flip = denso arriba); quien lo usa pone la
