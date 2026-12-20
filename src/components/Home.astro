@@ -85,10 +85,13 @@ const t = getCopy(lang);
           </h3>
           <p class="flow__copy">{step.copy}</p>
           {i === 0 && (
-            <figure class="flow__chat">
-              <figcaption>{step.chatLabel}</figcaption>
-              <p class="flow__msg"><span>{step.quoteBy}</span>{step.quote}</p>
-              <p class="flow__msg flow__msg--me"><span>{step.replyBy}</span>{step.reply}</p>
+            <figure class="flow__note">
+              <figcaption>{step.notesTitle}</figcaption>
+              <dl>
+                {step.notes?.map((n) => (
+                  <div><dt>{n.label}</dt><dd>{n.text}</dd></div>
+                ))}
+              </dl>
             </figure>
           )}
           {i === 1 && (
@@ -114,7 +117,6 @@ const t = getCopy(lang);
           {i === 3 && (
             <figure class="flow__phone">
               <Image src={anthonyPhone} alt={step.shotAlt ?? ''} widths={[200, 400]} sizes="200px" />
-              <figcaption>{step.shotCaption}</figcaption>
             </figure>
           )}
         </li>
@@ -296,13 +298,15 @@ const t = getCopy(lang);
   .flow__tag svg { fill: var(--flow); flex: none; }
   .flow__copy { color: var(--muted); max-width: 34ch; }
 
-  /* Paso 1: una charla, no una cita. Dos globos de chat (cliente y yo) para que se lea como conversación. */
-  .flow__chat { display: grid; gap: 0.5rem; width: min(100%, 18rem); margin: 0; }
-  .flow__chat figcaption { font-size: var(--t-small); color: var(--muted); }
-  .flow__msg { display: grid; gap: 0.2rem; max-width: 88%; padding: 0.7rem 0.9rem; background: #fff; border-radius: 14px 14px 14px 4px; line-height: 1.35; box-shadow: 0 20px 40px -26px rgb(20 33 28 / 0.45), 0 1px 0 var(--line); }
-  .flow__msg span { font-size: 0.75rem; color: var(--muted); }
-  .flow__msg--me { justify-self: end; background: rgb(38 99 186); /* --flow oscurecido: blanco encima pasa AA */ color: #fff; border-radius: 14px 14px 4px 14px; }
-  .flow__msg--me span { color: rgb(255 255 255 / 0.9); }
+  /* Paso 1: lo que sale de la primera charla (problema, pregunta, cómo se mide), no la charla en sí. Antes eran
+     dos globos de chat: pesaban más que el texto del paso y terminaban en una pregunta. */
+  .flow__note { width: min(100%, 20rem); margin: 0; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 20px 40px -30px rgb(20 33 28 / 0.4); }
+  .flow__note figcaption { font-family: var(--display); font-size: 0.8125rem; font-weight: 600; }
+  .flow__note dl { display: grid; margin-top: 0.4rem; }
+  .flow__note div { padding-block: 0.55rem; }
+  .flow__note div + div { border-top: 1px dashed var(--line); }
+  .flow__note dt { font-family: var(--display); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .flow__note dd { margin: 0.15rem 0 0; font-size: 0.9375rem; line-height: 1.4; }
 
   .flow__checks { view-timeline: --checks; }
   .flow__checks, .flow__loop { display: grid; gap: 0.5rem; justify-items: start; }

@@ -389,11 +389,21 @@
       {
         "label": "Understand the business",
         "copy": "Before writing code, I listen to the client: what problem the business has and how we will know it is solved.",
-        "quote": "We lose money in the kitchen and we do not know where.",
-        "quoteBy": "Client",
-        "reply": "Where does most of it go: waste, stock or the cost of each dish?",
-        "replyBy": "Me",
-        "chatLabel": "First meeting with a client"
+        "notesTitle": "Notes · first call",
+        "notes": [
+          {
+            "label": "Problem",
+            "text": "Money is lost in the kitchen and nobody knows where."
+          },
+          {
+            "label": "Key question",
+            "text": "Waste, stock or cost per dish?"
+          },
+          {
+            "label": "How we'll know it worked",
+            "text": "The real cost of each dish, updated daily."
+          }
+        ]
       },
       {
         "label": "Design the solution",
@@ -418,8 +428,7 @@
       {
         "label": "Production deploy",
         "copy": "CI/CD, monitoring and a clear way to roll back if something fails.",
-        "shotAlt": "Anthony on a phone: the anthonychef.com home screen with the isometric kitchen.",
-        "shotCaption": "Anthony in production, anthonychef.com"
+        "shotAlt": "Anthony on a phone: the anthonychef.com home screen with the isometric kitchen."
       }
     ]
   }

@@ -389,11 +389,21 @@
       {
         "label": "Entender el negocio",
         "copy": "Antes de escribir código, escucho al cliente: qué problema tiene el negocio y cómo vamos a saber que quedó resuelto.",
-        "quote": "Perdemos plata en la cocina y no sabemos dónde.",
-        "quoteBy": "Cliente",
-        "reply": "¿Dónde se te va más: mermas, stock o el costo de cada plato?",
-        "replyBy": "Yo",
-        "chatLabel": "Primera reunión con un cliente"
+        "notesTitle": "Notas · primera charla",
+        "notes": [
+          {
+            "label": "Problema",
+            "text": "Se pierde plata en la cocina y no se sabe dónde."
+          },
+          {
+            "label": "Pregunta clave",
+            "text": "¿Mermas, stock o costo por plato?"
+          },
+          {
+            "label": "Cómo sabremos que funcionó",
+            "text": "Costo real de cada plato, actualizado al día."
+          }
+        ]
       },
       {
         "label": "Diseñar la solución",
@@ -418,8 +428,7 @@
       {
         "label": "Deploy productivo",
         "copy": "CI/CD, monitoreo y una forma clara de volver atrás si algo falla.",
-        "shotAlt": "Anthony en un celular: la pantalla de inicio de anthonychef.com con la cocina en isométrico.",
-        "shotCaption": "Anthony en producción, anthonychef.com"
+        "shotAlt": "Anthony en un celular: la pantalla de inicio de anthonychef.com con la cocina en isométrico."
       }
     ]
   }

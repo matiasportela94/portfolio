@@ -169,8 +169,11 @@ Va antes de Proyectos (pedido de Matías): primero cómo trabajo, después lo qu
 Línea de tiempo pedida por Matías sobre una referencia tipo "agent workflow": una línea azul que une
 etiquetas en píldora, y debajo de cada una algo distinto. Cuatro pasos, no más de cinco:
 
-1. **Entender el negocio**: dos globos de chat, el cliente y yo, rotulados "Primera reunión con un cliente".
-   Antes era una sola burbuja con botón de enviar y se leía como una cita suelta, no como una charla.
+1. **Entender el negocio**: una tarjeta "Notas · primera charla" con lo que sale de escuchar: problema,
+   pregunta clave y cómo sabremos que funcionó (se conecta con "Objetivo y cómo se mide" del paso 2).
+   Historia: una burbuja suelta con botón de enviar (se leía como cita); después dos globos de chat
+   cliente/yo, que Matías descartó el 2026-12-20: pesaban más que el texto del paso, terminaban en una
+   pregunta y parecían un chat cualquiera.
 2. **Diseñar la solución**: checklist en píldoras que se van tildando a medida que la lista sube por la
    pantalla (todas miran la línea de tiempo de la lista, `view-timeline: --checks`, para que el escalonado
    se note; sin movimiento quedan todas tildadas).
