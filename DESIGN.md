@@ -9,7 +9,7 @@
   imagen sin nombrar el lugar. El reloj de "Hoy" muestra su hora como dato para coordinar husos ("para mí,
   UTC−3"), no como ubicación. Los números de "Hoy" salen de los CV (9+ años, 85% en Genesys Cloud).
 - **Para quién:** recruiters y clientes que buscan trabajo remoto (ES y EN).
-- **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus productos (Bristol,
+- **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus productos (Bristol
   y Anthony en línea; Ritmo y Hotel Latinoamericano en desarrollo), cómo trabaja y la trayectoria.
 - **No es un CV.** Decisión de Matías: el sitio cuenta qué hace y cómo trabaja; el detalle (empleos,
   estudios, certificaciones, idiomas) vive en los PDF. Por eso no hay sección de formación ni lista de
