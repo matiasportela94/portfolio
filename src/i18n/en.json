@@ -324,10 +324,10 @@
     "items": [
       {
         "scene": "sea",
-        "place": "Holy Trinity College and UNMdP",
-        "period": "2006 to 2016",
+        "place": "Universidad Nacional de Mar del Plata",
+        "period": "2013 to 2016",
         "title": "First, architecture",
-        "copy": "I did the International Baccalaureate at Holy Trinity College, with an exchange at The Westminster Schools: that's where my English comes from. Then I studied architecture at the Universidad Nacional de Mar del Plata, which left me with the habit of thinking about structure, hierarchy and flow before building anything.",
+        "copy": "Before code I studied architecture at the Universidad Nacional de Mar del Plata. It left me with the habit of thinking about space, hierarchy and flow before building anything.",
         "alt": "Illustration: the Mar del Plata coast with an open architecture sketchbook on a stone wall."
       },
       {
@@ -335,7 +335,7 @@
         "place": "UTN, Globant, Accenture",
         "period": "2017 to 2023",
         "title": "Then, code",
-        "copy": "I graduated as a University Programming Technician from UTN. At Globant I maintained high-traffic Java microservices, and at Accenture I built features for a corporate home banking platform: large teams, legacy systems and CI/CD.",
+        "copy": "I graduated as a University Programming Technician from UTN and grew inside large teams: backend, legacy systems, microservices and CI/CD.",
         "alt": "Illustration: a desk with code on screen in front of a city at dusk."
       },
       {

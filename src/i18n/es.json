@@ -324,10 +324,10 @@
     "items": [
       {
         "scene": "sea",
-        "place": "Holy Trinity College y UNMdP",
-        "period": "2006 a 2016",
+        "place": "Universidad Nacional de Mar del Plata",
+        "period": "2013 a 2016",
         "title": "Primero, arquitectura",
-        "copy": "Hice el Bachillerato Internacional en el Holy Trinity College, con un intercambio en The Westminster Schools: de ahí viene mi inglés. Después estudié arquitectura en la Universidad Nacional de Mar del Plata, y me quedó la costumbre de pensar la estructura, la jerarquía y el recorrido antes de construir.",
+        "copy": "Antes del código estudié arquitectura en la Universidad Nacional de Mar del Plata. De ahí me quedó la costumbre de pensar el espacio, la jerarquía y el recorrido antes de construir.",
         "alt": "Ilustración: la costa de Mar del Plata con un cuaderno de arquitectura abierto sobre un muro de piedra."
       },
       {
@@ -335,7 +335,7 @@
         "place": "UTN, Globant, Accenture",
         "period": "2017 a 2023",
         "title": "Después, el código",
-        "copy": "Me recibí de Técnico Universitario en Programación en la UTN. En Globant mantuve microservicios Java de alto tráfico y en Accenture desarrollé un home banking corporativo: equipos grandes, sistemas legacy y CI/CD.",
+        "copy": "Me recibí de Técnico Universitario en Programación en la UTN y crecí en equipos grandes: backend, sistemas legacy, microservicios y CI/CD.",
         "alt": "Ilustración: escritorio con código en pantalla frente a una ciudad al anochecer."
       },
       {
