@@ -362,16 +362,17 @@ const t = getCopy(lang);
   .trail__title { font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.02em; margin-top: 0.3rem; }
   .trail__copy { margin-top: 0.5rem; max-width: 42ch; }
   @media (min-width: 900px) {
-    .trail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; align-items: start; }
-    /* El sendero sube: cada paso un escalón más arriba. */
-    .trail__step { margin-top: calc((2 - var(--i)) * 5rem); }
+    .trail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; align-items: start; container-type: inline-size; }
+    /* El sendero sube: cada paso un escalón más arriba, con la misma pendiente que la línea punteada (5°):
+       escalón = distancia entre columnas × tan(5°). Con 5rem fijos las fotos subían el doble que la línea y
+       dejaban un hueco grande bajo el título. */
+    .trail__step { margin-top: calc((2 - var(--i)) * (100cqw + 2.25rem) / 3 * 0.0875); }
     .trail::before {
       content: '';
       position: absolute;
       left: 8%;
       right: 8%;
-      top: 4rem;
-      height: 10rem;
+      top: 2.5rem;
       border-top: 2px dashed var(--line);
       transform-origin: left;
       rotate: -5deg;
