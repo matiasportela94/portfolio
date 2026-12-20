@@ -160,7 +160,8 @@ const t = getCopy(lang);
 </Base>
 
 <script>
-  // Hora real en Río Negro (UTC−3; en la base tz es la zona America/Argentina/Salta) y saludo acorde.
+  // Mi hora (UTC−3; en la base tz es la zona America/Argentina/Salta) y saludo acorde: dato para coordinar
+  // horarios con equipos de otros husos, no una ubicación (pedido de Matías: poca referencia al lugar).
   const el = document.querySelector<HTMLElement>('[data-clock]');
   const greet = document.querySelector<HTMLElement>('[data-greeting]');
   if (el) {

@@ -3,8 +3,11 @@
 ## Brief
 
 - **Quién:** Matías Portela, ingeniero de software full stack y tech lead (Interaxa), freelance desde 2017. Datos tomados de sus CV (`public/cv/`).
-- **Dónde:** Río Negro, Patagonia argentina. El lugar es parte del mensaje: ahí vive y crece como persona y
-  como desarrollador.
+- **Dónde:** no es parte del mensaje (decisión de Matías, 2026-12-20). El texto no habla de dónde vive sino de que
+  trabaja en remoto, en dos idiomas, con equipos de cualquier país. Las ilustraciones (lago, montañas, mate)
+  quedan como identidad visual; en los textos no se nombran la Patagonia ni Río Negro, y los alt describen la
+  imagen sin nombrar el lugar. El reloj de "Hoy" muestra su hora como dato para coordinar husos ("para mí,
+  UTC−3"), no como ubicación. Los números de "Hoy" salen de los CV (9+ años, 85% en Genesys Cloud).
 - **Para quién:** recruiters y clientes que buscan trabajo remoto (ES y EN).
 - **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus dos productos (Bristol,
   en línea, y Anthony, por salir), cómo trabaja y la trayectoria.

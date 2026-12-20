@@ -2,7 +2,7 @@
   "lang": "es",
   "meta": {
     "title": "Matías Portela | Ingeniero de software full stack",
-    "description": "Portfolio de Matías Portela, ingeniero de software full stack en Río Negro, Patagonia argentina. Productos web en línea, liderazgo técnico y sistemas backend."
+    "description": "Portfolio de Matías Portela, ingeniero de software full stack y Project Lead. Trabajo en remoto con equipos de cualquier país: productos web en producción, liderazgo técnico, backend y DevOps."
   },
   "nav": {
     "skip": "Saltar al contenido",
@@ -15,13 +15,13 @@
     "process": "Cómo trabajo"
   },
   "hero": {
-    "title": "Construyo productos web desde la Patagonia.",
-    "lead": "Soy Matías Portela, ingeniero de software full stack en Río Negro. Diseño, desarrollo y lidero aplicaciones de punta a punta.",
+    "title": "Construyo productos web, de la idea a producción.",
+    "lead": "Soy Matías Portela, ingeniero de software full stack y Project Lead. Diseño, desarrollo y lidero aplicaciones de punta a punta, en remoto, para equipos de cualquier país.",
     "ctaWork": "Ver proyectos",
     "ctaCv": "Descargar CV",
     "pill": "Ver los 2 productos que tengo en línea",
     "feedLabel": "Actividad reciente",
-    "imageAlt": "Ilustración: un deck de madera frente a un lago patagónico con la cordillera nevada; sobre una bandeja, una laptop con código en la pantalla, un mate y un termo.",
+    "imageAlt": "Ilustración: un deck de madera frente a un lago con montañas nevadas; sobre una bandeja, una laptop con código en la pantalla, un mate y un termo.",
     "notifications": [
       {
         "time": "9:46",
@@ -47,25 +47,25 @@
       "afternoon": "Buenas tardes",
       "night": "Buenas noches"
     },
-    "clockSuffix": "en Río Negro",
-    "clockFallback": "Río Negro, Argentina (UTC−3)",
+    "clockSuffix": "para mí (UTC−3)",
+    "clockFallback": "UTC−3",
     "available": "Disponible para trabajo remoto",
     "stats": [
       {
-        "value": "2017",
-        "label": "construyendo software para clientes desde"
+        "value": "9+",
+        "label": "años construyendo software"
+      },
+      {
+        "value": "85%",
+        "label": "menos tiempo de atención con mis soluciones en Genesys Cloud"
       },
       {
         "value": "2",
-        "label": "productos propios, de la idea al deploy"
-      },
-      {
-        "value": "2023",
-        "label": "liderando proyectos en Interaxa desde"
+        "label": "productos propios en producción"
       },
       {
         "value": "ES + EN",
-        "label": "idiomas de trabajo"
+        "label": "idiomas de trabajo (inglés C1)"
       }
     ],
     "copy": "Lidero proyectos en Interaxa: hablo con clientes, defino el alcance y llevo cada entrega hasta producción. En paralelo hago crecer Anthony, mi producto de gestión de cocina para restaurantes."
@@ -220,11 +220,11 @@
     "soon": "Próximamente"
   },
   "path": {
-    "heading": "Del mar a la cordillera.",
+    "heading": "De la arquitectura al código.",
     "items": [
       {
         "scene": "sea",
-        "place": "Mar del Plata",
+        "place": "Universidad Nacional de Mar del Plata",
         "period": "2013 a 2016",
         "title": "Primero, arquitectura",
         "copy": "Antes del código estudié arquitectura en la Universidad Nacional de Mar del Plata. De ahí me quedó la costumbre de pensar el espacio, la jerarquía y el recorrido antes de construir.",
@@ -240,11 +240,11 @@
       },
       {
         "scene": "mountain",
-        "place": "Río Negro",
+        "place": "Interaxa y productos propios",
         "period": "Hoy",
-        "title": "Ahora, la Patagonia",
-        "copy": "Desde acá lidero proyectos en Interaxa y construyo productos propios, como Bristol y Anthony, en remoto y en dos idiomas.",
-        "alt": "Ilustración: cabaña junto a un lago patagónico con una laptop y un mate en el porche."
+        "title": "Ahora, liderar y construir",
+        "copy": "Lidero proyectos de punta a punta en Interaxa, de puente entre clientes y desarrolladores, y construyo productos propios como Bristol y Anthony. En remoto y en dos idiomas.",
+        "alt": "Ilustración: cabaña junto a un lago con una laptop y un mate en el porche."
       }
     ]
   },
@@ -255,8 +255,8 @@
     "emailLabel": "Escribime",
     "cv": "Descargar CV",
     "top": "Volver arriba",
-    "rights": "Matías Portela. Hecho en Río Negro, Patagonia argentina.",
-    "imageAlt": "Ilustración: el mismo lago al atardecer, con la cordillera encendida; la laptop sigue abierta con código, junto al mate y un farol.",
+    "rights": "Matías Portela. Diseñado y desarrollado por mí.",
+    "imageAlt": "Ilustración: el mismo lago al atardecer, con las montañas encendidas; la laptop sigue abierta con código, junto al mate y un farol.",
     "cvs": [
       {
         "label": "Project Lead",
@@ -279,9 +279,9 @@
   },
   "notFound": {
     "title": "Este sendero no existe.",
-    "copy": "La página que buscás no está acá. Volvé al inicio y seguí desde el lago.",
+    "copy": "La página que buscás no está acá. Volvé al inicio y seguí desde ahí.",
     "cta": "Volver al inicio",
-    "imageAlt": "Ilustración: el mismo lago al atardecer, con la cordillera encendida; la laptop sigue abierta con código, junto al mate y un farol."
+    "imageAlt": "Ilustración: el mismo lago al atardecer, con las montañas encendidas; la laptop sigue abierta con código, junto al mate y un farol."
   },
   "process": {
     "heading": "Cómo trabajo, de la primera charla al deploy.",

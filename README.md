@@ -1,7 +1,7 @@
 # Matías Portela | Portfolio v2
 
-Mi portfolio, ambientado en la Patagonia argentina, donde vivo y trabajo. Arranca con una ilustración
-pintada: un deck frente al lago, con la cordillera de fondo y mi laptop con código abierta junto al mate.
+Mi portfolio: trabajo en remoto, en español y en inglés, con equipos de cualquier país. Arranca con una
+ilustración pintada: un deck frente al lago, con montañas de fondo y mi laptop con código abierta junto al mate.
 Abajo: lo que estoy haciendo hoy, los productos que tengo en línea, cómo llegué hasta acá y cómo
 contactarme. Cierra con el mismo lugar al atardecer.
 

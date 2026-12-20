@@ -2,7 +2,7 @@
   "lang": "en",
   "meta": {
     "title": "Matías Portela | Full stack software engineer",
-    "description": "Portfolio of Matías Portela, a full stack software engineer based in Río Negro, Argentine Patagonia. Live web products, technical leadership and backend systems."
+    "description": "Portfolio of Matías Portela, full stack software engineer and Project Lead. I work remotely with teams in any country: live web products, technical leadership, backend and DevOps."
   },
   "nav": {
     "skip": "Skip to content",
@@ -15,13 +15,13 @@
     "process": "How I work"
   },
   "hero": {
-    "title": "I build web products from Patagonia.",
-    "lead": "I'm Matías Portela, a full stack software engineer in Río Negro, Argentina. I design, build and lead applications end to end.",
+    "title": "I build web products, from idea to production.",
+    "lead": "I'm Matías Portela, a full stack software engineer and Project Lead. I design, build and lead applications end to end, remotely, for teams in any country.",
     "ctaWork": "See the work",
     "ctaCv": "Download CV",
     "pill": "See the 2 products I have live",
     "feedLabel": "Recent activity",
-    "imageAlt": "Illustration: a wooden deck facing a Patagonian lake and the snowy Andes; on a tray, a laptop with code on the screen, a mate and a thermos.",
+    "imageAlt": "Illustration: a wooden deck facing a lake and snowy mountains; on a tray, a laptop with code on the screen, a mate and a thermos.",
     "notifications": [
       {
         "time": "9:46 AM",
@@ -47,25 +47,25 @@
       "afternoon": "Good afternoon",
       "night": "Good evening"
     },
-    "clockSuffix": "in Río Negro",
-    "clockFallback": "Río Negro, Argentina (UTC−3)",
+    "clockSuffix": "my time (UTC−3)",
+    "clockFallback": "UTC−3",
     "available": "Available for remote work",
     "stats": [
       {
-        "value": "2017",
-        "label": "building software for clients since"
+        "value": "9+",
+        "label": "years building software"
+      },
+      {
+        "value": "85%",
+        "label": "less handling time with my Genesys Cloud solutions"
       },
       {
         "value": "2",
-        "label": "products of my own, from idea to deploy"
-      },
-      {
-        "value": "2023",
-        "label": "leading projects at Interaxa since"
+        "label": "products of my own in production"
       },
       {
         "value": "ES + EN",
-        "label": "working languages"
+        "label": "working languages (English C1)"
       }
     ],
     "copy": "I lead projects at Interaxa: I talk to clients, define scope and take each release all the way to production. On the side I'm growing Anthony, my kitchen management product for restaurants."
@@ -220,11 +220,11 @@
     "soon": "Coming soon"
   },
   "path": {
-    "heading": "From the sea to the Andes.",
+    "heading": "From architecture to code.",
     "items": [
       {
         "scene": "sea",
-        "place": "Mar del Plata",
+        "place": "Universidad Nacional de Mar del Plata",
         "period": "2013 to 2016",
         "title": "First, architecture",
         "copy": "Before code I studied architecture at the Universidad Nacional de Mar del Plata. It left me with the habit of thinking about space, hierarchy and flow before building anything.",
@@ -240,11 +240,11 @@
       },
       {
         "scene": "mountain",
-        "place": "Río Negro",
+        "place": "Interaxa and my own products",
         "period": "Now",
-        "title": "Now, Patagonia",
-        "copy": "From here I lead projects at Interaxa and build my own products, like Bristol and Anthony, remotely and in two languages.",
-        "alt": "Illustration: a cabin by a Patagonian lake with a laptop and a mate on the porch."
+        "title": "Today, leading and building",
+        "copy": "I lead projects end to end at Interaxa, as the bridge between clients and developers, and build my own products like Bristol and Anthony. Remotely and in two languages.",
+        "alt": "Illustration: a cabin by a lake with a laptop and a mate on the porch."
       }
     ]
   },
@@ -255,8 +255,8 @@
     "emailLabel": "Write to me",
     "cv": "Download CV",
     "top": "Back to top",
-    "rights": "Matías Portela. Made in Río Negro, Argentine Patagonia.",
-    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern.",
+    "rights": "Matías Portela. Designed and built by me.",
+    "imageAlt": "Illustration: the same lake at dusk, with the mountains glowing; the laptop is still open with code, next to the mate and a lantern.",
     "cvs": [
       {
         "label": "Project Lead",
@@ -279,9 +279,9 @@
   },
   "notFound": {
     "title": "This trail doesn't exist.",
-    "copy": "The page you're looking for isn't here. Head back home and start again from the lake.",
+    "copy": "The page you're looking for isn't here. Head back home and start again from there.",
     "cta": "Back to home",
-    "imageAlt": "Illustration: the same lake at dusk, with the Andes glowing; the laptop is still open with code, next to the mate and a lantern."
+    "imageAlt": "Illustration: the same lake at dusk, with the mountains glowing; the laptop is still open with code, next to the mate and a lantern."
   },
   "process": {
     "heading": "How I work, from the first call to the deploy.",
