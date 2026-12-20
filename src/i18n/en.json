@@ -14,7 +14,7 @@
     "process": "How I work"
   },
   "hero": {
-    "title": "I build web products, from idea to production.",
+    "title": "I build web products, from concept to production.",
     "lead": "I'm Matías Portela, a full stack software engineer and Project Lead. I design, build and lead applications end to end, remotely, for teams in any country.",
     "ctaWork": "See the work",
     "ctaCv": "Download CV",
@@ -44,16 +44,16 @@
     "available": "Available for remote work",
     "stats": [
       {
-        "value": "85%",
-        "label": "less handling time with my Genesys Cloud solutions"
+        "value": "−85%",
+        "label": "in agent response times"
       },
       {
-        "value": "50%+",
-        "label": "faster delivery, thanks to a modular monolith architecture"
+        "value": "−50%",
+        "label": "in development time"
       },
       {
-        "value": "80 ms",
-        "label": "authorization response with caching (down from ~700 ms)"
+        "value": "−90%",
+        "label": "in processing time"
       }
     ],
     "copy": "Great technology happens when business needs and engineering move in the same direction. I make that happen. I turn complex challenges into scalable, production-ready solutions through hands-on engineering, technical leadership, and close collaboration with clients and teams. My work spans full-stack development, cloud infrastructure, automation, and CI/CD, connecting technical vision with execution. I thrive at the intersection of technology, people, and problem-solving, turning ideas into meaningful outcomes."

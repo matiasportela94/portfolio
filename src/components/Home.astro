@@ -41,9 +41,8 @@ const t = getCopy(lang);
         <div class="window__head">
           <span class="chip live">{t.now.available}</span>
         </div>
-        <h2 class="title" id="now-title">{t.now.heading}</h2>
-
         <div class="window__main">
+          <h2 class="title" id="now-title">{t.now.heading}</h2>
           <p class="window__copy">{t.now.copy}</p>
           <ul class="stats">
             {t.now.stats.map((s) => (
@@ -215,8 +214,12 @@ const t = getCopy(lang);
     .window__rail svg:first-child { stroke: var(--ink); }
   }
   @media (min-width: 960px) {
-    .window__main { display: grid; grid-template-columns: minmax(0, 60ch) minmax(15rem, 1fr); gap: clamp(2rem, 4vw, 3.5rem); }
-    .stats { margin-top: 1rem; grid-auto-rows: 1fr; }
+    /* Los resultados arrancan a la altura del título (pedido de Matías): columna angosta a la derecha que
+       ocupa las filas del título y del texto. */
+    .window__main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 22vw, 17rem); grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3vw, 3rem); }
+    .window__main > .title { grid-column: 1; }
+    .window__copy { grid-column: 1; }
+    .stats { grid-column: 2; grid-row: 1 / 3; margin-top: 0; grid-auto-rows: 1fr; }
     .stats li { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.5rem; padding: 1.1rem 1.25rem; }
   }
 

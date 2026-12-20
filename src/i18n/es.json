@@ -44,16 +44,16 @@
     "available": "Disponible para trabajo remoto",
     "stats": [
       {
-        "value": "85%",
-        "label": "menos tiempo de atención con mis soluciones en Genesys Cloud"
+        "value": "−85%",
+        "label": "en tiempos de respuesta de agente"
       },
       {
-        "value": "+50%",
-        "label": "más rápido el desarrollo, con una arquitectura de monolito modular"
+        "value": "−50%",
+        "label": "en tiempos de desarrollo"
       },
       {
-        "value": "80 ms",
-        "label": "de respuesta en autorización con caché (antes, ~700 ms)"
+        "value": "−90%",
+        "label": "en tiempos de procesamiento"
       }
     ],
     "copy": "La buena tecnología aparece cuando las necesidades del negocio y la ingeniería van en la misma dirección. De eso me ocupo. Convierto desafíos complejos en soluciones escalables y listas para producción, con ingeniería práctica, liderazgo técnico y trabajo cercano con clientes y equipos. Mi trabajo abarca desarrollo full stack, infraestructura cloud, automatización y CI/CD, y une la visión técnica con la ejecución. Me muevo mejor donde se cruzan la tecnología, las personas y los problemas por resolver."

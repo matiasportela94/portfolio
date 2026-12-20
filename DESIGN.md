@@ -8,10 +8,14 @@
   quedan como identidad visual; en los textos no se nombran la Patagonia ni Río Negro, y los alt describen la
   imagen sin nombrar el lugar. La sección Sobre mí no tiene reloj ni saludo (Matías los sacó el 2026-12-20: no
   decían nada de él). Su texto es el "about" de LinkedIn (en inglés tal cual, en español traducido) sin la
-  frase de los números, que van a los recuadros. Los tres salen de los CV: 85% menos tiempo de atención
-  (Genesys Cloud, Interaxa), +50% en el tiempo de desarrollo (monolito modular) y autorización de ~700 a
-  ~80 ms (caché). "9+ años" se sacó: es experiencia, no un resultado. En desktop van en una columna a la
-  derecha del texto (el párrafo queda en 60ch para leerse bien; estirarlo daba líneas de ~130 caracteres).
+  frase de los números, que van a los recuadros. Los tres salen de los CV, redactados como Matías pidió
+  ("−85% en tiempos de respuesta de agente", "−50% en tiempos de desarrollo", "−90% en tiempos de
+  procesamiento"). Origen: soluciones en Genesys Cloud (Interaxa); arquitectura de monolito modular; caché en
+  autorización, de ~700 a ~80 ms (el "about" de LinkedIn lo redondea a más de 90%). "9+ años" se sacó: es
+  experiencia, no un resultado. En desktop van en una columna a la derecha que arranca a la altura del
+  título (el párrafo queda en 60ch para leerse bien; estirarlo daba líneas de ~130 caracteres). Ojo: en
+  Chromium headless a 1440px el título pasa a 3 líneas (4 en inglés) por la columna; en el navegador de
+  Matías entra en 2 y así lo aprobó. Pendiente: entender esa diferencia (¿zoom o escala de pantalla?).
 - **Para quién:** recruiters y clientes que buscan trabajo remoto (ES y EN).
 - **Qué tiene que lograr el sitio:** que lo contraten o le escriban. Que se vean sus productos (Bristol
   y Anthony en línea; Ritmo y Hotel Latinoamericano en desarrollo), cómo trabaja y la trayectoria.
