@@ -16,7 +16,6 @@ const links = [
 ];
 ---
 <header class:list={['frame', { 'frame--overlay': overlay }]}>
-  <a class="frame__brand" href={home} aria-label={`Matías Portela, ${t.nav.home}`}>Matías Portela</a>
   <!-- En el teléfono los links viven en un popover nativo (sin JS); desde 760px se muestran en línea. -->
   <button class="frame__toggle glass" popovertarget="site-menu" aria-label={t.nav.label}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
@@ -54,7 +53,7 @@ const links = [
     z-index: 50;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end; /* sin nombre a propósito: ya está en la bajada del hero (pedido de Matías) */
     gap: 1rem;
     max-width: calc(var(--max) + 2 * var(--pad));
     margin-inline: auto;
@@ -62,18 +61,6 @@ const links = [
     color: var(--ink);
   }
   .frame--overlay { color: #fff; }
-  .frame__brand {
-    font-family: var(--brand);
-    font-size: clamp(1.9rem, 3vw, 2.5rem); /* la pixel font es chica para su tamaño nominal */
-    letter-spacing: 0.02em;
-    font-synthesis: none;
-    text-decoration: none;
-    white-space: nowrap;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .frame--overlay .frame__brand { text-shadow: 0 1px 12px rgb(10 40 80 / 0.35); }
 
   /* Botones de vidrio: sobre la ilustración, azul translúcido; sobre fondo claro, tinta suave. */
   .glass {

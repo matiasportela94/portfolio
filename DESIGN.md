@@ -51,13 +51,15 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 
 ### Sistema
 
-- **Tipografía:** Jersey 25 (Google Fonts, pixel) solo para la marca: el nombre en la barra y el "404".
-  Eligió Matías el 2026-12-20 en lugar de Gambetta (serif): rima con el borde pixelado. Va ~25% más grande
-  que una fuente normal para leerse igual. Space Grotesk (Google Fonts, variable) en los títulos h1/h2/h3,
-  elegida el 2026-12-20 tras comparar con Inter (casi igual a Switzer, no sumaba) e IBM Plex Sans (fría para
-  las ilustraciones): su origen mono rima con la marca pixel. Es más ancha, así que `--t-h2` y el título del
-  hero bajaron ~12% para mantener las mismas líneas que con Switzer. Switzer queda para el texto corrido;
-  títulos sobre ilustración en 500, no 600.
+- **Tipografía (decidida con Matías el 2026-12-20, en tres pasos):** tres fuentes, una por rol.
+  - **Jersey 25** (Google Fonts, pixel) en los títulos h1/h2, el nombre grande de "Siguiente proyecto" y el
+    "404". Rima con el borde pixelado. Primero fue solo la marca (reemplazó a Gambetta) y después pasó a todos
+    los títulos. Solo tiene peso 400 (`font-synthesis: none`, sin negrita falsa) y es chica para su tamaño
+    nominal: los títulos van ~30% más grandes que con una fuente normal. Interletrado 0.01em, nunca negativo.
+  - **Space Grotesk** (Google Fonts, variable) en los subtítulos h3 (nombres de proyecto, pasos de
+    Trayectoria). Se eligió frente a Inter (casi igual a Switzer, no sumaba) e IBM Plex Sans (fría para las
+    ilustraciones): su origen mono rima con la pixel.
+  - **Switzer** para el texto corrido.
 - **Botones:** rectángulo de 10px (como la referencia). Claro `#f6f7f6` para la acción principal, vidrio
   oscuro para la secundaria. En la barra, vidrio azul `rgb(52 120 215 / .58)` sobre la ilustración.
 - **Notificaciones:** `.notice` en `global.css`, vidrio claro con blur y el ícono de la montaña.
@@ -73,7 +75,9 @@ Trayectoria, Contacto.
 
 Barra: pocos botones a propósito (pedido de Matías, 2026-12-20): **Sobre mí** (lleva a Hoy), **Cómo trabajo**,
 el cambio de idioma y **Escribime**, que va al cierre de la home (`/#contact`) en vez de abrir el mail.
-Proyectos ya está en el hero ("Ver proyectos" y la píldora) y Trayectoria se llega bajando.
+Proyectos ya está en el hero ("Ver proyectos" y la píldora) y Trayectoria se llega bajando. **Sin nombre en la
+barra**: quien llega ya sabe de quién es el sitio, y el nombre está en la bajada del hero ("Soy Matías
+Portela…"). Desde las páginas de caso se vuelve con "Todos los proyectos" y los botones de la barra.
 
 ### Del hero a "Hoy": hero fijo y secciones que suben
 

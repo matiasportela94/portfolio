@@ -23,7 +23,8 @@ v1 completa, como estaba antes del reemplazo.
 ```
 src/i18n/es.json, en.json   TODO el texto visible. en.json espeja es.json (index.ts lo fuerza por tipo)
 src/i18n/index.ts           getCopy(lang) y las rutas: es en "/", en en "/en/"
-src/components/Header.astro barra absoluta; prop overlay = blanca con botones de vidrio sobre ilustración
+src/components/Header.astro barra absoluta, sin nombre (alineada a la derecha); prop overlay = blanca con
+                            botones de vidrio sobre ilustración
 src/components/Hero.astro   hero fijo (sticky): ilustración + video encima + texto + notificaciones (en el
                             plano de la laptop) + píldora; el contenido y la barra se difuminan al bajar
 src/components/Home.astro   home completa (Hoy, Proyectos, Cómo trabajo, Trayectoria) + reloj; todas las
@@ -38,7 +39,7 @@ src/pages/                  wrappers finos por idioma + 404 bilingüe
 src/assets/projects/        capturas originales (PNG); Astro las pasa a webp en el build
 src/assets/hero/            ilustraciones generadas con Figma AI (prompts en DESIGN.md)
 public/cv/                  solo los dos CV enlazados (Lead y Software Engineer, en inglés): todo public/ se publica
-public/fonts/               self-hosted: Switzer (texto), Space Grotesk (títulos, variable) y Jersey 25 (marca)
+public/fonts/               self-hosted: Jersey 25 (títulos h1/h2), Space Grotesk (subtítulos h3) y Switzer (texto)
 public/video/hero.mp4       video del hero, versión web (~1,4 MB)
 assets-src/                 fuera de git: original del video de Veo y export de LinkedIn (solo datos)
 ```

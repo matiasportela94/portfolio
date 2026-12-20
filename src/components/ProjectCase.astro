@@ -89,7 +89,7 @@ const next = items[(i + 1) % items.length];
   .case__head { display: grid; justify-items: start; gap: 1.1rem; padding-top: clamp(6.5rem, 16svh, 10rem); }
   .case__back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: var(--t-small); font-weight: 500; text-decoration: none; color: var(--muted); }
   .case__back:hover { color: var(--accent); }
-  .case__title { font-size: var(--t-display); font-weight: 600; line-height: 0.88; letter-spacing: -0.055em; margin-left: -0.04em; }
+  .case__title { font-size: var(--t-display); line-height: 0.85; }
   .case__summary { font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.45; max-width: 52ch; text-wrap: pretty; }
   .case__meta { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; font-size: var(--t-small); }
   .case__meta dt { color: var(--muted); }
@@ -104,7 +104,7 @@ const next = items[(i + 1) % items.length];
   .browser img { width: 100%; }
 
   .case__section { margin-top: clamp(4rem, 10vw, 7rem); }
-  .case__sub { font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+  .case__sub { font-size: var(--t-h2); line-height: 0.9; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
   .case__screens { display: grid; gap: 2rem; }
   figcaption { margin-top: 0.7rem; font-size: var(--t-small); color: var(--muted); }
   .case__phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
@@ -125,6 +125,6 @@ const next = items[(i + 1) % items.length];
     text-decoration: none;
   }
   .case__next span { font-size: var(--t-small); color: var(--muted); }
-  .case__next strong { font-size: var(--t-display); font-weight: 600; letter-spacing: -0.055em; line-height: 0.9; transition: color 0.3s var(--ease), translate 0.5s var(--ease); }
+  .case__next strong { font-family: var(--brand); font-size: var(--t-display); font-weight: 400; font-synthesis: none; line-height: 0.85; transition: color 0.3s var(--ease), translate 0.5s var(--ease); }
   .case__next a:hover strong { color: var(--accent); translate: 0.15em 0; }
 </style>

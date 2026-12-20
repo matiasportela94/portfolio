@@ -1,7 +1,7 @@
 /* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: el texto corrido.
-   Space Grotesk (Google Fonts, OFL; variable 300-700, subset latin): títulos h1/h2/h3.
-   Jersey 25 (Google Fonts, OFL; solo el subset latin): pixel font para la marca, el nombre en la barra y el
-   "404". Rima con el borde pixelado. */
+   Jersey 25 (Google Fonts, OFL; subset latin): títulos h1/h2, pixel como el borde. Es chica para su tamaño
+   nominal: los tamaños de título ya la compensan (~30% más que una fuente normal).
+   Space Grotesk (Google Fonts, OFL; variable 300-700, subset latin): subtítulos h3. */
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
@@ -21,8 +21,8 @@
   --display: 'Space Grotesk', 'Switzer', system-ui, sans-serif;
   --brand: 'Jersey 25', ui-monospace, monospace;
 
-  --t-display: clamp(3.1rem, 13.5vw, 10.5rem);
-  --t-h2: clamp(2.1rem, 6.3vw, 4.5rem); /* Space Grotesk es más ancha: ~12% menos que con Switzer, mismas líneas */
+  --t-display: clamp(3.4rem, 15vw, 12rem);
+  --t-h2: clamp(2.7rem, 8.2vw, 5.8rem); /* en Jersey 25 */
   --t-h3: clamp(1.3rem, 2.2vw, 1.75rem);
   --t-body: 1.0625rem;
   --t-small: 0.875rem;
@@ -51,7 +51,8 @@ body {
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
-h1, h2, h3 { font-family: var(--display); }
+h1, h2 { font-family: var(--brand); font-weight: 400; letter-spacing: 0.01em; font-synthesis: none; }
+h3 { font-family: var(--display); }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 ::selection { background: var(--accent); color: #fff; }
@@ -73,9 +74,7 @@ a { color: inherit; }
 
 h2.title {
   font-size: var(--t-h2);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 0.9;
   text-wrap: balance;
 }
 .lead { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--muted); max-width: 38ch; text-wrap: pretty; }
