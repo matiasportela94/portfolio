@@ -79,8 +79,12 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 - **Teléfono:** la imagen se corre (`object-position` 72%) para dejar la laptop a la vista; queda una sola
   notificación, sobre el deck, arriba de la píldora.
 
-Secciones de la home: Sobre mí (`#now`: ventana de app con el texto "about" de LinkedIn y tres resultados), Cómo trabajo, Proyectos,
-Trayectoria, Contacto.
+Secciones de la home: Sobre mí (`#now`: ventana de app con el texto "about" de LinkedIn y tres resultados), Trayectoria, Cómo trabajo,
+Proyectos, Contacto. Trayectoria se subió debajo de Sobre mí el 2026-12-20 (quién soy → cómo llegué → cómo
+trabajo → qué construí); al final quedaba como apéndice. Cuenta la formación con los datos de los CV:
+Bachillerato Internacional (Holy Trinity College, intercambio en The Westminster Schools), arquitectura
+(UNMdP), Técnico en Programación (UTN), Globant, Accenture, Interaxa. No se nombra al cliente de Accenture
+(pedido de Matías): "un home banking corporativo".
 
 Barra: pocos botones a propósito (pedido de Matías, 2026-12-20): **Sobre mí** (lleva a `#now`), **Cómo trabajo**,
 el cambio de idioma y **Escribime**, que va al cierre de la home (`/#contact`) en vez de abrir el mail.

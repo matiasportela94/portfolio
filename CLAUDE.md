@@ -27,7 +27,7 @@ src/components/Header.astro barra absoluta, sin nombre (alineada a la derecha); 
                             botones de vidrio sobre ilustración
 src/components/Hero.astro   hero fijo (sticky): ilustración + video encima + texto + notificaciones (en el
                             plano de la laptop) + píldora; el contenido y la barra se difuminan al bajar
-src/components/Home.astro   home completa (Sobre mí, Proyectos, Cómo trabajo, Trayectoria); todas las
+src/components/Home.astro   home completa (Sobre mí, Trayectoria, Cómo trabajo, Proyectos); todas las
                             secciones van en .rise, que sube sobre el hero con un PixelEdge arriba; tokens
                             --cell/--band/--overlap/--lag. Fija la barra en la home
 src/components/PixelEdge.astro borde de cuadrados con 8 patrones (flip = denso arriba); quien lo usa pone la
@@ -79,7 +79,7 @@ Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
   afuera dejaría ver el hero fijo a través. La barra fija (z 1) queda entre el hero (z 0) y `.rise`. El cierre
   (`Contact`, footer fuera de `.rise`) también lleva z-index 2: sin eso la barra fija se veía encima del atardecer.
 - **Ningún link puede apuntar a un elemento del hero.** Como es sticky, su posición "actual" al final de la
-  página es el final de `main` (Trayectoria): "Volver arriba" con `#top` como id del hero llevaba ahí. Ahora
+  página es el final de `main` (entonces Trayectoria, hoy Proyectos): "Volver arriba" con `#top` como id del hero llevaba ahí. Ahora
   no hay `id="top"`: un link a `#top` sin destino va al principio del documento (comportamiento del HTML).
 
 - **El título grande del caso se ajusta a su palabra más larga.** Jersey 25 a `--t-display` (192px) hacía

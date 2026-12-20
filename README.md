@@ -2,7 +2,7 @@
 
 Mi portfolio: trabajo en remoto, en español y en inglés, con equipos de cualquier país. Arranca con una
 ilustración pintada: un deck frente al lago, con montañas de fondo y mi laptop con código abierta junto al mate.
-Abajo: sobre mí y resultados, los productos que construí (dos en línea y dos en desarrollo), cómo llegué hasta acá y cómo
+Abajo: sobre mí y resultados, cómo llegué hasta acá, los productos que construí (dos en línea y dos en desarrollo) y cómo
 contactarme. Cierra con el mismo lugar al atardecer.
 
 Español en `/` e inglés en `/en/`.

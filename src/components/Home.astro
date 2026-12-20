@@ -60,6 +60,20 @@ const t = getCopy(lang);
     </div>
   </section>
 
+  <section class="path wrap" id="path" aria-labelledby="path-title">
+    <h2 class="title" id="path-title" data-reveal>{t.path.heading}</h2>
+    <ol class="trail">
+      {t.path.items.map((step, i) => (
+        <li class="trail__step" style={`--i:${i}`} data-reveal>
+          <Image class="trail__scene" src={pathImages[step.scene as keyof typeof pathImages]} alt={step.alt} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 92vw" />
+          <p class="trail__meta"><span>{step.period}</span><span>{step.place}</span></p>
+          <h3 class="trail__title">{step.title}</h3>
+          <p class="trail__copy">{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <section class="process wrap" id="process" aria-labelledby="process-title">
     <h2 class="title" id="process-title" data-reveal>{t.process.heading}</h2>
     <ol class="flow">
@@ -144,19 +158,6 @@ const t = getCopy(lang);
     ))}
   </section>
 
-  <section class="path wrap" id="path" aria-labelledby="path-title">
-    <h2 class="title" id="path-title" data-reveal>{t.path.heading}</h2>
-    <ol class="trail">
-      {t.path.items.map((step, i) => (
-        <li class="trail__step" style={`--i:${i}`} data-reveal>
-          <Image class="trail__scene" src={pathImages[step.scene as keyof typeof pathImages]} alt={step.alt} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 92vw" />
-          <p class="trail__meta"><span>{step.period}</span><span>{step.place}</span></p>
-          <h3 class="trail__title">{step.title}</h3>
-          <p class="trail__copy">{step.copy}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
   </div>
 
   <Contact lang={lang} slot="footer" />
@@ -352,7 +353,8 @@ const t = getCopy(lang);
   }
 
   /* Trayectoria: un sendero que sube del mar a la montaña. */
-  .path { padding-block: clamp(3rem, 8vw, 6rem) clamp(5rem, 12vw, 10rem); }
+  /* Va justo después de Sobre mí (quién soy → cómo llegué): mismo ritmo de espacios que las demás secciones. */
+  .path { padding-bottom: clamp(5rem, 12vw, 9rem); }
   .trail { display: grid; gap: 3rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); position: relative; }
   .trail__scene { width: 100%; border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.1rem; }
   .trail__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--t-small); color: var(--muted); }
