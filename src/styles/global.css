@@ -1,9 +1,10 @@
 /* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: todo el texto.
-   Gambetta: solo el nombre en la barra (la "marca"). */
+   Jersey 25 (Google Fonts, OFL; solo el subset latin): pixel font para la marca, el nombre en la barra y el
+   "404". Rima con el borde pixelado. */
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Gambetta'; src: url('/fonts/gambetta-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jersey 25'; src: url('/fonts/jersey25-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 :root {
   /* Paleta (ver DESIGN.md): nieve, bosque, notro. */
@@ -15,7 +16,7 @@
   --accent: #c23a22;
 
   --font: 'Switzer', system-ui, sans-serif;
-  --serif: 'Gambetta', Georgia, serif;
+  --brand: 'Jersey 25', ui-monospace, monospace;
 
   --t-display: clamp(3.1rem, 13.5vw, 10.5rem);
   --t-h2: clamp(2.3rem, 7vw, 5.25rem);

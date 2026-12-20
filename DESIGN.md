@@ -48,8 +48,9 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 
 ### Sistema
 
-- **Tipografía:** Gambetta (Fontshare, serif) solo para el nombre en la barra, como el logo de la
-  referencia. Switzer para todo lo demás; títulos sobre ilustración en 500, no 600.
+- **Tipografía:** Jersey 25 (Google Fonts, pixel) solo para la marca: el nombre en la barra y el "404".
+  Eligió Matías el 2026-12-20 en lugar de Gambetta (serif): rima con el borde pixelado. Va ~25% más grande
+  que una fuente normal para leerse igual. Switzer para todo lo demás; títulos sobre ilustración en 500, no 600.
 - **Botones:** rectángulo de 10px (como la referencia). Claro `#f6f7f6` para la acción principal, vidrio
   oscuro para la secundaria. En la barra, vidrio azul `rgb(52 120 215 / .58)` sobre la ilustración.
 - **Notificaciones:** `.notice` en `global.css`, vidrio claro con blur y el ícono de la montaña.
