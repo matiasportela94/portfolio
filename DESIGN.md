@@ -66,8 +66,10 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
     los títulos. Solo tiene peso 400 (`font-synthesis: none`, sin negrita falsa) y es chica para su tamaño
     nominal: los títulos van ~30% más grandes que con una fuente normal. Interletrado 0.01em, nunca negativo.
   - **Space Grotesk** (Google Fonts, variable) en los subtítulos h3 (nombres de proyecto, pasos de
-    Trayectoria). Se eligió frente a Inter (casi igual a Switzer, no sumaba) e IBM Plex Sans (fría para las
-    ilustraciones): su origen mono rima con la pixel.
+    Trayectoria, pasos de Cómo trabajo). Se eligió frente a Inter (casi igual a Switzer, no sumaba) e IBM Plex
+    Sans (fría para las ilustraciones): su origen mono rima con la pixel. También va en las etiquetas chicas en
+    mayúsculas de Cómo trabajo, que antes usaban la monoespaciada del sistema (Consolas/SF Mono: una cuarta
+    fuente distinta en cada sistema operativo). No se usa ninguna fuente del sistema.
   - **Switzer** para el texto corrido.
 - **Botones:** rectángulo de 10px (como la referencia). Claro `#f6f7f6` para la acción principal, vidrio
   oscuro para la secundaria. En la barra, vidrio azul `rgb(52 120 215 / .58)` sobre la ilustración.
