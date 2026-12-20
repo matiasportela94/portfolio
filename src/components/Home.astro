@@ -63,8 +63,8 @@ const t = getCopy(lang);
   <section class="path wrap" id="path" aria-labelledby="path-title">
     <h2 class="title" id="path-title" data-reveal>{t.path.heading}</h2>
     <ol class="trail">
-      {t.path.items.map((step, i) => (
-        <li class="trail__step" style={`--i:${i}`} data-reveal>
+      {t.path.items.map((step) => (
+        <li class="trail__step" data-reveal>
           <Image class="trail__scene" src={pathImages[step.scene as keyof typeof pathImages]} alt={step.alt} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 92vw" />
           <p class="trail__meta"><span>{step.period}</span><span>{step.place}</span></p>
           <h3 class="trail__title">{step.title}</h3>
@@ -355,29 +355,15 @@ const t = getCopy(lang);
   /* Trayectoria: un sendero que sube del mar a la montaña. */
   /* Va justo después de Sobre mí (quién soy → cómo llegué): mismo ritmo de espacios que las demás secciones. */
   .path { padding-bottom: clamp(5rem, 12vw, 9rem); }
-  .trail { display: grid; gap: 3rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); position: relative; }
+  .trail { display: grid; gap: 3rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
   .trail__scene { width: 100%; border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.1rem; }
   .trail__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--t-small); color: var(--muted); }
   .trail__meta span:first-child { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
   .trail__title { font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.02em; margin-top: 0.3rem; }
   .trail__copy { margin-top: 0.5rem; max-width: 42ch; }
   @media (min-width: 900px) {
-    .trail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; align-items: start; container-type: inline-size; }
-    /* El sendero sube: cada paso un escalón más arriba, con la misma pendiente que la línea punteada (5°):
-       escalón = distancia entre columnas × tan(5°). Con 5rem fijos las fotos subían el doble que la línea y
-       dejaban un hueco grande bajo el título. */
-    .trail__step { margin-top: calc((2 - var(--i)) * (100cqw + 2.25rem) / 3 * 0.0875); }
-    .trail::before {
-      content: '';
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 2.5rem;
-      border-top: 2px dashed var(--line);
-      transform-origin: left;
-      rotate: -5deg;
-      z-index: -1;
-    }
+    /* Las tres al mismo nivel (Matías, 2026-12-20): se probó un sendero en escalones con línea punteada y no convenció. */
+    .trail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; align-items: start; }
   }
 
 </style>
