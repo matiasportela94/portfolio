@@ -83,7 +83,7 @@ Secciones de la home: Sobre mí (`#now`: ventana de app con el texto "about" de 
 Proyectos, Contacto. Trayectoria se subió debajo de Sobre mí el 2026-12-20 (quién soy → cómo llegué → cómo
 trabajo → qué construí); al final quedaba como apéndice. Se probó sumar a los dos primeros pasos el
 Bachillerato Internacional, el intercambio y el detalle de Globant/Accenture: Matías prefirió los textos
-originales (más cortos). El tercero ("2023 a hoy") sí quedó con el rol en Interaxa y la formación en IA.
+originales (más cortos). El tercero ("2023 a hoy") sí quedó con el rol en Interaxa y "sigo capacitándome en nuevas tecnologías".
 
 Barra: pocos botones a propósito (pedido de Matías, 2026-12-20): **Sobre mí** (lleva a `#now`), **Cómo trabajo**,
 el cambio de idioma y **Escribime**, que va al cierre de la home (`/#contact`) en vez de abrir el mail.
