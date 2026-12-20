@@ -42,18 +42,22 @@
   "now": {
     "heading": "Negocio e ingeniería, en la misma dirección.",
     "available": "Disponible para trabajo remoto",
+    "statsHeading": "Resultados en proyectos reales",
     "stats": [
       {
         "value": "−85%",
-        "label": "en tiempos de respuesta de agente"
+        "label": "Tiempo de atención de los agentes",
+        "detail": "Integraciones en Genesys Cloud: turnos, videollamadas y backoffice."
       },
       {
         "value": "−50%",
-        "label": "en tiempos de desarrollo"
+        "label": "Tiempo de desarrollo",
+        "detail": "Plataforma de segmentación para campañas, con monolito modular."
       },
       {
         "value": "−90%",
-        "label": "en tiempos de procesamiento"
+        "label": "Respuesta del sistema de permisos",
+        "detail": "Caché en la autorización: de ~700 a ~80 ms."
       }
     ],
     "copy": "La buena tecnología aparece cuando las necesidades del negocio y la ingeniería van en la misma dirección. De eso me ocupo. Convierto desafíos complejos en soluciones escalables y listas para producción, con ingeniería práctica, liderazgo técnico y trabajo cercano con clientes y equipos. Mi trabajo abarca desarrollo full stack, infraestructura cloud, automatización y CI/CD, y une la visión técnica con la ejecución. Me muevo mejor donde se cruzan la tecnología, las personas y los problemas por resolver."

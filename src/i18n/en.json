@@ -42,18 +42,22 @@
   "now": {
     "heading": "Business and engineering, moving the same way.",
     "available": "Available for remote work",
+    "statsHeading": "Results on real projects",
     "stats": [
       {
         "value": "−85%",
-        "label": "in agent response times"
+        "label": "Agent handling time",
+        "detail": "Genesys Cloud integrations: scheduling, video calls and back office."
       },
       {
         "value": "−50%",
-        "label": "in development time"
+        "label": "Development time",
+        "detail": "Campaign segmentation platform, built as a modular monolith."
       },
       {
         "value": "−90%",
-        "label": "in processing time"
+        "label": "Authorization response time",
+        "detail": "Caching in authorization: from ~700 to ~80 ms."
       }
     ],
     "copy": "Great technology happens when business needs and engineering move in the same direction. I make that happen. I turn complex challenges into scalable, production-ready solutions through hands-on engineering, technical leadership, and close collaboration with clients and teams. My work spans full-stack development, cloud infrastructure, automation, and CI/CD, connecting technical vision with execution. I thrive at the intersection of technology, people, and problem-solving, turning ideas into meaningful outcomes."
