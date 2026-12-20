@@ -7,11 +7,8 @@
   "nav": {
     "skip": "Skip to content",
     "label": "Main navigation",
+    "about": "About me",
     "home": "Home",
-    "now": "Now",
-    "work": "Work",
-    "path": "Path",
-    "contact": "Contact",
     "switchLabel": "Leer en español",
     "switchShort": "ES",
     "cta": "Write to me",

@@ -63,6 +63,10 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 Secciones de la home: Hoy (ventana de app con reloj, un párrafo y cuatro números), Cómo trabajo, Proyectos,
 Trayectoria, Contacto.
 
+Barra: pocos botones a propósito (pedido de Matías, 2026-12-20): **Sobre mí** (lleva a Hoy), **Cómo trabajo**,
+el cambio de idioma y **Escribime**, que va al cierre de la home (`/#contact`) en vez de abrir el mail.
+Proyectos ya está en el hero ("Ver proyectos" y la píldora) y Trayectoria se llega bajando.
+
 ### Del hero a "Hoy": hero fijo y secciones que suben
 
 Pedidos de Matías sobre una referencia de cofounder.co. Todo lo que se ve al entrar (ilustración, textos,

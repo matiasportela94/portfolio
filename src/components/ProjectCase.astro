@@ -13,7 +13,7 @@ const i = items.findIndex((p) => p.slug === slug);
 const p = items[i];
 const next = items[(i + 1) % items.length];
 ---
-<Base lang={lang} altHref={casePath(otherLang(lang), slug)} title={p.name} description={p.pitch} current="work">
+<Base lang={lang} altHref={casePath(otherLang(lang), slug)} title={p.name} description={p.pitch}>
   <article class="case">
     <header class="case__head wrap">
       <a class="case__back" href={`${homePath(lang)}#work`}>

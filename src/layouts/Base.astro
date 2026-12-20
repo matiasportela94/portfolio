@@ -8,10 +8,9 @@ interface Props {
   altHref: string; // la misma página en el otro idioma
   title?: string;
   description?: string;
-  current?: 'home' | 'work';
   overlay?: boolean; // la página arranca con una ilustración a sangre: barra blanca sobre la imagen
 }
-const { lang, altHref, current = 'home', overlay = false } = Astro.props;
+const { lang, altHref, overlay = false } = Astro.props;
 const t = getCopy(lang);
 const title = Astro.props.title ? `${Astro.props.title} | Matías Portela` : t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
@@ -61,7 +60,7 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
-    <Header lang={lang} altHref={altHref} current={current} overlay={overlay} />
+    <Header lang={lang} altHref={altHref} overlay={overlay} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
