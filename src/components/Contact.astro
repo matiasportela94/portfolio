@@ -33,12 +33,14 @@ const year = new Date().getFullYear();
   </div>
   <div class="contact__base">
     <p>© {year} {t.contact.rights}</p>
+    <!-- Sin elemento con id="top": el navegador lleva al principio (ver CLAUDE.md, el hero es sticky). -->
     <a href="#top">{t.contact.top}</a>
   </div>
 </footer>
 
 <style>
-  .contact { background: #1c1220; color: #fff; }
+  /* Sobre la barra, que en la home queda fija (z 1) igual que con .rise. */
+  .contact { position: relative; z-index: 2; background: #1c1220; color: #fff; }
   .contact__stage {
     position: relative;
     min-height: max(100svh, 640px);

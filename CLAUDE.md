@@ -5,7 +5,8 @@ Portfolio personal de Matías Portela, versión 2 (Astro). Reemplazó a la v1 en
 La dirección de arte y el concepto están en `DESIGN.md`: leerlo antes de tocar algo visual.
 
 **Ramas:** `main` = la web publicada. Une la historia de la v1 (Angular) con la de la v2, que se armó en la
-carpeta `../portfolio-v2` (ramas `main` con escena SVG, `hero-pintado` y `correcciones`). `v1-angular` = la
+carpeta `../portfolio-v2` (ramas `main` con escena SVG, `hero-pintado` y `correcciones`; la carpeta se borró
+el 2026-12-20, su historia está acá). `v1-angular` = la
 v1 completa, como estaba antes del reemplazo.
 
 ## Stack y por qué
@@ -36,10 +37,10 @@ src/components/ProjectCase.astro página de caso
 src/pages/                  wrappers finos por idioma + 404 bilingüe
 src/assets/projects/        capturas originales (PNG); Astro las pasa a webp en el build
 src/assets/hero/            ilustraciones generadas con Figma AI (prompts en DESIGN.md)
-public/cv/                  CV Lead y Software Engineer (en inglés) + export de LinkedIn (no enlazado)
+public/cv/                  solo los dos CV enlazados (Lead y Software Engineer, en inglés): todo public/ se publica
 public/fonts/               Switzer y Gambetta self-hosted
 public/video/hero.mp4       video del hero, versión web (~1,4 MB)
-assets-src/                 originales pesados, fuera de git (video de Veo)
+assets-src/                 fuera de git: original del video de Veo y export de LinkedIn (solo datos)
 ```
 
 Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
@@ -74,7 +75,11 @@ Rutas: `/`, `/en/`, `/proyectos/<slug>/`, `/en/projects/<slug>/`, `/404.html`.
 - **Con el hero sticky, su `view()` no avanza** (queda quieto en pantalla). Las animaciones del hero y del
   borde usan `scroll(root)` con rangos en `svh`.
 - **Todo lo que va debajo del hero tiene que estar dentro de `.rise`** (fondo opaco, z-index 2): una sección
-  afuera dejaría ver el hero fijo a través. La barra fija (z 1) queda entre el hero (z 0) y `.rise`.
+  afuera dejaría ver el hero fijo a través. La barra fija (z 1) queda entre el hero (z 0) y `.rise`. El cierre
+  (`Contact`, footer fuera de `.rise`) también lleva z-index 2: sin eso la barra fija se veía encima del atardecer.
+- **Ningún link puede apuntar a un elemento del hero.** Como es sticky, su posición "actual" al final de la
+  página es el final de `main` (Trayectoria): "Volver arriba" con `#top` como id del hero llevaba ahí. Ahora
+  no hay `id="top"`: un link a `#top` sin destino va al principio del documento (comportamiento del HTML).
 
 - **Lo que solo hace falta con movimiento va en la regla de `html.motion`.** Un desplazamiento del borde
   pensado para la versión animada, puesto fuera de esa regla, empujó la notificación del hero encima de los
