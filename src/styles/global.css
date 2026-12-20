@@ -1,9 +1,11 @@
-/* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: todo el texto.
+/* Fuentes self-hosted (scripts/font.mjs del skill awwwards). Switzer: el texto corrido.
+   Space Grotesk (Google Fonts, OFL; variable 300-700, subset latin): títulos h1/h2/h3.
    Jersey 25 (Google Fonts, OFL; solo el subset latin): pixel font para la marca, el nombre en la barra y el
    "404". Rima con el borde pixelado. */
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk-var-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'Jersey 25'; src: url('/fonts/jersey25-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 :root {
@@ -16,10 +18,11 @@
   --accent: #c23a22;
 
   --font: 'Switzer', system-ui, sans-serif;
+  --display: 'Space Grotesk', 'Switzer', system-ui, sans-serif;
   --brand: 'Jersey 25', ui-monospace, monospace;
 
   --t-display: clamp(3.1rem, 13.5vw, 10.5rem);
-  --t-h2: clamp(2.3rem, 7vw, 5.25rem);
+  --t-h2: clamp(2.1rem, 6.3vw, 4.5rem); /* Space Grotesk es más ancha: ~12% menos que con Switzer, mismas líneas */
   --t-h3: clamp(1.3rem, 2.2vw, 1.75rem);
   --t-body: 1.0625rem;
   --t-small: 0.875rem;
@@ -48,6 +51,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 ::selection { background: var(--accent); color: #fff; }

@@ -38,7 +38,7 @@ src/pages/                  wrappers finos por idioma + 404 bilingüe
 src/assets/projects/        capturas originales (PNG); Astro las pasa a webp en el build
 src/assets/hero/            ilustraciones generadas con Figma AI (prompts en DESIGN.md)
 public/cv/                  solo los dos CV enlazados (Lead y Software Engineer, en inglés): todo public/ se publica
-public/fonts/               Switzer y Jersey 25 (marca, subset latin) self-hosted
+public/fonts/               self-hosted: Switzer (texto), Space Grotesk (títulos, variable) y Jersey 25 (marca)
 public/video/hero.mp4       video del hero, versión web (~1,4 MB)
 assets-src/                 fuera de git: original del video de Veo y export de LinkedIn (solo datos)
 ```

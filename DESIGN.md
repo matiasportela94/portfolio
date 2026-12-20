@@ -50,7 +50,11 @@ paisaje en la pantalla; se regeneró a pedido de Matías para que muestre códig
 
 - **Tipografía:** Jersey 25 (Google Fonts, pixel) solo para la marca: el nombre en la barra y el "404".
   Eligió Matías el 2026-12-20 en lugar de Gambetta (serif): rima con el borde pixelado. Va ~25% más grande
-  que una fuente normal para leerse igual. Switzer para todo lo demás; títulos sobre ilustración en 500, no 600.
+  que una fuente normal para leerse igual. Space Grotesk (Google Fonts, variable) en los títulos h1/h2/h3,
+  elegida el 2026-12-20 tras comparar con Inter (casi igual a Switzer, no sumaba) e IBM Plex Sans (fría para
+  las ilustraciones): su origen mono rima con la marca pixel. Es más ancha, así que `--t-h2` y el título del
+  hero bajaron ~12% para mantener las mismas líneas que con Switzer. Switzer queda para el texto corrido;
+  títulos sobre ilustración en 500, no 600.
 - **Botones:** rectángulo de 10px (como la referencia). Claro `#f6f7f6` para la acción principal, vidrio
   oscuro para la secundaria. En la barra, vidrio azul `rgb(52 120 215 / .58)` sobre la ilustración.
 - **Notificaciones:** `.notice` en `global.css`, vidrio claro con blur y el ícono de la montaña.
