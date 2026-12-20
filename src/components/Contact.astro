@@ -111,11 +111,11 @@ const year = new Date().getFullYear();
   }
   .contact__base a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; }
 
-  /* En desktop el bloque va centrado en la altura de la imagen (sobre el lago, a la altura de la laptop):
-     arriba de todo dejaba la mitad de abajo vacía. En el celular queda arriba: la laptop ocupa la mitad de abajo. */
+  /* En desktop el bloque baja hasta ~un cuarto de la altura: arriba de todo dejaba la mitad de abajo vacía y
+     centrado quedaba demasiado abajo (Matías pidió el punto medio). En el celular queda arriba: la laptop
+     ocupa la mitad de abajo. */
   @media (min-width: 900px) {
-    .contact__stage { display: flex; align-items: center; }
-    .contact__copy { padding-block: var(--band) 0; }
+    .contact__copy { padding-top: clamp(9rem, 26svh, 16rem); }
   }
 
   @media (max-width: 860px) {

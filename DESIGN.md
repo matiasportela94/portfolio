@@ -38,9 +38,9 @@ Referencia:  hero de cofounder.co: ilustración pintada a sangre, texto blanco a
 Firma:       La laptop de la ilustración tiene código en pantalla (VS Code oscuro); las notificaciones
              son hechos reales (Bristol en línea, Anthony por salir, project lead en Interaxa).
 Cierre:      el mismo deck al atardecer, con la laptop todavía abierta ("Hablemos.").
-             En desktop el texto va centrado en la altura (sobre el lago, a la altura de la laptop) y
-             "Hablemos." a ~100px: arriba de todo y a 144px dejaba la mitad de abajo vacía y pesaba
-             demasiado (Matías, 2026-12-20). En el celular queda arriba: la laptop ocupa la mitad de abajo.
+             En desktop el texto arranca a ~un cuarto de la altura (`26svh`) y "Hablemos." va a ~100px:
+             arriba de todo y a 144px dejaba la mitad de abajo vacía y pesaba demasiado; centrado quedaba
+             demasiado abajo. Matías eligió el punto medio (2026-12-20). En el celular queda arriba: la laptop ocupa la mitad de abajo.
 ```
 
 ### Ilustraciones (`src/assets/hero/`)
