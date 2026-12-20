@@ -53,11 +53,7 @@
       },
       {
         "value": "80 ms",
-        "label": "authorization response with caching (down from ~700 ms)"
-      },
-      {
-        "value": "9+",
-        "label": "years taking software to production"
+        "label": "authorization response with caching (down from ~700 ms)"
       }
     ],
     "copy": "Great technology happens when business needs and engineering move in the same direction. I make that happen. I turn complex challenges into scalable, production-ready solutions through hands-on engineering, technical leadership, and close collaboration with clients and teams. My work spans full-stack development, cloud infrastructure, automation, and CI/CD, connecting technical vision with execution. I thrive at the intersection of technology, people, and problem-solving, turning ideas into meaningful outcomes."

@@ -43,12 +43,14 @@ const t = getCopy(lang);
         </div>
         <h2 class="title" id="now-title">{t.now.heading}</h2>
 
-        <p class="window__copy">{t.now.copy}</p>
-        <ul class="stats">
-          {t.now.stats.map((s) => (
-            <li><span class="stats__label">{s.label}</span><strong class="stats__value">{s.value}</strong></li>
-          ))}
-        </ul>
+        <div class="window__main">
+          <p class="window__copy">{t.now.copy}</p>
+          <ul class="stats">
+            {t.now.stats.map((s) => (
+              <li><strong class="stats__value">{s.value}</strong><span class="stats__label">{s.label}</span></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -190,10 +192,11 @@ const t = getCopy(lang);
   .window__rail { display: none; }
   .window__body { padding: clamp(1.25rem, 4vw, 3.25rem); min-width: 0; }
   .window__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
-    .window__copy { margin-top: 1rem; max-width: 60ch; font-size: 1.125rem; }
+  .window__copy { margin-top: 1rem; max-width: 60ch; font-size: 1.125rem; }
+  /* Resultados: en móvil, una fila por resultado (número + etiqueta); desde 960px, columna a la derecha del
+     texto, que tiene max-width de 60ch para leerse cómodo (estirarlo daba líneas de ~130 caracteres). */
   .stats {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     margin-top: clamp(1.75rem, 4vw, 3rem);
     background: var(--line);
@@ -201,7 +204,7 @@ const t = getCopy(lang);
     border-radius: var(--radius);
     overflow: hidden;
   }
-  .stats li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1rem; background: var(--surface); min-width: 0; }
+  .stats li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: 1rem; background: var(--surface); min-width: 0; }
   .stats__label { font-size: var(--t-small); color: var(--muted); line-height: 1.35; }
   .stats__value { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 
@@ -210,8 +213,11 @@ const t = getCopy(lang);
     .window__rail { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; padding-top: 1.6rem; border-right: 1px solid var(--line); background: var(--ground); }
     .window__rail svg { width: 22px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
     .window__rail svg:first-child { stroke: var(--ink); }
-    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .stats li { padding: 1.25rem; min-height: 9.5rem; }
+  }
+  @media (min-width: 960px) {
+    .window__main { display: grid; grid-template-columns: minmax(0, 60ch) minmax(15rem, 1fr); gap: clamp(2rem, 4vw, 3.5rem); }
+    .stats { margin-top: 1rem; grid-auto-rows: 1fr; }
+    .stats li { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.5rem; padding: 1.1rem 1.25rem; }
   }
 
   /* Proyectos: filas alternadas, captura grande + texto. */

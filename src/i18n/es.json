@@ -53,11 +53,7 @@
       },
       {
         "value": "80 ms",
-        "label": "de respuesta en autorización con caché (antes, ~700 ms)"
-      },
-      {
-        "value": "9+",
-        "label": "años llevando software a producción"
+        "label": "de respuesta en autorización con caché (antes, ~700 ms)"
       }
     ],
     "copy": "La buena tecnología aparece cuando las necesidades del negocio y la ingeniería van en la misma dirección. De eso me ocupo. Convierto desafíos complejos en soluciones escalables y listas para producción, con ingeniería práctica, liderazgo técnico y trabajo cercano con clientes y equipos. Mi trabajo abarca desarrollo full stack, infraestructura cloud, automatización y CI/CD, y une la visión técnica con la ejecución. Me muevo mejor donde se cruzan la tecnología, las personas y los problemas por resolver."
