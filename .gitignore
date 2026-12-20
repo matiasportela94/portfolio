@@ -26,7 +26,7 @@ pnpm-debug.log*
 # QA del skill awwwards (capturas y reportes)
 .shots/
 
-# Originales pesados (video de Veo); en public/ va la versión comprimida
+# Originales y datos fuente que no se publican (video de Veo, export de LinkedIn)
 assets-src/
 
 # Firebase CLI cache
@@ -34,3 +34,6 @@ assets-src/
 
 # Caché de la v1 (Angular), si quedó en disco
 .angular/
+
+# Config local del editor
+.vscode/

@@ -180,5 +180,5 @@ cuando haya capturas del panel nuevo.
 
 - Capturas del panel nuevo de Anthony, para reemplazar las de la versión anterior.
 - GitHub: no figura en los CV, no se inventó. LinkedIn sí (contacto y JSON-LD).
-- `public/cv/LinkedCV.pdf` (export de LinkedIn) está en el repo pero el sitio no lo enlaza; igual se publica
-  con el deploy si queda en `public/`.
+- En `public/cv/` solo van los dos CV que el sitio enlaza: todo lo que esté en `public/` se publica con el
+  deploy. El export de LinkedIn (solo fuente de datos) vive en `assets-src/`, ignorado por git.

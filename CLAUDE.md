@@ -111,8 +111,9 @@ node <skill>/scripts/audit.mjs http://127.0.0.1:4400/
   "Transition was aborted" al volver atrás durante una view transition (aparece de forma intermitente).
 - **Deploy:** Firebase Hosting, proyecto `portfolio-5e185` (`npm run build && firebase deploy --only hosting`).
   `firebase.json` sirve `dist` sin rewrite a index.html: es multipágina y Firebase usa el `404.html` propio.
-  `/_astro/**` lleva caché inmutable (nombres con hash). `site` apunta a `matiasportela.dev`: pendiente
-  conectar ese dominio al hosting; mientras tanto se sirve en `portfolio-5e185.web.app`.
+  `/_astro/**` lleva caché inmutable (nombres con hash). `matiasportela.dev` ya está conectado al hosting
+  (viene de la v1), así que cada `firebase deploy` sale directo al dominio; también responde en
+  `portfolio-5e185.web.app`. Pushear `main` no despliega: no hay CI.
 - Pendiente de confirmar con Matías: ver "Pendientes" en `DESIGN.md`.
 - No probado en un teléfono real ni en Safari/Firefox (solo Chromium headless). Firefox no soporta
   `animation-timeline`: las apariciones quedan sin animar y la checklist del proceso aparece ya tildada.
